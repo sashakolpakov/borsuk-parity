@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-theorems = {"cover_parity", "borsuk_parity", "borsuk_nine", "borsuk_ten", "borsuk_eleven"}
+theorems = {"cover_parity", "borsuk_parity", "borsuk_nine", "borsuk_ten", "borsuk_eleven",
+            "middle_gap", "middle_unique"}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -23,7 +24,7 @@ def main():
         r"'BorsukParity\.([A-Za-z_]+)' depends on axioms:\s*\[([^\]]*)\]", report
     )
     if set(name for name, _ in matches) != theorems or len(matches) != len(theorems):
-        raise SystemExit("Could not identify all five axiom reports.")
+        raise SystemExit("Could not identify all seven axiom reports.")
     for name, deps in matches:
         if not {d.strip() for d in deps.split(",")} <= allowed:
             raise SystemExit(f"Unexpected axiom in {name}")

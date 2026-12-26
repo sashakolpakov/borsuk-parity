@@ -1,6 +1,7 @@
 module
 
 public import BorsukParity.Cover
+public import BorsukParity.Middle
 public import BorsukFormal.Reduction
 
 @[expose] public section

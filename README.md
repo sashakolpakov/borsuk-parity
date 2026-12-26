@@ -4,6 +4,35 @@
 
 [Hexagon 2612.08201](https://hexagonmath.org/abs/2612.08201) · [Merged manuscript (PDF)](paper/borsuk.pdf) · [LaTeX](paper/borsuk.tex) · [Lean statements](BorsukParity.lean)
 
+## Every proper projection of the nine-dimensional counterexample
+
+[Follow-up paper (PDF)](paper/projections.pdf) · [LaTeX](paper/projections.tex)
+
+The rank-one projectors onto lines in real four-space
+[need at least 11 parts](https://github.com/openai/math/blob/main/lean/docs/156.md)
+in their nine-dimensional affine span. **Every orthogonal projection onto a
+proper affine subspace of positive dimension $d$ takes at most $d+1$ parts.**
+The comparison is with the diameter *after* projection, even if it decreased.
+
+| Dimension $d$ | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|
+| Upper bound for every projection | 5 | 6 | 7 | 8 | 9 |
+| Upper bound for almost every projection | 2 | 3 | 4 | 8 | 9 |
+
+Theorems 1 and 2 of the follow-up give these bounds. In dimension eight
+the count is always exact. **In dimension four the five-part result extends
+to every nonconstant affine image** (Theorem 6). Equivalently, it holds for
+the joint range of any four real quadratic forms on the unit sphere in
+four variables. It also holds for the convex hull of that range.
+
+Theorem 3 treats all projections of the complex projective plane in its
+projector embedding. In dimensions two through five both $d$ and $d+1$
+occur. An open dense set of full measure has Borsuk number $d$.
+In dimensions six through eight the answer is always $d+1$.
+The follow-up uses the diameter-neighbor results in the merged manuscript.
+These statements concern the indicated families. The unrestricted problem
+in dimensions four through eight remains open.
+
 ## When do d + 1 parts suffice?
 
 A Borsuk partition divides a bounded set of positive diameter into
@@ -135,10 +164,14 @@ strictly smaller metric diameters. Some indexed pieces may be empty.
 | [Labels.lean](BorsukParity/Labels.lean) | Construction and completeness of the even sign labels |
 | [Cover.lean](BorsukParity/Cover.lean) | Closure, conical extension and the spherical covering theorem |
 | [BorsukParity.lean](BorsukParity.lean) | Theorem 1 for all $d=k+3$ with $k\ge6$, including the explicit 9, 10 and 11 dimensional statements |
+| [Middle.lean](BorsukParity/Middle.lean) | The two distance inequalities for the middle chord in Section 1.1 of the follow-up and uniqueness of its opposite endpoint |
 | [AxiomAudit.lean](AxiomAudit.lean) | Partition definition and transitive theorem dependencies |
 
-Lean verifies Theorems 1 and 3. The other arguments are written proofs.
+Lean verifies Theorems 1 and 3 of the merged manuscript and the two
+middle-chord lemmas above. The full projection theorems have written proofs.
 The projector proofs are self-contained and require no computation.
+The optional [symbolic check](tools/rankfree.py) of the four-dimensional
+example uses SymPy and runs with `python3 tools/rankfree.py`.
 The following independent checks use Python integers and rational arithmetic.
 
 | Check | Scope |

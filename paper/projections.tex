@@ -1,0 +1,1206 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Borsuk partitions of every proper projection of the nine-dimensional projector counterexample},pdfauthor={Alexander Kolpakov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\raggedbottom
+\title{\bfseries Borsuk partitions of every proper projection of the nine-dimensional projector counterexample}
+\author{Alexander Kolpakov}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+The real rank-one projectors of order four in their nine-dimensional
+affine span require at least eleven sets of smaller diameter. We prove
+that every orthogonal projection onto a proper affine subspace of
+positive dimension $d$ admits a partition into at most $d+1$ sets of
+strictly smaller diameter, measured after projection. We give a separate
+argument when the diameter drops. In dimension four we prove the
+five-part bound for every nonconstant affine image, or equivalently
+for the joint range of any four real quadratic forms on the unit
+sphere in four variables. We also treat every orthogonal
+projection of the complex projective plane in its projector embedding.
+In dimensions two through five its Borsuk number is either $d$ or
+$d+1$. Both occur, and almost every projection gives $d$.
+In dimensions six through eight it is always $d+1$.
+\end{abstract}
+
+\section{The real projector counterexample}
+Write $b(X)$ for the least number of pieces of strictly smaller
+diameter covering a bounded set $X$ of positive diameter. One obtains
+a partition by assigning each point to the first piece containing it.
+For a compact set we may take compact pieces by taking closures.
+We use the Frobenius metric throughout. Let $V$ be the nine-dimensional
+space of traceless real symmetric matrices of order four and put
+\[
+ P_q=qq^{\mathsf T},\qquad
+ C=\{P_q-I/4:q\in\R^4,\ \|q\|=1\}\subset V .
+\]
+We identify a ray $[q]\in\R P^3$ with either unit representative when
+evaluating an even function. The set $C$ affinely spans $V$ since
+a quadratic form constant on the unit sphere is scalar.
+
+\begin{theorem}\label{thm:proper}
+For every linear subspace $W\subset V$ with $1\le d=\dim W\le8$,
+\[
+ b\bigl(\pi_W(C)\bigr)\le d+1 ,
+\]
+where $\pi_W$ is orthogonal projection. For $d=8$ equality holds.
+The same statements apply to affine subspaces by translation.
+\end{theorem}
+
+OpenAI's counterexample \cite{OpenAI} gives $b(C)\ge11$.
+For $d=8$ the upper bound is due to Pullagurla \cite{PullProj}.
+An independent proof and the matching lower bound appear in
+\cite[Theorem 21]{v2}. Here we deal with all $d\le7$.
+Section~\ref{sec:generic} also treats typical projections in arbitrary
+matrix size. Section~\ref{sec:cp} gives the complex result.
+Section~\ref{sec:affine-four} treats general affine images
+of the real example in four dimensions.
+
+\paragraph{Tools from the companion paper.}
+For compact $X\subset\R^d$ of diameter at most $D$ let $b_D(X)$
+denote the minimum number of pieces of diameter strictly less than
+$D$, with $b_D(\varnothing)=0$. Call points at distance $D$ neighbors.
+The following statements use the same threshold on all subsets.
+For a closed $F\subseteq X$, write $S_k$ for the ordered tuples of
+$k$ distinct neighbors of a common point of $X\setminus F$.
+We say a set admits $a$ parameters if it is covered by countably
+many Lipschitz images of bounded subsets of $\R^a$.
+\begin{enumerate}
+\item By \cite[Theorem 29]{v2}, if $F$ is the closure of the
+points with at least two neighbors, then
+$b_D(X)\le\max\{d+1,b_D(F)\}$.
+\item By \cite[Corollary 33]{v2}, the same bound holds for any
+closed $F$ if $X$ is semialgebraic and the vectors from each
+$x\in X\setminus F$ to its neighbors are linearly independent.
+\item By \cite[Theorem 32]{v2}, if $S_k$ admits $a_k$ parameters
+for each nonempty $S_k$ and the degrees outside $F$ are bounded, then
+\[
+ b_D(X)\le\max\bigl(\{1,b_D(F)\}\cup
+ \{k+1+a_k:S_k\ne\varnothing\}\bigr).
+\]
+\end{enumerate}
+We use the projection theorem for semialgebraic sets
+\cite[Theorem 2.2.1]{BCR}. In particular images by polynomial maps,
+closures, and sets specified by polynomial inequalities with quantified
+real variables are semialgebraic. Projective spaces here may always be
+represented by rank-one projectors.
+
+\subsection{When projection decreases the diameter}\label{sec:drop}
+The original diameter is $\sqrt2$ since
+$\|P_q-P_u\|^2=2-2(q^{\mathsf T}u)^2$. The projected diameter
+is $\sqrt2$ precisely when $W$ contains a nonzero matrix of rank
+at most two. Indeed any such traceless matrix is proportional to
+the difference of two orthogonal projectors of rank one, and
+equality under orthogonal projection requires the difference
+to lie in $W$.
+
+Suppose $W$ contains no such matrix. We prove a little more.
+Let $T:V\to\R^d$ be any surjection with $\operatorname{ran} T^*=W$.
+Write $X=T(C)$, $D=\diam X>0$, and $x(q)=T(P_q-I/4)$.
+For each neighbor $y$ of $x=x(q)$ put $a=x-y$.
+The functional $z\mapsto\langle a,z\rangle$ on $X$ has maximum at
+$x$, since for every $z\in X$,
+\begin{equation}\label{eq:ball}
+ 2\langle a,x-z\rangle\ge\|x-z\|^2 .
+\end{equation}
+Thus $q$ is a top eigenvector of the matrix $T^*a$.
+The space of matrices in $W$ having $q$ as an eigenvector
+has dimension at most two. Otherwise a two-dimensional subspace
+of them annihilates $q$. The determinant on $q^\perp$ is odd
+on its unit circle, giving a nonzero matrix of rank at most two.
+
+Consequently the vectors $a$ lie in a subspace of dimension at most two, since $T^*$ is
+injective. All have length $D$ and make pairwise angles at most
+$\pi/3$ by the diameter bound. In any triple of distinct vectors
+one lies strictly between the other two in angular order. Indeed,
+taking one as angular origin puts all three within $[-\pi/3,\pi/3]$,
+and the two extremes are at most $\pi/3$ apart. Write the middle one as
+\[
+ a=c_1a_1+c_2a_2,\qquad c_1,c_2>0,\qquad t=c_1+c_2>1 .
+\]
+The last inequality follows from strictness in the triangle inequality.
+The top eigenvalue of $A=T^*a$ is simple. Its top eigenspace is the
+intersection of those of $T^*a_1,T^*a_2$, by positivity and the common
+maximizer $q$. If it contained a plane, a nonzero combination of these
+independent matrices would vanish there, contradicting the rank assumption.
+
+Let $\gamma>0$ be the gap between the two largest eigenvalues of $A$.
+Adding \eqref{eq:ball} for the outer two vectors with coefficients
+$c_i$ gives $2\langle a,x-z\rangle\ge t\|x-z\|^2$. Hence for $y=x-a$
+and $z=x(v)$,
+\[
+ D^2-\|z-y\|^2
+ \ge 2(1-1/t)\langle a,x-z\rangle
+ \ge 2(1-1/t)\gamma\bigl(1-(q^{\mathsf T}v)^2\bigr).
+\]
+The squared distance to $y$ therefore has a unique maximum on
+$\R P^3$, at $[q]$, with negative definite Hessian. Indeed the last
+factor equals $\|w\|^2/(1+\|w\|^2)$ in the chart $v=(q+w)/\|q+w\|$,
+$w\perp q$. On a small closed coordinate ball this Hessian remains
+negative definite even for centers near $y$. All maxima remain
+inside the ball by compactness and uniqueness at $y$.
+Strict concavity gives a unique maximizing ray for every nearby
+center. In particular $y$ lies outside the closure $F$ of the
+points of $X$ having two or more neighbors.
+
+It follows that no point of $X$ has three neighbors in $F$.
+Indeed, the middle one of any three would have just been excluded.
+The set $F$ is compact semialgebraic. Two distinct incident
+vectors are independent, since opposite ones would give distance
+$2D$. Applying the second tool to $F$ with empty exceptional set
+and then the first to $X$ proves $b(X)\le d+1$.
+
+\paragraph{An explicit four-dimensional example where the diameter drops.}
+This case occurs even in the first dimension of interest here.
+Take $W$ to consist of the matrices
+\[
+ M=\begin{pmatrix}
+ x&0&-z&w\\
+ 0&y&-w&y-x\\
+ -z&-w&z-x-y&-w\\
+ w&y-x&-w&-z
+ \end{pmatrix}.
+\]
+We check that every nonzero member has rank at least three.
+Suppose otherwise. When $w=0$ the two blocks on indices $1,3$
+and $2,4$ are both nonzero, so both must be singular.
+If $x=0$ their determinants force $z=0$ and then $y=0$.
+Scale to $x=1$ and put $t=-y$. The two determinants give
+\[
+ t=z^2-z+1>0,\qquad z=(t+1)^2/t>t,
+\]
+contradicting $t-z=(z-1)^2$.
+
+When $w\ne0$ the principal minors on $1,2,3$ and $1,2,4$
+imply that if either $x$ or $y$ vanishes, both vanish.
+This gives $\det M=w^4$, impossible. Again scale to $x=1$.
+The Schur complement of the first two coordinates is zero.
+Its off-diagonal and bottom entries give
+$yz=1$ and $-1=yw^2+(y-1)^2$. Thus $t=-y>0$.
+Its top entry gives $z-1-y-z^2-w^2/y=0$. Substitute $z=-1/t$
+and $tw^2=1+(t+1)^2$ and multiply by $t^2$ to obtain
+$t^3+t+1=0$, impossible. In particular the complementary
+projection onto $W^\perp$ embeds $\R P^3$ into $\R^5$, since
+both nonzero differences and nonzero tangent vectors to the
+projector set have rank two.
+
+\subsection{When projection preserves the diameter}\label{sec:rp}
+Suppose now that $D=\sqrt2$ and $1\le d\le7$. Write
+$\Phi([q])=\pi_W(P_q-I/4)$ and $X=\Phi(\R P^3)$.
+Choose a basis $A_1,\ldots,A_r$ of $W^\perp$, where $r=9-d$, and set
+\[
+ p(q)=(q^{\mathsf T}A_iq)_{i=1}^r,\qquad F_h=p^{-1}(h).
+\]
+Two image points are at distance $\sqrt2$ precisely when their
+representatives are orthogonal rays of equal height $p$.
+Indeed, the squared distance before projection is
+$2-2(q^{\mathsf T}u)^2$, and equality of heights means that the
+difference belongs to $W$. Each endpoint in $X$ of a diameter pair has a unique lift to
+$\R P^3$. Fixing a lift of the other endpoint forces the same
+height for all lifts, and the projection and height together
+determine the projector.
+\paragraph{Intersections of quadrics.}
+In projective coordinates the fiber $F_h$ is cut out by the forms
+\[
+ Q_i(x)=x^{\mathsf T}(A_i-h_iI)x,\qquad 1\le i\le r .
+\]
+These forms are independent since the $A_i$ are traceless and independent.
+We use the terms line and plane for projective subspaces of dimensions
+one and two. Orthogonal complements refer to the underlying vector
+spaces. In particular the neighbors of $q$ are $F_{p(q)}\cap q^\perp$.
+
+Let $E$ consist of the rays $q$ for which, at $h=p(q)$, at least one
+of the following occurs.
+\begin{enumerate}
+\item The set $F_h\cap q^\perp$ contains a line.
+\item The restrictions of all the $Q_i$ to $q^\perp$ span a space
+of dimension at most one.
+\end{enumerate}
+Zero restrictions are allowed in the second condition. Both conditions
+are closed. For the first use compactness of the space of lines,
+represented by orthogonal projections of rank two. For the second
+use the minors testing that span dimension.
+
+Outside $E$ a ray has at most four neighbors. To see this, choose
+a nonzero restricted quadratic on the plane $q^\perp$. If it factors
+over $\R$, each of its at most two lines meets the common zero set
+in at most two points, since on each line some other restriction
+is nonzero. The two lines may use different restrictions.
+Otherwise the real zero set is empty, a point,
+or a nonsingular real conic. In the last case a real linear change
+of coordinates gives the equation $xz-y^2=0$, parametrized by
+$[a^2:ab:b^2]$. An independent restriction gives a binary quartic,
+nonzero since the only quadratics vanishing under the substitution
+are multiples of $xz-y^2$.
+
+No three distinct neighbors of such a ray are collinear in the
+projective plane $q^\perp$, since the quadratics would then vanish
+on their entire line. The corresponding matrices $P_{u_j}$ are
+linearly independent. In fact each of at most four such points
+can be separated from the others by a quadratic. Use the product
+of a linear form vanishing on two of the others and one vanishing
+on the third, choosing both nonzero at the chosen point. For fewer
+points use the same construction with some conditions omitted.
+Evaluating the resulting quadratic by the trace pairing proves
+independence. Compressing to $q^\perp$ now proves independence of
+the diameter vectors $P_q-P_{u_j}$, which belong to $W$.
+The second tool reduces us to covering $\Phi(E)$.
+The sets $X$ and $\Phi(E)$ are compact semialgebraic.
+
+\paragraph{Relations among the restricted quadratics.}
+For $h=p(q)$ let $J(q)$ be the space of $\lambda\in\R^r$ with
+$\sum_i\lambda_i Q_i$ vanishing on $q^\perp$. For any nonzero
+$\lambda\in J(q)$ the matrix $C=\sum_i\lambda_i A_i$ has compression
+to $q^\perp$ equal to $(\lambda\cdot h)I$, with the same scalar on
+the unit vector $q$ as a quadratic form. Taking the trace shows that
+the scalar is zero. Consequently
+\begin{equation}\label{eq:rp67-factor}
+ C=qv^{\mathsf T}+vq^{\mathsf T},\qquad
+ 0\ne v\perp q,\qquad F_h\subset q^\perp\cup v^\perp .
+\end{equation}
+For fixed $\lambda$ there are at most two possible normal rays $q$,
+by the two linear factors of $x^{\mathsf T}Cx$.
+
+\paragraph{Lines in one fiber.}
+If $F_h$ contains a plane, the equation of the plane divides all
+the quadratics. Factoring it out leaves $r$ independent linear forms.
+Thus $r\le4$ and $F_h$ consists of a plane with possibly a line
+for $r=2$ or a point for $r=3$ added to it. For $r=4$ it is
+just the plane. There is at most one such height since two projective
+planes in $\R P^3$ intersect.
+
+When there is no plane, $F_h$ contains at most $\max\{2,6-r\}$ lines.
+Indeed, if two distinct lines meet, restriction to their plane
+makes the quadratics multiples of the product of the two line
+equations. There are $r-1$ independent combinations divisible by
+the plane equation. Thus $r-1\le4$, and outside this plane
+the common zeros lie in the common zero set of $r-1$ independent
+linear forms. This adds at most a plane for $r=2$, a line for $r=3$,
+a point for $r=4$ and nothing for $r=5$. Each plane contains at most
+two lines of $F_h$.
+If instead all lines are pairwise disjoint, three are impossible.
+In vector coordinates $(x,z)\in\R^2\oplus\R^2$ adapted to the first
+two, the quadratics are $x^{\mathsf T}M_i z$. A third disjoint line
+would be a graph $z=Rx$ with $R$ invertible, making all $M_iR$
+skew-symmetric. This contradicts independence since the skew-symmetric
+matrices of order two form a space of dimension one.
+
+Write $E_h=E\cap F_h$. Each line $L$ of $F_h$ contributes to $E_h$
+the set $L^\perp\cap F_h$, which has at most two points unless
+$L^\perp$ also lies in $F_h$. In this last case $h=0$, by summing
+the heights of an orthonormal basis adapted to the two lines.
+
+Call a point of $E_h$ extra if it does not come from a line in
+this way. At each extra point $q$, $\dim J(q)=r-1$, since
+the restrictions have span of dimension one. If they all vanished,
+$q^\perp$ would lie in $F_h$. Taking $r-1$ independent relations
+in \eqref{eq:rp67-factor} yields
+\[
+ F_h\subset q^\perp\cup U,\qquad
+ U=\bigcap_{j=1}^{r-1}v_j^\perp .
+\]
+The $v_j$ are independent since the $C_j$ are.
+All lines of $F_h$ must lie in $U$, so there are at most two for
+$r=2$ and at most one for $r=3$.
+
+\paragraph{Four or more height coordinates.}
+First consider $r\ge4$, so $d\le5$. Omit for now the possible
+plane fiber and any fiber containing two perpendicular lines.
+The omitted part of $\Phi(E)$ is closed because only the plane
+height and zero can be involved.
+
+In any remaining fiber an extra point forces $r=4$, since there
+are $r-1$ independent $v_j$ perpendicular to $q$ in \eqref{eq:rp67-factor}.
+In that case $U$ is just a point in projective space, so there are
+no contributing lines. Two distinct extra points would give
+two three-dimensional subspaces $J(q),J(q')$ of $\R^4$ with at least
+two independent common elements. Both corresponding quadratic forms
+would be divisible by both linear forms with normals $q,q'$,
+which makes them proportional. Thus there is at most one extra point.
+If there is no extra point, at most two lines contribute at most
+two points each. In every case $|E_h|\le4$.
+
+Each remaining center therefore has at most three neighbors in
+$\Phi(E)$. Any three such vectors $P_q-P_{u_j}$ are independent.
+A relation would have coefficients summing to zero by pairing
+with $P_q$, giving an affine dependence among three distinct
+unit-norm projectors, impossible since a line meets a sphere in
+at most two points. The same argument works with fewer vectors.
+The second tool reduces the problem to the omitted fibers.
+A plane requires $r=4$, hence $d=5$, and takes six labels by
+\cite[Theorem 25]{v2}. For a pair of perpendicular lines at
+height zero, in adapted orthogonal coordinates $(x,z)$ all forms
+are $x^{\mathsf T}M_i z$ with $M_i$ of order two. Independence
+forces $r=4$, with all bilinear forms in the span. The fiber is
+exactly the two lines, each covered by three compact angular arcs
+of length $\pi/3$. Sets on the respective fibers may use the same
+six labels, since different heights cannot give a diameter pair
+and there are at most two fibers. This proves the claim for $d\le5$.
+
+\paragraph{Two or three height coordinates.}
+It remains to treat $r=2,3$, that is, $d=7,6$, respectively.
+Consider first nonzero heights without a plane.
+At any extra point $J(q)=h^\perp$, by the trace calculation.
+For $r=2$ there are at most two extra points by the factorization.
+For $r=3$ there is at most one, since two independent quadratics
+cannot have two distinct linear factors in common.
+Thus whenever there is an extra point we have
+\[
+ |E_h|\le
+ \begin{cases}
+ 2\cdot2+2=6 & (r=2),\\
+ 2\cdot1+1=3 & (r=3).
+ \end{cases}
+\]
+In particular, if $q\in E_h$ has $k$ neighbors within $E_h$, then
+$k+\operatorname{rank} dp_q\le d$ in these cases.
+
+Otherwise each point of $E_h$ comes from a line, so $E_h$ is still
+finite. Let $t$ count the lines of $F_h$ through $q\in E_h$.
+A line $L$ contributes at most one neighbor of $q$ unless $q\in L$,
+since then and only then is $L^\perp\subset q^\perp$.
+Consequently $k\le6-r+t$. Moreover $k\le2(6-r)-1\le d$
+by counting all the other points of $E_h$.
+The kernel of $dp_q$ contains the tangent directions of the $t$
+lines. Any three such directions are independent, since otherwise
+three lines lie in a plane on which all the quadratics must vanish.
+Hence for $t\le3$,
+\[
+ k+\operatorname{rank} dp_q\le 6-r+t+3-t=d ,
+\]
+and for $t>3$ the rank is zero so the same bound holds.
+
+We recall the parameter argument from \cite[Corollary 33]{v2}. A set defined in analytic charts by
+finitely many polynomial sign conditions can be covered by countably
+many analytic manifold charts on which a given analytic map has
+constant rank. Where a point is isolated in its fiber, each such
+chart through it has dimension equal to that rank by the constant
+rank theorem. Passing to countably many compact coordinate cubes
+makes the maps Lipschitz.
+We now count parameters for tuples of neighbors within $E$ with
+center at a nonzero height without a plane. Impose
+$p(u_i)=p(q)$, $u_i\perp q$ and distinctness of the $u_i$.
+Require membership in
+$E$ for each ray in $(q,u_1,\ldots,u_k)$. For each membership use
+either the condition on the span of the restrictions or a witnessing
+line, adjoining its rank-two projection as a variable in the latter
+case. These are finitely many systems of polynomial conditions.
+Projection to $h=p(q)$ has finite fibers at the heights under
+consideration, including all the line choices. On the constant rank
+charts its rank is at most $\operatorname{rank} dp_q\le d-k$.
+These chart parametrizations also give the required bounds on the
+tuples of image neighbors by composing with $\Phi$ and omitting the
+center, since every diameter endpoint has a unique lift.
+The third tool, applied now to $\Phi(E)$, therefore leaves
+only the closed subset coming from height zero and the possible
+plane fiber. Different heights can use the same labels, as there
+are at most two of them here and different heights cannot give a
+diameter pair.
+
+\paragraph{A plane fiber.}
+We cover by compact sets of rays containing no orthogonal pair.
+By \cite[Theorem 25]{v2} a plane takes six labels. For $d=6$
+one further label covers the extra point. For $d=7$ an extra line
+meets the plane at a point. The six sets may be thickened slightly
+by compactness, covering a neighborhood of that point in the line.
+A projective line is an angular circle of circumference $\pi$,
+with orthogonality at distance $\pi/2$. The remaining closed arc
+has length less than $\pi$ and takes two labels by bisection.
+
+\paragraph{Height zero without a plane.}
+First suppose $F_0$ contains no pair of perpendicular lines.
+If there are no extra points, $|E_0|\le2(6-r)\le d+1$.
+Otherwise, for $r=3$ any two distinct extra points $q,q'$ give
+two-dimensional spaces $J(q),J(q')\subset\R^3$ with a nonzero
+common vector. The corresponding quadratic has the two distinct
+normal rays $q,q'$ in \eqref{eq:rp67-factor}, so $q\perp q'$.
+There are at most four such rays and at most one contributing line.
+Hence $|E_0|\le4+2=6$.
+
+For $r=2$ fix an extra point $q$. Use the two planes $q^\perp$
+and $v^\perp$ in \eqref{eq:rp67-factor}. If for any such choice the
+first plane meets $F_0$ in at most one point, six labels on the
+second plane and one further label suffice. Otherwise every such
+first plane carries a nonsingular real conic. Indeed its intersection
+with $F_0$ is the zero set of one nonzero restricted quadratic,
+possibly with the other restriction identically zero, and contains
+no line. Any such conic lies in one of the two fixed planes, since
+a line meets it in at most two points. Thus there are at most two
+possible first planes, hence at most two extra points. All the
+lines of $F_0$ lie in the fixed second plane, so $|E_0|\le2+2\cdot2=6$.
+
+\paragraph{Perpendicular lines.}
+Finally let $L,L^\perp$ be perpendicular lines in $F_0$. In the
+orthogonal splitting they define, all the quadratic forms have only
+mixed terms $x^{\mathsf T}M_i z$. Thus a point with $x,z\ne0$ in
+$F_0$ lies on a whole line in $F_0$ joining $[x,0]$ to $[0,z]$.
+There are at most $4-r$ such additional lines.
+
+Cover each of $L,L^\perp$ by three compact arcs of length $\pi/3$.
+If there is just one additional line, write it as
+$[u\cos\theta+v\sin\theta]$ with unit endpoints $u\in L$ and
+$v\in L^\perp$. Use $0<\epsilon<\pi/8$. Add the angular interval
+$[-\epsilon,\pi/2-2\epsilon]$ to an arc containing $u$,
+and $[\pi/2-2\epsilon,\pi/2+2\epsilon]$ to an arc containing $v$.
+Both intervals have length less than $\pi/2$, and every point of
+each has nonzero inner product with every point of the respective
+arc since only the endpoint coordinate contributes.
+The remaining interval $[\pi/2+2\epsilon,\pi-\epsilon]$ takes
+a seventh label.
+
+Two additional lines are possible only for $d=7$. Slightly thicken
+the six initial arcs. On each additional line, with unit endpoints
+$u_i\in L$ and $v_i\in L^\perp$, what remains is contained in
+compact subarcs of the two open arcs
+\[
+ [a u_i+b v_i]\quad\hbox{and}\quad [a u_i-b v_i],
+ \qquad a,b>0.
+\]
+Each open arc contains no orthogonal pair. If the two additional
+lines are not perpendicular, orient the endpoints so $u_1\cdot u_2$
+and $v_1\cdot v_2$ are nonnegative, at least one positive.
+Subarcs with the same sign can then share a label, giving eight
+labels in all.
+
+If the two additional lines are perpendicular, start instead with
+the four endpoints. They form an orthonormal basis and the four
+lines join consecutive rays in a cycle on this basis. Give the four
+endpoint neighborhoods separate labels, taking them small enough
+to avoid orthogonal pairs. Each line again leaves two compact
+subarcs away from its endpoints. Pair the four lines into two pairs
+of adjacent lines. Within each pair, the interiors on different
+lines have nonzero inner product because only the common coordinate
+contributes. The four subarcs of a pair therefore take two labels,
+one subarc from each line per label. This gives eight labels and
+completes the proof.
+\hfill$\square$
+
+\section{Typical projections of real projectors of any order}\label{sec:generic}
+For $n\ge3$ let $V_n$ be the space of traceless real symmetric
+matrices of order $n$, of dimension $N=n(n+1)/2-1$, and set
+$C_n=\{P_q-I/n:q\in\R^n,\ \|q\|=1\}$.
+
+\begin{theorem}\label{thm:many}
+If $n-1\le c<N$, then for almost every subspace $W\subset V_n$
+of codimension $c$,
+\[
+ b(\pi_W(C_n))\le\max\{2,2n-1-c\}.
+\]
+In particular almost every projection of the real order-four
+counterexample to dimensions four, five and six admits respectively
+two, three and four parts.
+\end{theorem}
+
+\begin{proof}
+We use smooth volume on the Grassmannian $G$ of $(N-c)$-planes.
+First consider projections with diameter below $\sqrt2$. The
+function
+\[
+ g(W)=\max_{q\perp u}\|\pi_W(P_q-P_u)\|^2
+\]
+on $G$, with $q,u$ unit, is the squared diameter. Indeed a nonzero
+difference of two projectors has spectrum $a,-a,0,\ldots,0$ with
+$0<a\le1$. Its projection can maximize the norm only when $a=1$,
+since the projected set has positive diameter. The function $g$ is
+locally Lipschitz, being the maximum of smooth functions whose
+first derivatives in each compact coordinate neighborhood are
+uniformly bounded. By Rademacher's theorem it is differentiable almost
+everywhere. At a differentiability point every maximizing
+$Z=P_q-P_u$ gives the same differential, since
+$g(W')-\|\pi_{W'}Z\|^2$ has a minimum at $W$.
+In the chart of graphs of maps $B:W\to W^\perp$ this differential is
+\[
+ B\longmapsto 2\langle B\pi_W Z,\pi_{W^\perp}Z\rangle .
+\]
+Indeed to first order the projection matrix changes by the block
+matrix with off-diagonal entries $B,B^*$ and zero diagonal blocks,
+by writing the projection onto a graph as
+$\binom{I}{B}(I+B^*B)^{-1}(I\ \ B^*)$.
+Both factors in the differential are nonzero and their norms
+are fixed by $g(W)$ and $\|Z\|^2=2$. Equality of the rank-one
+tensors thus determines $Z$ up to sign. Its simple extreme eigenlines
+determine the pair. A compact set with just one diameter pair
+admits two pieces by cutting it by the perpendicular bisector
+and using the two closed halves.
+
+Assume now that the diameter is preserved. Each endpoint has a
+unique lift, as in Section~\ref{sec:rp}. Put $a=n-1$.
+An incidence of $k$ distinct neighbors at one center consists of
+a ray $q$ and distinct rays $u_i\subset q^\perp$ with
+$P_q-P_{u_i}\in W$. If these $k$ matrices are independent, this is
+a smooth family of dimension
+\[
+ \dim G+a+k(a-1)-kc .
+\]
+Indeed, $q$ and the $u_i$ contribute $a$ and $k(a-1)$ parameters,
+and requiring a subspace of codimension $c$ to contain a specified
+$k$-plane costs $kc$ parameters. This follows from the Grassmannian
+of subspaces in its orthogonal complement. Local orthonormal frames
+give smooth product charts. We take an impossible Grassmannian
+choice to give the empty family.
+
+For almost every $W$ every such collection is independent.
+If a minimally dependent collection exists, a relation among the
+differences gives a relation among the $P_{u_i}$ with coefficients
+summing to zero by pairing with $P_q$. The positive and negative
+sides are equal positive semidefinite matrices, so the rays on each
+side span the same $t$-dimensional subspace of $q^\perp$. This uses
+that the kernel of a positive combination of projectors is the
+intersection of their kernels. Here $2\le t\le a$ by distinctness.
+There are at least $2t$ rays, so we can select $2t-1$ with independent
+differences. Count a choice of $q$, a $t$-plane in $q^\perp$,
+$2t-1$ rays in this plane and a $W$ containing their differences
+from $P_q$. The dimension above $\dim G$ is
+\[
+ a+t(a-t)+(2t-1)(t-1)-(2t-1)c
+ \le (2-t)a+t^2-3t+1\le1-t<0 .
+\]
+In the last step $a\ge t$ and $t\ge2$.
+The projections of these lower-dimensional families to $G$ are null
+by smooth charts. There are only finitely many choices of $t$.
+
+We can now apply Sard's theorem \cite{Sard} to the independent
+incidences for $1\le k\le N-c$. For almost every $W$ the nonempty
+fibers have dimensions $a+k(a-1-c)$. Projecting the smooth charts
+on compact coordinate cubes gives as many parameters for $S_k$.
+The third tool of Section 1 with empty exceptional set gives
+the bound, since
+\[
+ k+1+a+k(a-1-c)=a+1+k(a-c)\le 2a+1-c.
+\]
+If even the one-neighbor family is empty, the diameter cannot
+have been preserved.
+\end{proof}
+
+\section{All projections of the complex projective plane}\label{sec:cp}
+In this section let $V$ be the eight-dimensional real space of traceless Hermitian
+$3\times3$ matrices with inner product $\tr(AB)$. Write
+\[
+ \mathcal P=\{P=uu^*:u\in\C^3,\ \|u\|=1\},\qquad
+ C=\{P-I/3:P\in\mathcal P\}.
+\]
+
+\begin{theorem}\label{thm:all}
+For every $d$-dimensional subspace $W\subseteq V$ with $2\le d\le8$,
+the orthogonal projection $X=\pi_W(C)$ has affine dimension $d$,
+diameter $\sqrt2$ and
+\[
+ d\le b(X)\le d+1 .
+\]
+For $2\le d\le5$, both values occur and $b(X)=d$ on an open
+dense set of full measure in the Grassmannian. For $6\le d\le8$
+one always has $b(X)=d+1$. Projection onto any line gives
+Borsuk number two.
+\end{theorem}
+
+The cases $d=6,7,8$ are Theorems 23, 24 and 26 of \cite{v2}.
+We treat $2\le d\le5$ together. The main cases are projections
+to dimensions four and five. We use the following consequence of
+Corollary 33 of \cite{v2}. For a threshold $D>0$ let $b_D(Y)$
+be the least number of pieces of diameter below $D$ covering $Y$,
+with $b_D(\varnothing)=0$. If $Y\subset\R^d$ is compact and
+semialgebraic of diameter at most $D$, $F\subseteq Y$ is closed,
+and every point in $Y\setminus F$ has at most two neighbors
+at distance $D$ in $Y$, then
+\begin{equation}\label{eq:reduce}
+ b_D(Y)\le\max\{d+1,b_D(F)\}.
+\end{equation}
+Indeed, any two distinct incident diameter vectors are linearly
+independent, since opposite vectors would give a distance $2D$.
+
+\paragraph{Diameter pairs.}
+Put $U=W^\perp$ in $V$ and write $\pi,H$ for the projections onto
+$W,U$, extended to vanish on scalar matrices. The set $C$ affinely
+spans $V$, since a traceless Hermitian form constant on the unit
+sphere is zero. We have
+\[
+ \|\pi(P)-\pi(Q)\|^2
+ =2-2\tr(PQ)-\|H(P)-H(Q)\|^2 .
+\]
+For $d\ge2$ the determinant, being odd on the connected unit sphere
+of $W$, vanishes somewhere there. A nonzero singular traceless
+Hermitian matrix of order three has eigenvalues $t,0,-t$ with $t>0$.
+Thus $W$ contains a difference $P-Q$ of orthogonal projectors in
+$\mathcal P$, giving diameter $D=\sqrt2$.
+A pair attains $D$ precisely when $PQ=0$ and $H(P)=H(Q)$.
+Each endpoint has a unique lift to $\mathcal P$. Indeed, fixing a
+lift of its neighbor forces the same $H$-value on every lift of
+the endpoint, which already has its $\pi$-value fixed.
+
+\paragraph{Reducing the neighbors.}
+Identify each $P$ with its complex line when writing $P^\perp$.
+For a Hermitian matrix $A$ let $L_P(A)$ be the traceless part of its
+compression to $P^\perp$, extended by zero on $P$. Thus
+\[
+ L_P(A)=(I-P)A(I-P)-\tfrac12\tr((I-P)A)(I-P).
+\]
+Call $P$ exceptional if $\dim_{\R} L_P(U)\le1$, and let $F$ consist
+of diameter endpoints in $X$ whose lift is exceptional. The rank
+condition is closed since it is expressed by vanishing minors.
+Both $X$ and $F$ are compact semialgebraic sets by the projection
+theorem for semialgebraic sets \cite[Theorem 2.2.1]{BCR}. For $F$,
+one projects the compact set of pairs $(P,Q)$ satisfying the rank
+condition on $P$, $PQ=0$ and $H(P)=H(Q)$.
+
+Each endpoint $\pi(P)$ outside $F$ has at most two neighbors.
+Indeed the projectors $Q$ on $P^\perp$ form a sphere in a real
+affine three-space. Subtracting $(I-P)/2$ gives all traceless
+Hermitian matrices on the plane of norm $1/\sqrt2$, as seen from
+their two eigenvalues. The equations $\tr(AQ)=\tr(AP)$ for $A\in U$
+cut this sphere by affine equations whose normals span $L_P(U)$.
+Two independent equations leave at most two points.
+Consequently \eqref{eq:reduce} applies to $X,F$.
+
+\paragraph{A multiple lower bound.}
+Let $b_s(X)$ be the least number of indexed sets of diameter below
+$\diam X$ covering each point at least $s$ times, repetitions allowed.
+For $s\ge1$ and every $W$ of dimension $d\ge2$ we have
+\begin{equation}\label{eq:multi}
+ b_s(X)\ge 2s+d-2 .
+\end{equation}
+Indeed, take a compact $s$-fold cover by taking closures of any such
+cover and pad with empty sets if necessary to obtain at least $d-2$
+members. Let $f_i$ be distance to the $i$-th set in $W$, with
+$f_i=1$ for an empty set. For a unit $A\in W$ put
+\[
+ P_\pm(A)=A^2\pm A/\sqrt2 .
+\]
+By Borsuk--Ulam, the continuous odd map from $S^{d-1}$ to $\R^{d-1}$
+with coordinates $\det A$ and
+\[
+ f_i\bigl(\pi(P_+(A))\bigr)-f_i\bigl(\pi(P_-(A))\bigr),
+ \qquad 1\le i\le d-2 ,
+\]
+has a zero. At that zero the eigenvalues are $1/\sqrt2,0,-1/\sqrt2$,
+so $P_\pm(A)$ are the two extreme spectral projectors and their
+images form a diameter pair. Neither endpoint can belong to any
+of the first $d-2$ sets, since equal distance zero would put both
+there. Thus at least $2s$ further sets are required, proving
+\eqref{eq:multi}. If the determinant vanishes identically on $W$,
+omit that coordinate and use $d-1$ distances to get
+$b_s(X)\ge 2s+d-1$.
+
+\begin{lemma}\label{lem:triple}
+Suppose $2\le d\le5$. If some point of $F$ has three distinct
+neighbors in $F$, then $d=5$ and in a unitary basis $W$ is the
+space of all traceless real symmetric matrices.
+\end{lemma}
+\begin{proof}
+Write $P=uu^*$ for the lift of the common endpoint, and
+$Q_i$ for those of its three neighbors. Write $R_i=I-P-Q_i$.
+For each $A\in U$ the diagonal in the three lines $P,Q_i,R_i$
+is $(a,a,-2a)$ with $a=\tr(AP)$ independent of $i$.
+
+First, $a$ vanishes identically on $U$. Otherwise, for $A$ in
+the kernel of this functional both $L_P(A)$ and $L_{Q_i}(A)$
+vanish. In fact, each image space has dimension at most one and
+contains a matrix with nonzero diagonal, while these compressions
+have zero diagonal. Thus the only possible nonzero entries of $A$
+are between $P$ and $Q_i$. This for two distinct $Q_i$ forces
+$A=0$, contradicting $\dim U=8-d\ge3$.
+
+For each $i$ choose a unit vector $r_i$ in $R_i$. The values
+$u^*Ar_i$, as $A$ varies in $U$, span at most a real line in
+$\C$ by exceptionality of $Q_i$. Consider the real vector space
+of complex linear functionals on $P^\perp$ given by
+\[
+ \mathcal L=\{z\mapsto u^*Az:A\in U\}.
+\]
+Evaluation at $r_1,r_2$ is injective on $\mathcal L$, so its real
+dimension is at most two. Each $A$ is determined by this functional
+and $L_P(A)$ since $a=0$. Thus
+\[
+ 3\le\dim U\le\dim_{\R}\mathcal L+\dim_{\R} L_P(U)\le2+1 .
+\]
+Equality holds throughout, giving $d=5$.
+
+Choose a nonzero $B$ spanning $L_P(U)$. In an orthonormal basis
+of $P^\perp$ it is purely imaginary. Indeed if $f,g$ are unit
+eigenvectors for the opposite eigenvalues, use
+$(f+g)/\sqrt2$ and $i(f-g)/\sqrt2$. Its null rays, meaning those
+with $z^*Bz=0$, are exactly the rays with real representatives,
+since the equation is $\operatorname{Im}(\overline z_1z_2)=0$.
+All $R_i$ are null rays because $\tr(AR_i)=-2a=0$.
+Choose the $r_i$ real in this basis. Then $r_3=c_1r_1+c_2r_2$
+with both coefficients real and nonzero.
+
+The evaluation map on $r_1,r_2$ identifies $\mathcal L$ with
+the full product of two real lines $\ell_1,\ell_2\subset\C$ by
+the dimension equality. Its values at $r_3$ therefore fill
+$c_1\ell_1+c_2\ell_2$, which has dimension at most one.
+Hence $\ell_1=\ell_2$. Changing the phase of $u$ makes this
+line purely imaginary. All entries of $A\in U$ in the resulting
+basis are now purely imaginary. The space of such Hermitian
+matrices has real dimension three, so it equals $U$. Its orthogonal
+complement in $V$ is precisely the claimed real space.
+\end{proof}
+
+\paragraph{The upper bound.}
+If no point of $F$ has three neighbors in $F$, apply
+\eqref{eq:reduce} to $F,\varnothing$ and then to $X,F$ to get
+$b_D(X)\le d+1$. In the remaining case of Lemma~\ref{lem:triple},
+every diameter difference $P-Q$ is a real symmetric matrix,
+and $P,Q$ project onto its simple positive and negative eigenlines.
+They are therefore real. All diameter endpoints lie in the
+centered real projector set, which admits six strict pieces by
+Theorem 25 of \cite{v2}. Apply \eqref{eq:reduce} to $X$ with
+this real set in place of $F$ to obtain $b_D(X)\le6=d+1$.
+Finally any projection onto a line is covered by the two halves
+of its enclosing interval, each of strictly smaller diameter.
+
+\paragraph{A typical projection.}
+We now prove $b(X)=d$ for almost every $W$ with $2\le d\le5$.
+Use smooth volume on the real Grassmannian $G$ of $d$-planes
+in $V$. Put $c=8-d$, so $\dim G=dc$. For $k=1,2,3$ consider the
+incidence space of
+\[
+ (P,Q_1,\ldots,Q_k,W),\qquad P,Q_i\in\mathcal P,\quad
+ PQ_i=0,\quad Q_i\ne Q_j\ (i\ne j),\quad P-Q_i\in W.
+\]
+The $k$ differences are real linearly independent. A relation
+among them has coefficients summing to zero by pairing with $P$.
+It would therefore give an affine dependence among at most three
+distinct points on the sphere of projectors in $P^\perp$, which
+is impossible.
+
+For $k>d$ the incidence space is empty. Otherwise it is a smooth
+manifold of dimension
+\[
+ 4+2k+(d-k)c .
+\]
+Indeed $P$ ranges over a complex projective plane, and each $Q_i$
+over a complex projective line, subject only to the open condition
+of distinctness. After that choice $W$ contains the span of the
+$k$ differences, so the remaining choice is a $(d-k)$-plane in
+an $(8-k)$-space. Local orthonormal frames obtained by Gram--Schmidt
+give these product charts, with the Grassmannian coordinates
+given by graphs of linear maps.
+
+By Sard's theorem \cite{Sard} applied to projection onto $G$, almost
+every $W$ is a regular value for all three maps. The dimensions of
+the nonempty fibers for $k=1,2,3$ are therefore respectively
+\[
+ 6-c=d-2,\qquad 8-2c=2d-8,\qquad 10-3c=3d-14 .
+\]
+Negative dimension means that the fiber is empty.
+In particular the third fiber has dimension at most one. If three
+distinct neighbors occurred at any $P$, the affine equations on
+the sphere in $P^\perp$ would cut out at least a circle. By varying
+the three $Q_i$ independently in disjoint arcs we would obtain a
+three-dimensional submanifold of the fiber. Thus every point
+has at most two neighbors.
+
+The ordered tuples of $k$ distinct neighbors of a common point
+in $X$ are exactly the images of the corresponding fibers under
+$(P,Q_1,\ldots,Q_k,W)\mapsto(\pi(Q_1),\ldots,\pi(Q_k))$,
+by uniqueness of the lifts. They are covered by countably many
+Lipschitz images of bounded parameter sets of the indicated
+dimensions, by restricting smooth charts to compact coordinate
+cubes. Theorem 32 of \cite{v2}, with empty exceptional set, bounds
+$b_s(X)$ by the largest of $s$ and $(k+1)s$ plus the parameter
+dimension for each nonempty family of $k$-tuples. Hence
+\[
+ b_s(X)\le
+ \begin{cases}
+ 2s+d-2,&d=2,3,\\
+ \max\{2s+d-2,3s+2d-8\},&d=4,5.
+ \end{cases}
+\]
+Taking $s=1$ gives $b(X)\le d$. Together with \eqref{eq:multi}
+this proves the generic equality. The locus $b(X)=d$ is open.
+Indeed a compact strict cover by $d$ pieces pulls back to a compact
+cover of $C$ whose images still have diameter below $\sqrt2$ for
+all nearby projections, by uniform continuity. Full measure implies
+density.
+
+\paragraph{Sharpness of the upper bound.}
+For $d=2,3$ take any $d$-plane in the space of traceless Hermitian
+matrices supported on a fixed complex two-plane. Their determinants
+vanish, so the strengthened form of \eqref{eq:multi} gives
+$b(X)\ge d+1$. For $d=4,5$ take any $d$-plane in the traceless
+real symmetric space. Projection onto $W$ first projects onto
+that real space and then onto $W$. In particular $X$ contains
+the projection of the real projector set. By Theorem 25 of
+\cite{v2} this subset has the same diameter and requires $d+1$
+parts. This completes the proof of Theorem~\ref{thm:all}.
+\hfill$\square$
+
+\paragraph{Linear contractions.}
+The following observation applies to arbitrary compact sets.
+Let $T$ be a linear contraction on a finite-dimensional Euclidean
+domain, possibly with a different Euclidean target. Its subspace
+of equality is
+\[
+ W=\{v:\|Tv\|=\|v\|\}=\ker(I-T^*T),
+\]
+where the second equality uses positive semidefiniteness.
+If $Z$ is compact with positive diameter and
+$\diam\pi_W(Z)=\diam Z$, then
+\[
+ \diam T(Z)=\diam Z,\qquad b(T(Z))=b(\pi_W(Z)).
+\]
+Indeed, for either image, a pair of original points retains the
+original diameter exactly when it is a diameter pair of $Z$ with
+difference in $W$. Pull any strict cover of either image back to
+$Z$, take closures there and send the pieces to the other image.
+The closures preserve the strict bounds in the first image by
+continuity. In the second image the pieces are compact and contain
+no diameter pair. This gives both inequalities and preserves any
+prescribed covering multiplicity.
+
+\begin{corollary}
+For every linear contraction $T$ on $V$ with equality subspace $W$
+of dimension $2\le d\le8$, the image $T(C)$ has diameter $\sqrt2$
+and $b(T(C))=b(\pi_W(C))\le d+1$, with equality in the bound for
+$6\le d\le8$.
+\end{corollary}
+
+\section{Affine images of the real order-four projector set in four dimensions}
+\label{sec:affine-four}
+
+\begin{theorem}\label{thm:affine-four}
+Let $A_1,\ldots,A_4$ be real symmetric $4\times4$ matrices.
+If the compact set
+\[
+ X=\{\Phi(q)=(q^{\mathsf T}A_iq)_{i=1}^4:\ q\in\R^4,\ \|q\|=1\}
+\]
+has positive diameter, then $b(X)\le5$.
+Equivalently, every nonconstant affine image in $\R^4$ of the
+rank-one projectors on $\R^4$ admits five parts of smaller diameter.
+\end{theorem}
+
+Here affine translations can be absorbed by adding scalar matrices.
+We work on real projective space, using unit representatives for rays.
+Put $D=\diam X$. A neighbor of a point means a point at distance $D$.
+Every neighbor is an extreme point of $\conv X$, since it lies on
+the boundary of a strictly convex ball of radius $D$ containing $X$.
+For neighbors $x=\Phi(q)$ and $y=\Phi(u)$ put $a=x-y$ and
+$A(a)=\sum_i a_i A_i$. The inequalities
+\begin{equation}\label{eq:affine-ball}
+ 2\langle a,x-z\rangle\ge\|x-z\|^2,\qquad
+ 2\langle a,z-y\rangle\ge\|z-y\|^2 \qquad (z\in X)
+\end{equation}
+follow by expanding the two ball conditions. Thus $q$ and $u$
+are top and bottom eigenvectors of $A(a)$, respectively, and are
+orthogonal. Every top eigenvector represents $x$ and every bottom
+eigenvector represents $y$.
+
+\paragraph{Removing dependent triples.}
+Let $E$ be the closure of the set of points having at least two
+neighbors. By \cite[Theorem 29]{v2} it suffices to prove
+$b_D(E)\le5$. For $y\in X$ consider the smooth function
+$g_y(q)=\|\Phi(q)-y\|^2$ on $\R P^3$. If this function has a
+unique nondegenerate maximum then $y\notin E$. Indeed, uniqueness
+persists near $y$, by the implicit function theorem near the
+maximizing ray and compactness away from it.
+
+For any $x\in X$, the vectors to any three distinct neighbors in
+$E$ are linearly independent. Suppose otherwise, and write
+$a_i=x-y_i$ for the three vectors. They have length $D$ and pairwise
+angles at most $\pi/3$. Hence in their common plane one lies
+strictly between the others in angular order. Write
+\[
+ a_2=c_1a_1+c_3a_3,\qquad c_1,c_3>0,\qquad \lambda=c_1+c_3>1 ,
+\]
+where the last inequality is strict by the triangle inequality
+and distinctness.
+
+We claim that the top eigenspace $U$ of $A(a_2)$ is one-dimensional.
+It is contained in the top eigenspaces for $a_1,a_3$, since any
+representative of $x$ simultaneously maximizes the three forms
+and both coefficients are positive. Hence the three $y_i$ have
+representatives in $U^\perp$. If $\dim U\ge2$, distinctness forces
+$\dim U^\perp=2$. On its projective line, writing a unit vector
+as $v=e\cos\theta+f\sin\theta$ in an orthonormal basis, $\Phi(v)$
+is affine in $(\cos2\theta,\sin2\theta)$. Thus
+$D^2-\|x-\Phi(v)\|^2$ is a nonnegative trigonometric polynomial of
+degree at most two in $2\theta$. Its three distinct zeros force it
+to vanish identically. Indeed, each zero has multiplicity at least
+two, and multiplication by $e^{4i\theta}$ gives an ordinary polynomial
+of degree at most four in $e^{2i\theta}$. The three distinct points
+$y_i$ on a sphere are noncollinear and their plane contains $x$.
+The ellipse traced by $\Phi(v)$ therefore lies in that plane and
+on the circle of radius $D$ about $x$. It is the entire circle,
+since a nondegenerate ellipse contained in a circle equals it.
+This contradicts the diameter.
+
+Let $q$ represent $x$. Summing \eqref{eq:affine-ball} with weights
+$c_1,c_3$ gives $2\langle a_2,x-z\rangle\ge\lambda\|x-z\|^2$.
+Consequently for every unit $v$,
+\[
+ D^2-g_{y_2}(v)\ge
+ 2(1-1/\lambda)\langle a_2,x-\Phi(v)\rangle
+ \ge c\bigl(1-(q^{\mathsf T}v)^2\bigr)
+\]
+for some $c>0$, by the gap below the simple top eigenvalue of
+$A(a_2)$. The maximum is unique and its Hessian negative definite,
+as is seen in coordinates $v=(q+w)/\sqrt{1+\|w\|^2}$ with $w\perp q$.
+Thus $y_2\notin E$, a contradiction.
+
+\paragraph{Reduction to small differential rank.}
+Let $K$ be the set of all diameter endpoints $\Phi(q)$ with
+$\operatorname{rank}d\Phi_q\le1$ for some representative $q$.
+It is compact. At a center $x\in E\setminus K$ the vectors to
+all its neighbors are orthogonal to the image of $d\Phi_q$ at
+any representative of $x$. Since that image has dimension at
+least two, the preceding argument leaves at most two neighbors
+in $E$. By the Tarski--Seidenberg theorem $E$ is semialgebraic,
+since $X$ is the image of the unit sphere by a polynomial map and
+the conditions defining $E$, including closure, are first-order
+conditions over the reals. Applying \cite[Corollary 33]{v2}
+to $E$ with closed subset $E\cap K$, we need only prove
+$b_D(K)\le5$.
+
+\paragraph{Small sets of rays.}
+We record a finite bound. Any set of at most ten rays in $\R^4$
+can be colored with five colors so orthogonal rays have different
+colors. Otherwise a smallest counterexample, of size $n\le10$,
+has minimum degree at least five in its orthogonality graph.
+If every two-dimensional vector space contains at most two rays,
+each pair has at most two common neighbors. Counting pairs of
+neighbors gives $10n\le 2\binom n2$, impossible.
+Take $m\ge3$ rays in a two-dimensional space $P$, counting all
+those in $P$, and $k$ rays in $P^\perp$. Each ray in $P$ has
+at most one neighbor there. Each ray outside both spaces is
+orthogonal to at most one ray in $P$. Hence
+\[
+ 4m\le mk+10-m-k ,
+\]
+so $k\ge3$. Use two colors on each of the two spaces, with disjoint
+palettes and both colors used in each space. This is possible
+since the graph within each space is a matching with isolated
+vertices. The remaining at most four rays each have at least three
+colors available. If there are four, $m=k=3$ and every ray of $P$
+has a neighbor among the four by the degree bound. Thus the
+available lists have union of size at least four, since the four
+rays cannot all forbid the same color of $P$. In this case distinct
+available colors can be chosen. Indeed, if the first three lists
+have union of size three, give the fourth an outside color and use
+the three common colors. Otherwise reserve any color of the fourth
+list and choose distinct colors for the first three, which still
+have at least two each and at least three in union. For at most
+three remaining rays the initial lists already allow a greedy choice.
+
+\paragraph{Bilinear forms and invariant subspaces.}
+Choose one unit representative $q$ with $\operatorname{rank}d\Phi_q\le1$
+for each point of $K$. Define
+\[
+ B(q,u)=(q^{\mathsf T}u,q^{\mathsf T}A_1u,\ldots,q^{\mathsf T}A_4u)
+ \in\R^5,\qquad L(q)=B(q,\R^4).
+\]
+For every chosen representative $\dim L(q)\le2$, since $B(q,q)$
+has first coordinate one and $B(q,q^\perp)$ has dimension at most
+one by the differential condition. For two distinct chosen
+representatives $q,u$, a nonzero $B(q,u)$ is never proportional
+to $B(q,q)$. In fact proportionality would give
+$B(q,u)=cB(q,q)$ with $c=q^{\mathsf T}u$, $0<|c|<1$. Writing
+$u=cq+\sqrt{1-c^2}\,v$ gives $B(q,v)=0$ and
+$\Phi(u)=c^2\Phi(q)+(1-c^2)\Phi(v)$, impossible by extremality
+and distinctness of the images.
+
+Take a maximal linearly independent family $q_1,\ldots,q_m$ of
+chosen representatives. Write $L_i=L(q_i)$, $b_i=B(q_i,q_i)$
+and $b_{ij}=B(q_i,q_j)$. Make a graph on the indices by joining
+$i,j$ precisely when $b_{ij}\ne0$. On any connected set of $t$
+indices the sum of the corresponding $L_i$ has dimension at most
+$t+1$. Start with dimension at most two and adjoin vertices along
+edges, using the nonzero intersections. In particular for any
+subset of at most three indices the values of $B$ on pairs of
+vectors from their span generate a space of dimension at most
+four. In the disconnected case this follows as well since mixed
+terms between components vanish and two basis vectors alone
+give at most three values up to linear span.
+
+If $m\le3$, it follows that $K$ has affine dimension at most three,
+as the first coordinate of $B(q,q)$ is one. The classical Borsuk
+theorem in three dimensions \cite{Grunbaum} gives $b_D(K)\le4$. We can also assume
+$X$ has affine dimension four, by the same theorem. Henceforth
+$m=4$ and $\sum_i L_i=\R^5$, since these spaces contain every
+$B(q_i,q_j)$ and the $q_i$ form a basis.
+
+If the graph is disconnected, the components give an orthogonal
+splitting with all mixed terms zero, since the first entry of
+$B$ is the scalar product. If a singleton is split off from three
+other vertices, every diameter endpoint is the image of a ray
+in one of the two spaces. Indeed the image of a mixed ray is a
+convex combination of the images of its two normalized components.
+The three-vector block has image of affine dimension at most three
+by the preceding argument, costing four labels, and the singleton
+costs one.
+
+We may also exclude any orthogonal decomposition into two
+two-dimensional spaces with all mixed terms zero, whether or not
+it comes from the graph. Here all diameter endpoints lie on the
+two corresponding ellipses, allowing segments and points.
+A proper ellipse with unequal semiaxes and diameter $D$ takes
+two labels, since only the major axis realizes the diameter.
+The same bound holds for segments and for smaller diameters.
+A circle of diameter $D$ takes three labels by arcs of one third
+of a turn. If both are such circles, some pair across them is
+at distance less than $D$. Otherwise the two direction planes
+are orthogonal and the difference of the centers is perpendicular
+to both, by expanding the squared distances. This forces a common
+center, giving cross distances $D/\sqrt2$. Thus we can share a
+label on small closed arcs around the chosen pair. The remaining
+closed arc of each circle has length less than a full turn and
+takes two labels by bisection.
+
+\paragraph{The connected case.}
+We prove that $K$ has at most ten points, so the finite bound
+above applies by orthogonality of diameter pairs. The graph is
+now connected, and the dimension bound $4+1$ is attained.
+Thus every $L_i$ has dimension two, and in any ordering along
+a spanning tree each new $L_i$ meets the preceding sum in exactly
+the one-dimensional space along the joining edge. We write
+$[w]$ for the one-dimensional span of $w\ne0$.
+
+We first record a counting rule. Call an index $i$ a leaf if
+\[
+ L_i\cap\sum_{j\ne i}L_j
+\]
+is one-dimensional. Then $b_i$ is outside the sum of the other
+spaces, by the nonproportionality proved above. For any further
+chosen representative $q=\sum_i a_iq_i$, write $w_i=B(q,q_i)$.
+Their span is $L(q)$ and has dimension at most two. If $i$ is a
+leaf with $a_i\ne0$, then $w_i$ has nonzero image modulo the sum
+of the other spaces. Thus the $w_j$ for $j\ne i$ together span at
+most one dimension. If two leaves $i,j$ have nonzero coefficients,
+then $w_k=w_l=0$ on the remaining two indices. For each pair of
+leaves this allows at most one further ray. In fact, the kernels
+of $B(q_k,\cdot)$ and $B(q_l,\cdot)$ both have dimension two
+and are distinct. If they coincided, their common kernel would
+equal $\operatorname{span}(q_k,q_l)^\perp$ by the first coordinates,
+giving the excluded orthogonal splitting into two planes. Thus
+their intersection has dimension at most one.
+
+Choose a spanning tree. If it is a star, its three outer indices
+are leaves by ordering any one of them last. The central space
+meets each outer space along the direction of its joining edge.
+We will also use this configuration when the tree is a path.
+Indeed if the path is $1,2,3,4$ and $[b_{12}]=[b_{23}]$, then
+$L_1,L_2,L_3$ contain the same direction and $L_3$ meets $L_4$
+along $[b_{34}]$. We may regard $L_3$ as central, with three
+outer spaces meeting it in lines, without requiring $b_{13}\ne0$.
+The analogous description holds if $[b_{23}]=[b_{34}]$.
+
+In any of these configurations let $c$ be central, and for the
+three outer indices $i$ put $P_i=L_i\cap L_c$. These intersections
+have dimension one, and the three outer spaces contribute
+independent dimensions modulo $L_c$ since the total dimension is
+five. Thus each outer index is a leaf. If all $P_i$ coincide, the
+central index too is a leaf, since the sum of the three outer
+spaces then has dimension four. Every further ray uses at least
+two indices, giving at most $\binom42=6$ further rays.
+
+Otherwise there are at most three further rays using two outer
+indices. A remaining ray must be supported on $c$ and just one
+outer index $i$, with both coefficients nonzero. There is an outer
+$j$ with $P_j\ne P_i$ and $b_{jc}\ne0$. Indeed two outer spaces
+with different $P$ have zero intersection, so each group with
+the same $P$ needs an edge to the center for connectivity.
+We have $w_j=a_c b_{jc}\ne0$ and
+\[
+ w_c=a_c b_c+a_i b_{ic}\in P_j
+\]
+by the counting rule for the leaf $i$. Since $b_c\notin P_j$,
+this determines at most one ratio $a_i/a_c$. There are at most
+three such rays, again giving at most six further rays.
+
+It remains to treat the path $1,2,3,4$ with distinct consecutive
+edge directions. Put $e=b_{12},f=b_{23},g=b_{34}$. Then
+$L_2=\operatorname{span}(e,f)$ and $L_3=\operatorname{span}(f,g)$.
+The vectors $b_1,e,f,g,b_4$ form a basis of $\R^5$, by the total
+dimension and nonproportionality. Thus nonconsecutive spaces
+have zero intersection, so all nonconsecutive $b_{ij}$ vanish.
+The ends are leaves and we may write
+\[
+ b_2=\alpha e+\beta f,\qquad b_3=\gamma f+\delta g,
+ \qquad \alpha\beta\gamma\delta\ne0.
+\]
+There is at most one further ray using both ends. If $a_1\ne0$
+and $a_4=0$, the three vectors
+\[
+ w_2=(a_1+\alpha a_2)e+(\beta a_2+a_3)f,\quad
+ w_3=(a_2+\gamma a_3)f+\delta a_3g,\quad w_4=a_3g
+\]
+span at most one dimension. When $a_3\ne0$, we need
+$a_2=-\gamma a_3$ and $w_2=0$, allowing at most one ray.
+When $a_3=0$ we have $a_2\ne0$, so $a_1=-\alpha a_2$, again at
+most one. The other end contributes at most two by reversal.
+If neither end is used, then $a_2a_3\ne0$ and $w_1=a_2e,w_4=a_3g$
+force the $f$ coefficient of $w_2$ to vanish, allowing at most
+one ray. Thus there are at most $1+2+2+1=6$ further rays in
+this final case. Including the four basis rays proves the bound
+of ten and completes the proof of Theorem~\ref{thm:affine-four}.
+\hfill$\square$
+
+\section{Convex hulls}
+Every conclusion in this paper about the Borsuk number of a
+compact projector image applies unchanged to any set between the
+image and its convex hull. More generally, let $Z$ be compact of
+diameter $D>0$ in Euclidean space. Its convex hull is compact,
+with the same diameter. Every diameter endpoint of the hull is
+extreme by the ball argument and therefore belongs to $Z$.
+Take a compact strict cover of $Z$ and enlarge the pieces slightly
+in the hull, retaining the strict bounds. These cover a neighborhood
+of $Z$. The compact remainder outside the interior of their union
+contains no diameter endpoint and can be added to every piece.
+This proves the assertion by restriction. For multiple covers use
+the interior of the set covered at least $s$ times instead.
+In particular the results give partitions of the corresponding
+images of positive semidefinite matrices of trace one, by spectral
+decomposition.
+
+\section*{Verification and provenance}
+The geometric theorems have written proofs.
+The companion repository includes a symbolic check of the four-dimensional
+matrix example and a Lean verification of the distance inequalities
+for the middle of three chords in Section~\ref{sec:drop}.
+The full projection theorems have not been formalized. Alexander Kolpakov
+directed the investigation. OpenAI Codex assisted with discovery,
+proof checking, the symbolic check and the writing of this paper.
+This supplement is distributed under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+
+\begin{thebibliography}{9}
+\bibitem{OpenAI} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026}{A nine-dimensional counterexample to Borsuk's covering assertion}.
+Preprint, September 23, 2026.
+\bibitem{PullProj} Aditya Reddy Pullagurla.
+\href{https://doi.org/10.5281/zenodo.24864360}{A tetrahedrally
+symmetric 28-point set in $\R^3$ with a triangle-free 4-chromatic
+diameter graph, and covers of the hyperplane projections of the
+real projector set in $\R^9$ by nine sets of smaller diameter}.
+Zenodo 24864360 (2026).
+
+\bibitem{v2} A. Kolpakov.
+\href{https://hexagonmath.org/abs/2612.08201v2}{Sharp Borsuk partitions
+of projector images and bounds for arbitrary sets}.
+Hexagon 2612.08201v2 (2026).
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy.
+\emph{Real Algebraic Geometry}. Ergebnisse der Mathematik und ihrer
+Grenzgebiete (3), vol.~36, Springer, 1998.
+\bibitem{Grunbaum} B. Gr\"unbaum.
+\href{https://doi.org/10.1017/S0305004100032849}{A simple proof of
+Borsuk's conjecture in three dimensions}. Proc. Cambridge Philos.
+Soc. \textbf{53} (1957), 776--778.
+\bibitem{Sard} A. Sard. The measure of the critical values of
+differentiable maps. \emph{Bulletin of the American Mathematical
+Society} \textbf{48} (1942), 883--890.
+\end{thebibliography}
+\end{document}
