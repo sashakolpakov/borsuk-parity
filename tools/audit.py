@@ -1,4 +1,4 @@
-"""Build the main Lean library, check its axiom report and reproduce Table 1."""
+"""Build the main Lean library, check its axiom report and check all three tables."""
 import re
 import subprocess
 import sys
@@ -28,6 +28,9 @@ def main():
         if not {d.strip() for d in deps.split(",")} <= allowed:
             raise SystemExit(f"Unexpected axiom in {name}")
     run(sys.executable, "tools/counts.py")
+    run(sys.executable, "tools/verify.py")
+    run(sys.executable, "-B", "tools/tetrahedra.py")
+    run(sys.executable, "-B", "tools/d4/verify.py")
 
 
 if __name__ == "__main__":

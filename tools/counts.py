@@ -25,7 +25,7 @@ def reproduce():
     counts = {4: 15, 5: 32, 6: 44}
     for n in range(7, 21):
         if n <= 11:
-            count = 2**(n-1) + 2*n
+            count = 2**(n-1) + 2*n - int(n >= 10)
         else:
             sizes = BLOCKS[n]
             assert sum(sizes) == n
@@ -45,6 +45,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions require running without -O.")
     tex = (Path(__file__).resolve().parents[1]/"paper"/"borsuk.tex").read_text()
+    tex = tex.split(r"\label{tab:counts}", 1)[1].split(r"\end{tabular}", 1)[0]
     printed = re.findall(r"(?m)^(\d+)&([0-9,]+)&([0-9,]+)&", tex)
     rows = [tuple(int(s.replace(",", "")) for s in row) for row in printed]
     actual = list(reproduce())
