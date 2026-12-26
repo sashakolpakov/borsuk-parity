@@ -71,28 +71,62 @@ through eight.
 
 ## Verification
 
-[Lean 4.35.0](lean-toolchain) verifies Theorems 1 and 3 and the
-[middle chord estimates](BorsukParity/Middle.lean) in §21.1.
-[The main declaration](BorsukParity.lean) uses
-[Chen's pinned reduction](https://github.com/zsc907/Borsuk_research/tree/41e9519e06cdbe77e3640f34a551fdd3a3c13a58)
-and its definition of a strict partition. The other proofs are written
-mathematics. The computational checks cover the following claims.
+### Lean proofs
+
+[Lean 4.35.0](lean-toolchain) verifies **Theorems 1 and 3** in all stated
+dimensions. In [the root module](BorsukParity.lean), `sphere_parity`
+gives the closed cover of the unit sphere and `borsuk_bound` gives the
+strict partition with $2^{d-3}+2d-2$ parts for $d\ge9$. The latter uses
+[Chen's pinned reduction](https://github.com/zsc907/Borsuk_research/tree/41e9519e06cdbe77e3640f34a551fdd3a3c13a58).
+The table includes proofs added after the verification note in the PDF.
+
+| Section | What Lean proves |
+|---|---|
+| §§8–9 | [Chord contraction, endpoint uniqueness and joint directional width](BorsukParity/Chords.lean). [Selection](BorsukParity/Selection.lean), [independent sampling](BorsukParity/Sampling.lean) and [repairs](BorsukParity/Repairs.lean) give the [unpaired partition bound](BorsukParity/SampledCover.lean) below. |
+| §11 | [Polar estimates](BorsukParity/Polars.lean) include the sharp height-loss infimum, variance deduction and two-pole integral bound with the attained triangle minimum. The spectral and mean-width estimates are inputs. |
+| §14 | [Latitude calculation](BorsukParity/Latitude.lean) proves $G(1+H^2/D)<1.18468^2$ throughout the rectangle. The cleared polynomial exceeds $0.00002366$ everywhere, by exact arithmetic. |
+| §§17, 26 | On a compact set of positive diameter, [multiple covers](BorsukParity/Multiplicity.lean) extend from any subset containing every diameter endpoint. [Taking the closure](BorsukParity/Hulls.lean) preserves the label counts of bounded sets. A compact set and every set between it and its closed convex hull have the same counts. |
+| §21.1 | [The middle chord argument](BorsukParity/Middle.lean) gives the weighted ball and squared distance inequalities and uniqueness of the diameter neighbor in the image. |
+| §§24, 26 | For compact sets of positive diameter, [a linear contraction](BorsukParity/Contractions.lean) gives the same partition and multiple-cover counts as projection onto $\ker(I-T^*T)$ when this projection preserves the original diameter. |
+
+For §8, `borsuk_of_patch_probability` assumes a lower bound $P$ on
+single-trial success for each patch and a lower bound $C>0$ on the
+measure of each opposite cap pair. For each trial count $n$ it gives a strict
+partition of every bounded set of positive diameter into at most
+$n+\lfloor(1-P)^n/C\rfloor+1$ pieces. The proof checks joint
+measurability, averages over the independent trials and packs the
+unhit chords.
+
+The spherical integral formulas, the estimate for pairing repairs and
+the asymptotic probability argument remain written proofs. Lean therefore
+does not yet certify the numerical chord tables or Theorem 15 end to end.
+The branching theorem and the dimension-specific projector results also
+remain outside the formalization.
+
+### Reproducing the checks
+
+[The axiom audit](AxiomAudit.lean) checks the transitive dependencies of
+every declaration in the local Lean modules, including private lemmas.
+It allows only `propext`, `Classical.choice` and `Quot.sound`.
+[The audit script](tools/audit.py) checks the module list against the
+source tree. Its default run also checks the following computations.
 
 - [Spherical counts](tools/counts.py) and [generator products](tools/small/check_cap.py).
 - [Chord certificates](tools/chords/chords.csv) and [exact verifier](tools/chords/certify.py) for 90 bounds, plus the [latitude inequalities](tools/chords/latitude.py).
-- [Nine-point graph enumeration](tools/tetrahedra.py), [large-radius checks](tools/d4/README.md) and [small-radius checks](tools/d4small/README.md).
+- [Nine-point graph enumeration](tools/tetrahedra.py) and [large-radius checks](tools/d4/README.md).
 
 With elan, Git and Python 3.10 or later, run the following from the root.
-The first run downloads the pinned dependencies. The main audit checks
-the Lean build and axioms, the tables and their inputs, the enumeration
-and the large-radius certificate.
+The first run downloads the pinned dependencies.
 
 ```sh
 lake exe cache get
 python3 -B tools/audit.py
 ```
 
-The small-radius certificate requires Clang. The independent symbolic
+To check just the formal proofs and replay the local modules through
+the Lean kernel, run `python3 -B tools/audit.py --lean-only --replay`.
+
+The [small-radius certificate](tools/d4small/README.md) requires Clang. The independent symbolic
 check of the matrix example in §21.1 requires SymPy.
 
 ```sh
