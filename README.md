@@ -6,7 +6,7 @@ Every bounded set of positive diameter in nine-dimensional Euclidean space
 can be partitioned into at most **80 sets of strictly smaller diameter**.
 The bound in ten dimensions is **146**.
 
-[Manuscript (PDF)](paper/borsuk.pdf) · [LaTeX source](paper/borsuk.tex) · [Lean statements](BorsukParity.lean)
+[Hexagon 2612.08201v1](https://hexagonmath.org/abs/2612.08201v1) · [Manuscript (PDF)](paper/borsuk.pdf) · [LaTeX source](paper/borsuk.tex) · [Lean statements](BorsukParity.lean)
 
 ## Main theorem
 
