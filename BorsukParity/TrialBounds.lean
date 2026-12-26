@@ -84,10 +84,11 @@ private theorem trial_bound (hv : r.valid) :
   apply (div_lt_div_iff_of_pos_right hz).mpr
   exact_mod_cast hu
 
-private theorem rank_bound (hv : r.valid) :
+theorem rank_bound (hr : 0 < r.radius) (hr' : 4*r.radius < 10^8)
+    (hn : r.d*r.num < r.den)
+    (hd : (r.d+1)*r.den < 2*(r.singles+1)*(r.den-r.d*r.num)) :
     0 < r.radiusReal ∧ r.radiusReal < 1/4 ∧
     r.d * repairDelta r.radiusReal < 1 ∧ unpairedLimit r.d r.radiusReal ≤ r.singles := by
-  obtain ⟨_, hr, hr', _, _, hn, hd, _, _⟩ := hv
   have h₀ : 0 < r.radiusReal := by unfold radiusReal; positivity
   have h₁ : r.radiusReal < 1/4 := by
     have hl : (4:ℝ)*r.radius < 10^8 := by exact_mod_cast hr'
@@ -134,11 +135,11 @@ theorem table_partition {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
     (hcap : ∀ u : E, ‖u‖ = 1 → r.capReal ≤ ν.real (capPair c r.radiusReal u))
     (hb : IsBounded X) (hpos : 0 < diam X) : StrictPartition X r.pieces := by
   have hv := all_valid r hr
-  obtain ⟨h₀, h₁, hδ, hD⟩ := Row.rank_bound hv
+  obtain ⟨_, hr₀, hr₁, _, _, hn, hd', _, hcount⟩ := all_valid r hr
+  obtain ⟨h₀, h₁, hδ, hD⟩ := Row.rank_bound (r := r) hr₀ hr₁ hn hd'
   obtain ⟨hp, hp', hc, hB⟩ := Row.trial_bound hv
   have h := borsuk_of_paired_probability hd hv.1 h₀ h₁ hδ hp hp' hc hgood hcap r.trials hb hpos
   rw [← strictMultiCover_one_iff hb, ← coverBelow_diam] at h ⊢
-  obtain ⟨_, _, _, _, _, _, _, _, hcount⟩ := hv
   exact h.pad hpos (by unfold repairCost; omega)
 
 end BorsukParity.TrialData

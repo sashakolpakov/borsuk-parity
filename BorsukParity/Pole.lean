@@ -123,7 +123,7 @@ omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] 
 /-- Choose a measurable maximizer, resolving ties by a fixed order.
 The last assertion lets us change the input by any transformation
 preserving the score ordering, including the passage to a meridian. -/
-private theorem choose_maximizer {X : Type*} [MeasurableSpace X] {A : Set E}
+theorem choose_maximizer {X : Type*} [MeasurableSpace X] {A : Set E}
     (hA : A.Finite) (hne : A.Nonempty) (s : X → E → ℝ)
     (hs : ∀ g : X → E, Measurable g → Measurable (fun x => s x (g x))) :
     ∃ g : X → E, Measurable g ∧ (∀ x, g x ∈ A) ∧

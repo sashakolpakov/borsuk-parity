@@ -26,7 +26,7 @@ def missesSide (X : Set E) (r : ℝ) (w z : E) : Prop :=
   ∃ x y a : X, dist (x : E) (y : E) = 1 ∧ dist ((x : E) - y) z ≤ r ∧
     dist (x : E) (a : E) = diam X ∧ ⟪w, (x : E) - a⟫_ℝ ≤ 0
 
-private theorem closed_missesSide {Y : Type*} [TopologicalSpace Y]
+theorem closed_missesSide {Y : Type*} [TopologicalSpace Y]
     {w z : Y → E} (hX : IsCompact X) (hw : Continuous w) (hz : Continuous z) :
     IsClosed {p | missesSide X r (w p) (z p)} := by
   let : CompactSpace X := isCompact_iff_compactSpace.mp hX
@@ -107,7 +107,7 @@ private theorem disjoint_capPair {u v : E} (h : 2*r < dist u v)
     rw [dist_neg_neg] at he
     exact h.not_ge he.le
 
-private theorem miss_of_unselected {x y z w : E} (hx : x ∈ X) (hy : y ∈ X)
+theorem miss_of_unselected {x y z w : E} (hx : x ∈ X) (hy : y ∈ X)
     (hxy : dist x y = 1) (h : x ∉ selected X w) (hz : dist (x - y) z < r) :
     missesSide X r w z := by
   unfold selected at h
@@ -133,19 +133,13 @@ variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
   {μ ν : Measure (Directions E)} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
   {P C : ℝ}
 
-/-- Average over samples, then count disjoint pairs of caps around
-separated unhit chords. The same sample works for either repair rule. -/
-theorem packing_of_patch_probability (hX : IsCompact X)
-    (hp : 0 ≤ P) (hp' : P ≤ 1) (hC : 0 < C)
-    (hgood : ∀ e, μ.real {w | badPatch X c r w e} ≤ 1 - P)
-    (hcap : ∀ u : E, ‖u‖ = 1 → C ≤ ν.real (capPair c r u)) (n : ℕ) :
-    ∃ w : Fin n → E, UnhitPackingBound X w r ⌊(1-P)^n / C⌋₊ := by
-  have hb : IsClosed {p : Directions E × Directions E | badPatch X c r p.1 p.2} := by
-    have hw : Continuous (fun p : Directions E × Directions E => (p.1 : E)) := by fun_prop
-    have he : Continuous (fun p : Directions E × Directions E => c • (p.2 : E)) := by fun_prop
-    exact (closed_missesSide hX hw he).inter (closed_missesSide hX hw he.neg)
-  obtain ⟨w, hw⟩ := exists_sample_bound (ν := ν) (badPatch X c r) hb.measurableSet hp hp' hgood n
-  refine ⟨fun i => (w i : E), ?_⟩
+omit [SecondCountableTopology E] in
+/-- Pack any family of chords whose cap pairs lie in one set of centers. -/
+theorem packing_of_caps {R : E → E → Prop} {Z : Set (Directions E)} {b : ℝ}
+    (hC : 0 < C) (hcap : ∀ u : E, ‖u‖ = 1 → C ≤ ν.real (capPair c r u))
+    (hR : ∀ x y, R x y → dist x y = 1)
+    (hZ : ∀ x y, R x y → capPair c r (x-y) ⊆ Z) (hb : ν.real Z ≤ b) :
+    PackingBound R r ⌊b / C⌋₊ := by
   intro m x y hu hs
   let A := fun i => capPair c r (x i - y i)
   have hdis : Pairwise (Function.onFun Disjoint A) := by
@@ -158,16 +152,32 @@ theorem packing_of_patch_probability (hX : IsCompact X)
     have he : Continuous (fun e : Directions E => c • (e : E)) := by fun_prop
     exact (isOpen_lt (continuous_const.dist he) continuous_const).union
       (isOpen_lt (continuous_const.dist he) continuous_const)
-  have hsub : (⋃ i, A i) ⊆ {e | ∀ i, badPatch X c r (w i) e} :=
-    iUnion_subset fun i => capPair_unhit (w := w) (hu i)
+  have hsub : (⋃ i, A i) ⊆ Z :=
+    iUnion_subset fun i => hZ _ _ (hu i)
   apply Nat.le_floor
   rw [le_div_iff₀ hC]
   calc
     (m : ℝ) * C = ∑ _i : Fin m, C := by simp
     _ ≤ ∑ i, ν.real (A i) := Finset.sum_le_sum fun i _ =>
-      hcap _ (by rw [← dist_eq_norm]; exact (hu i).2.2.1)
+      hcap _ (by rw [← dist_eq_norm]; exact hR _ _ (hu i))
     _ = ν.real (⋃ i, A i) := (measureReal_iUnion_fintype hdis hm).symm
-    _ ≤ (1-P)^n := (measureReal_mono hsub).trans hw
+    _ ≤ b := (measureReal_mono hsub).trans hb
+
+/-- Average over samples, then count disjoint pairs of caps around
+separated unhit chords. The same sample works for either repair rule. -/
+theorem packing_of_patch_probability (hX : IsCompact X)
+    (hp : 0 ≤ P) (hp' : P ≤ 1) (hC : 0 < C)
+    (hgood : ∀ e, μ.real {w | badPatch X c r w e} ≤ 1 - P)
+    (hcap : ∀ u : E, ‖u‖ = 1 → C ≤ ν.real (capPair c r u)) (n : ℕ) :
+    ∃ w : Fin n → E, UnhitPackingBound X w r ⌊(1-P)^n / C⌋₊ := by
+  have hb : IsClosed {p : Directions E × Directions E | badPatch X c r p.1 p.2} := by
+    have hw : Continuous (fun p : Directions E × Directions E => (p.1 : E)) := by fun_prop
+    have he : Continuous (fun p : Directions E × Directions E => c • (p.2 : E)) := by fun_prop
+    exact (closed_missesSide hX hw he).inter (closed_missesSide hX hw he.neg)
+  obtain ⟨w, hw⟩ := exists_sample_bound (ν := ν) (badPatch X c r) hb.measurableSet hp hp' hgood n
+  exact ⟨fun i => (w i : E), packing_of_caps hC hcap
+    (R := Unhit X (fun i => (w i : E))) (fun _ _ h => h.2.2.1)
+    (fun _ _ h => capPair_unhit (w := w) h) hw⟩
 
 /-- From the two single-cap probability inputs to an actual strict partition.
 This gives the bound without the additional pairing of repair pieces. -/

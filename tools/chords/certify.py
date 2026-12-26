@@ -239,7 +239,7 @@ def trial_row(d, radius, p, C, n, D, bound):
     return d, radius, success_num, cap // 10**shift, shift, n, D, packed, bound
 
 
-def verify(d, kind, radius, A, B, n, *, trial_rows=None, light_rows=None):
+def verify(d, kind, radius, A, B, n, *, trial_rows=None, light_rows=None, multi_rows=None):
     r = F(radius,10**8)
     if d >= 40:
         assert kind == '1' and A == B == 0
@@ -277,7 +277,14 @@ def verify(d, kind, radius, A, B, n, *, trial_rows=None, light_rows=None):
         mass += F(prob,SCALE)*weight
         x = mass/C
         total += min(x,(x+D)/2)
-    return n+s+floor(total)
+    packed = floor(total)
+    bound = n+s+packed
+    if multi_rows is not None:
+        cap = floor(10**960 * C)
+        shift = max(0, len(str(cap)) - 40)
+        multi_rows.append((s, d, radius, floor(10**50*p), cap // 10**shift,
+                           shift, n, D, packed, bound))
+    return bound
 
 
 def check_lean_rows(file, declaration, expected):
@@ -295,13 +302,14 @@ def main():
     results = {}
     trials = []
     lights = []
+    multiples = []
     limits = []
     with (Path(__file__).with_name('chords.csv')).open() as f:
         for d, kind, radius, A, B, n, bound in list(csv.reader(f))[1:]:
             d = int(d)
             assert (d, kind) not in results
             result = verify(d, kind, *map(int,(radius,A,B,n)),
-                            trial_rows=trials, light_rows=lights)
+                            trial_rows=trials, light_rows=lights, multi_rows=multiples)
             assert result == int(bound), (d, kind)
             results[d,kind] = int(bound)
             if kind == 'limit':
@@ -309,6 +317,7 @@ def main():
                 p = success(d, F(1, 10**12), True, int(A), int(B))
                 limits.append((d, floor(10**50*p), int(bound)))
     check_lean_rows('TrialData.lean', 'def rows : List Row := [', trials)
+    check_lean_rows('MultiData.lean', 'def multiRows : List Multiple := [', multiples)
     check_lean_rows('LightData.lean', 'def lightRows : List LightRow := [', lights)
     check_lean_rows('Limit.lean', 'def limitRows : List LimitRow := [', limits)
     kinds = ['1','2','3','10','100','light','limit']

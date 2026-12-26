@@ -96,11 +96,12 @@ scores.
 | Section | Further results checked in Lean |
 |---|---|
 | §§8–9 | [Independent sampling](BorsukParity/Sampling.lean), [selection](BorsukParity/Selection.lean), [pairing](BorsukParity/Pairing.lean) and the [rank bound](BorsukParity/RankBound.lean) give both the [ordinary](BorsukParity/SampledCover.lean) and [paired](BorsukParity/PairedCover.lean) selection bounds. Lean also checks [endpoint contraction and joint width](BorsukParity/Chords.lean), [the two disjoint polar events](BorsukParity/PatchPolars.lean) and [the contact height estimate](BorsukParity/PatchHeight.lean). |
-| §§10–11 | [Polar estimates](BorsukParity/Polars.lean) include the height-loss infimum, the variance deduction and the attained triangle minimum. [Polar and cap integration](BorsukParity/PolarIntegral.lean) and [passage from finite to compact contacts](BorsukParity/CompactPolar.lean) use the spherical coordinate law stated in `HasCotangentLaw`. |
-| §14 | [The balanced pole](BorsukParity/Pole.lean) uses Brouwer's theorem and a measurable maximizing contact. [The convexity and spectral estimates](BorsukParity/Balanced.lean), [latitude calculation](BorsukParity/Latitude.lean), [retention probability](BorsukParity/Retention.lean), [target intervals](BorsukParity/Targets.lean) and [net argument](BorsukParity/Nets.lean) isolate the inputs to the [three exponential bounds](BorsukParity/Asymptotic.lean). |
+| §§10–11 | [Polar estimates](BorsukParity/Polars.lean) include the height-loss infimum, variance deduction and attained triangle minimum. [Spherical disintegration](BorsukParity/SphereLaw.lean) derives the cotangent law in every axis from volume in the unit ball. This gives [polar and cap integrals](BorsukParity/PolarIntegral.lean) and the [passage from finite to compact contacts](BorsukParity/CompactPolar.lean). |
+| §13 | [Independent trials with two possible hit sides](BorsukParity/DoubleTrials.lean) and [simultaneous sampling](BorsukParity/MultiSample.lean) give the [finite multiplicity theorem](BorsukParity/MultiCover.lean). |
+| §14 | [The balanced pole](BorsukParity/Pole.lean), [shifted contact estimates](BorsukParity/LatitudeShift.lean), [the small-support case](BorsukParity/LatitudeMean.lean) and [the retained pairs](BorsukParity/LatitudeSampling.lean) enter the [three exponential bounds](BorsukParity/LatitudeRate.lean). The spectral hypothesis is described below. |
 | §§17, 26 | [Multiple covers](BorsukParity/Multiplicity.lean) extend from any subset containing all diameter endpoints of a compact set. [Closure and convex hulls](BorsukParity/Hulls.lean) preserve the label counts in the cases stated in the paper. |
 | §21.1 | [The middle chord argument](BorsukParity/Middle.lean) gives the weighted ball and squared distance inequalities and uniqueness of the diameter neighbor in the image. |
-| §§24–26 | [Contractions](BorsukParity/Contractions.lean) preserve the counts for projection onto the subspace of preserved lengths when it retains the diameter. [The affine reduction](BorsukParity/AffineProjectors.lean) and [complex projector calculation](BorsukParity/ProjectorGeometry.lean) give the affine dimension plus one bound for the complex projective plane **assuming the diameter-preserving projection bound of §24**. |
+| §§24–26 | [Projector diameters, diameter pairs and unique lifts](BorsukParity/ProjectionDiameter.lean), [the low-rank cases](BorsukParity/ProjectionLowRank.lean), [balanced subspaces](BorsukParity/BalancedRank.lean) and [the reduction to the top singular subspace](BorsukParity/AffineTop.lean). |
 
 ### What the numerical proofs require
 
@@ -111,16 +112,46 @@ rank cutoff $D$ of §8 it gives $n+\min\{B,\lfloor(B+D)/2\rfloor\}+1$
 pieces. [The integer certificates](BorsukParity/TrialData.lean) and
 [their proof](BorsukParity/TrialBounds.lean) verify this calculation
 for **all 24 single-cover rows** in the chord file, including the
-additional dimensions 75, 100 and 200. The Python verifier recomputes
-the rational inputs and compares them with Lean's list.
+additional dimensions 75, 100 and 200.
 
-The two probability inequalities remain hypotheses of
-`TrialData.table_partition`. For the balanced method,
-[`table_partition_of_balanced`](BorsukParity/BalancedTrials.lean)
-reduces them to the spherical coordinate law, a spectral moment bound
-and two scalar integral comparisons, with the geometric parameters
-specified in its statement. The analytic estimates for the other rows
-also remain partly outside Lean. Python checks the full 90-row computation.
+For **all 44 finite multiple-cover rows**, [`table_multicover`](BorsukParity/MultiCover.lean)
+uses the same patch and cap hypotheses. Conditional on the number
+of successes, [an even split](BorsukParity/Split.lean) between the
+two sides maximizes the chance that neither reaches $s$ hits. A single
+sample controls the sum of the repair costs. If a chord has $i$ hits
+in total and neither end has $s$, each level from $i$ through $2s-2$
+supplies at least one more hit. [This leaves a residual set](BorsukParity/MultiRepair.lean)
+of strictly smaller diameter. The [integer certificates](BorsukParity/MultiData.lean)
+and [rounding proof](BorsukParity/MultiBounds.lean) carry this argument
+through the last repair level for $s=2,3,10,100$.
+
+Lean proves the cap-pair estimate $C$ for **all 68 cover rows**.
+The proof uses a [two-step recurrence](BorsukParity/SphereMoment.lean)
+and [integer bounds on the resulting integrals](BorsukParity/NarrowCap.lean).
+The remaining success estimate depends on the row.
+
+| Rows | What the Lean theorem still assumes |
+|---|---|
+| 6 partitions in dimensions 40, 50, 62, 75, 100 and 200 | [`table_partition_large`](BorsukParity/SuccessBounds.lean) assumes the tangent-sphere expansion `HasLatitudeSpectrum` at every axis. Lean checks the [balanced parameters](BorsukParity/SuccessArithmetic.lean) and the success integral. |
+| 18 partitions in dimensions 14–31 and 44 finite multiple covers | [The uniform-sphere theorems](BorsukParity/SphereTrials.lean) assume [`PairedPatchBound`](BorsukParity/PairPolars.lean). For a finite set of diameter one, the two opposite contact polars must have probabilities whose **sum** is at least $P$. Lean proves the passage to compact sets. |
+
+For the second group, [the finite-patch proof](BorsukParity/PatchAveraging.lean)
+constructs both poles and measurable maximizing contacts. It proves
+the [joint mean-width estimate](BorsukParity/JointWidth.lean) and
+[the recurrence for its dimension factor](BorsukParity/WidthAverage.lean).
+It also derives the [contact correlation](BorsukParity/ContactEnergy.lean)
+and support variance from the two inequalities in
+[`HasSupportAveraging`](BorsukParity/SupportAveraging.lean). Those
+inequalities from §10 remain hypotheses. One bounds the mean squared
+displacement of a vector field and the other bounds the correlation
+of two support points under the same sampling law.
+
+The scalar parameters and grid bounds are separate inputs. Lean checks
+the [triangular minimum scan, interpolation and right tangents](BorsukParity/TriangleMesh.lean).
+The evaluation of the 8,192 cells, including the midpoint quadrature
+and rounding of the slopes and endpoint values, remains in Python.
+The [exact verifier](tools/chords/certify.py) compares the inputs of
+all 90 rows with the Lean tables.
 
 [The illumination proof](BorsukParity/Illumination.lean) covers all
 11 entries in Table 3 given the isodiametric inequality and the
@@ -134,17 +165,48 @@ rational success bound $p$. Given this probability bound, Lean proves
 $b_s(d)\le\lfloor Ls\rfloor$ for all sufficiently large $s$.
 [The proof](BorsukParity/LargeCovers.lean) uses a fixed finite net and
 [rounds up the masses of membership patterns](BorsukParity/Frequency.lean).
-Its overhead is independent of $s$ and can be very large. The 44
-finite multiple-cover entries still use the Python certificates.
+Its overhead is independent of $s$ and can be very large.
 
-For Theorem 15 the missing step is a uniform lower bound on the
-measure of a single polar. The formal proof allows a subexponential
-loss and proves the partition, multiple-cover and illumination rates
-from that estimate. For the retained pairs, Lean includes the interval
-and cap factors in a total loss of at most $16d^4$. The remaining
-inputs include the sampling laws, moment estimates, the geometric
-bound on the shifted support and the separate small-support case. The finite-set and dimension-specific projection
-classifications also retain written proof steps.
+### Theorem 15 and the projector classifications
+
+For Theorem 15 the [uniform latitude calculation](BorsukParity/UniformLatitude.lean)
+uses reflections to transport one equator to a random axis. [The sampler](BorsukParity/LatitudeSampler.lean)
+constructs the joint law for the original and shifted directions.
+`theorem15_of_spectrum` proves the rates for partitions, covers of
+subexponential multiplicity and illumination for every base above
+$1.18468$, **assuming**
+[`LatitudeExpansion`](BorsukParity/LatitudeSpectrum.lean) in all
+sufficiently large dimensions. This requires the degree decomposition
+and correlation formula on the tangent sphere, together with a symmetric
+pair distribution having the stated marginal and transverse second-moment
+bound. The higher-degree comparison and the support variance estimate
+$72/(d-1)$ follow in Lean from that input.
+
+For every rank-$d$ orthogonal projection of the complex projective plane
+with $d\ge2$, [the lower bound](BorsukParity/ProjectionLower.lean)
+is $b_s\ge 2s+d-2$. If every linear score on the projected set has
+opposite extrema of equal magnitude, Lean proves $b_s=2s+d-1$.
+The proof uses [Mario Ullrich’s formalization of Borsuk–Ulam](https://github.com/mario-ullrich/Lean-ContMeasurements/blob/648540615f985c0487fc0247dc38e2fa04677f53/BasicResults/BorsukUlam.lean).
+For [two explicit plane projections](BorsukParity/ProjectionExamples.lean),
+the axial plane requires exactly $2s$ labels and the diagonal plane
+requires exactly $3s$.
+
+For an affine image of positive diameter $D$, [strict diameter loss](BorsukParity/AffineLoss.lean)
+means $D<\sqrt{2}\,\lVert T\rVert$ for the linear part $T$. Write
+$d$ for the rank of $T$ and $r$ for the dimension of the kernel of
+$(D^2/2)I-T^*T$. Lean proves [the rank estimate](BorsukParity/DefectRank.lean)
+$r\le\min\{4,d-1\}$ and [both bounds from §26](BorsukParity/AffineRatio.lean)
+
+$$2s+\max\{0,r-1\}\le b_s\le 2s+r.$$
+
+The [upper bound](BorsukParity/AffineKernel.lean) uses a continuous map
+on oriented diameter pairs. In particular, six pieces suffice for $s=1$
+and $b_s/s$ tends to two. At equality in the diameter estimate, projection
+onto the top singular subspace preserves the covering counts.
+
+The general projection upper bound [reduces to unbalanced subspaces of rank at least three](BorsukParity/BalancedLower.lean).
+This case, the high-rank equalities, genericity results and the
+general spectral-mixture lower bounds in §26 still rely on the written proofs.
 
 ### Reproducing the checks
 

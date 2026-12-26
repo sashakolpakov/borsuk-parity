@@ -70,23 +70,44 @@ theorem unpaired_chord_bound (hd : Module.finrank ℝ E = d) (hd' : 0 < d)
   rw [le_div_iff₀ hden, mul_assoc] at he
   exact he
 
+/-- Repair any specified family of diameter chords. -/
+theorem paired_family {R : E → E → Prop} (hd : Module.finrank ℝ E = d) (hd' : 0 < d)
+    (hX : IsCompact X) (hdiam : diam X = 1)
+    (hr : 0 < r) (hr' : r < 1/4) (hδ : d * repairDelta r < 1)
+    (hR : ∀ x y, R x y → x ∈ X ∧ y ∈ X ∧ dist x y = 1)
+    (hpack : PackingBound R r B) :
+    ∃ m ≤ repairCost B (unpairedLimit d r), ∃ C : Fin m → Set E,
+      (∀ i, C i ⊆ X ∧ diam (C i) < 1) ∧ ∀ u v, R u v → ∃ i, u ∈ C i ∨ v ∈ C i := by
+  obtain ⟨l, hl, x, y, hxy, hall⟩ := repair_family hX hdiam hR hpack
+  let p (i : Fin l) (b : Bool) := if b then y i else x i
+  have hp (i b) : p i b ∈ X := by
+    cases b
+    · exact (hR _ _ (hxy i)).1
+    · exact (hR _ _ (hxy i)).2.1
+  have hu (i) : dist (p i false) (p i true) = 1 := (hR _ _ (hxy i)).2.2
+  obtain ⟨C, hC, hc⟩ := paired_patches hX hr hr' p hp
+    (unpaired_chord_bound hd hd' hX hdiam hr hr' hδ p hp hu)
+  refine ⟨repairCost l (unpairedLimit d r), by unfold repairCost; omega, C, hC, ?_⟩
+  intro u v hmiss
+  obtain ⟨hu, hv, _⟩ := hR u v hmiss
+  obtain ⟨i, hi, hi'⟩ := hall u v hmiss
+  obtain ⟨b, j, hj⟩ := hc i
+  have hdir : dist u (p i b) ≤ 2*r ∨ dist v (p i b) ≤ 2*r := by
+    cases b
+    · exact hi
+    · exact hi'
+  exact ⟨j, hdir.imp (fun h => hj ⟨hu, h⟩) (fun h => hj ⟨hv, h⟩)⟩
+
 /-- Deterministic step, including the exceptional unpaired chords. -/
 theorem paired_partition_of_packing (hd : Module.finrank ℝ E = d) (hd' : 0 < d)
     (hX : IsCompact X) (hdiam : diam X = 1)
     (hr : 0 < r) (hr' : r < 1/4) (hδ : d * repairDelta r < 1)
     {w : Fin n → E} (hpack : UnhitPackingBound X w r B) :
     StrictPartition X (n + repairCost B (unpairedLimit d r) + 1) := by
-  obtain ⟨l, hl, x, y, hxy, hall⟩ := repair_list hX hdiam hpack
-  let p (i : Fin l) (b : Bool) := if b then y i else x i
-  have hp (i b) : p i b ∈ X := by
-    cases b
-    · exact (hxy i).1
-    · exact (hxy i).2.1
-  have hu (i) : dist (p i false) (p i true) = 1 := (hxy i).2.2.1
-  obtain ⟨C, hC, hc⟩ := paired_patches hX hr hr' p hp
-    (unpaired_chord_bound hd hd' hX hdiam hr hr' hδ p hp hu)
+  obtain ⟨l, hl, C, hC, hall⟩ := paired_family hd hd' hX hdiam hr hr' hδ
+    (R := Unhit X w) (fun _ _ h => ⟨h.1,h.2.1,h.2.2.1⟩) hpack
   have hpos : 0 < diam X := hdiam.symm ▸ zero_lt_one
-  have hpart : StrictPartition X (n + repairCost l (unpairedLimit d r) + 1) := by
+  have hpart : StrictPartition X (n + l + 1) := by
     refine partition_of_selection_and_repairs (w := w) (C := C) hX hpos
       (fun i => ⟨(hC i).1, (hC i).2.trans_eq hdiam.symm⟩) ?_
     intro u hu v hv he
@@ -94,15 +115,9 @@ theorem paired_partition_of_packing (hd : Module.finrank ℝ E = d) (hd' : 0 < d
     · exact Or.inl h
     have hmiss : Unhit X w u v := ⟨hu, hv, he.trans hdiam, fun i =>
       ⟨fun h' => h ⟨i, Or.inl h'⟩, fun h' => h ⟨i, Or.inr h'⟩⟩⟩
-    obtain ⟨i, hi, hi'⟩ := hall u v hmiss
-    obtain ⟨b, j, hj⟩ := hc i
-    have hdir : dist u (p i b) ≤ 2*r ∨ dist v (p i b) ≤ 2*r := by
-      cases b
-      · exact hi
-      · exact hi'
-    exact Or.inr ⟨j, hdir.imp (fun h => hj ⟨hu, h⟩) (fun h => hj ⟨hv, h⟩)⟩
+    exact Or.inr (hall u v hmiss)
   rw [← strictMultiCover_one_iff hX.isBounded, ← coverBelow_diam] at hpart ⊢
-  exact hpart.pad hpos (by unfold repairCost; omega)
+  exact hpart.pad hpos (by omega)
 
 variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
   {μ ν : Measure (Directions E)} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]

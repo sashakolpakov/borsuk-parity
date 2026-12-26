@@ -1,19 +1,28 @@
 module
 
+public import BorsukParity.AffineRatio
+public import BorsukParity.AffineSix
+public import BorsukParity.AffineTop
 public import BorsukParity.BalancedTrials
 public import BorsukParity.Branching
 public import BorsukParity.Contractions
 public import BorsukParity.Cover
+public import BorsukParity.DefectRank
 public import BorsukParity.Hulls
 public import BorsukParity.Illumination
 public import BorsukParity.Latitude
+public import BorsukParity.LatitudeSampler
 public import BorsukParity.Limit
 public import BorsukParity.Middle
+public import BorsukParity.PatchAveraging
 public import BorsukParity.Polars
+public import BorsukParity.ProjectionExamples
 public import BorsukParity.ProjectorGeometry
 public import BorsukParity.Retention
 public import BorsukParity.Strata
+public import BorsukParity.SuccessBounds
 public import BorsukParity.Targets
+public import BorsukParity.TriangleMesh
 public import BorsukFormal.Reduction
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 

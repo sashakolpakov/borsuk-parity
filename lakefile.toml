@@ -3,6 +3,11 @@ version = "1.0.0"
 defaultTargets = ["BorsukParity"]
 
 [[require]]
+name = "contmeasurements"
+git = "https://github.com/mario-ullrich/Lean-ContMeasurements.git"
+rev = "648540615f985c0487fc0247dc38e2fa04677f53"
+
+[[require]]
 name = "borsuk"
 git = "https://github.com/zsc907/Borsuk_research.git"
 rev = "41e9519e06cdbe77e3640f34a551fdd3a3c13a58"
