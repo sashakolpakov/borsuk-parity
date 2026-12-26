@@ -103,69 +103,79 @@ scores.
 | §21.1 | [The middle chord argument](BorsukParity/Middle.lean) gives the weighted ball and squared distance inequalities and uniqueness of the diameter neighbor in the image. |
 | §§24–26 | [Projector diameters, diameter pairs and unique lifts](BorsukParity/ProjectionDiameter.lean), [the low-rank cases](BorsukParity/ProjectionLowRank.lean), [balanced subspaces](BorsukParity/BalancedRank.lean) and [the reduction to the top singular subspace](BorsukParity/AffineTop.lean). |
 
-### What the numerical proofs require
+### The 90 numerical bounds
 
-For each trial count $n$, `borsuk_of_paired_probability` takes a
-lower bound $P$ for success on every patch and a lower bound $C>0$
-for opposite cap pairs. With $B=\lfloor(1-P)^n/C\rfloor$ and the
-rank cutoff $D$ of §8 it gives $n+\min\{B,\lfloor(B+D)/2\rfloor\}+1$
-pieces. [The integer certificates](BorsukParity/TrialData.lean) and
-[their proof](BorsukParity/TrialBounds.lean) verify this calculation
-for **all 24 single-cover rows** in the chord file, including the
-additional dimensions 75, 100 and 200.
+[The four table theorems](BorsukParity/CertifiedBounds.lean) include the
+probability estimates and the integer rounding. No external numerical
+inequality is a hypothesis of these theorems.
 
-For **all 44 finite multiple-cover rows**, [`table_multicover`](BorsukParity/MultiCover.lean)
-uses the same patch and cap hypotheses. Conditional on the number
-of successes, [an even split](BorsukParity/Split.lean) between the
-two sides maximizes the chance that neither reaches $s$ hits. A single
-sample controls the sum of the repair costs. If a chord has $i$ hits
-in total and neither end has $s$, each level from $i$ through $2s-2$
-supplies at least one more hit. [This leaves a residual set](BorsukParity/MultiRepair.lean)
-of strictly smaller diameter. The [integer certificates](BorsukParity/MultiData.lean)
-and [rounding proof](BorsukParity/MultiBounds.lean) carry this argument
-through the last repair level for $s=2,3,10,100$.
+| Lean theorem in `BorsukParity.TrialData` | Rows | Conclusion |
+|---|---:|---|
+| `partition_all` | 24 | A strict partition in each dimension from 14 through 31 and in dimensions 40, 50, 62, 75, 100 and 200 |
+| `multicover_all` | 44 | A strict multiple cover for $s=2,3,10,100$ in each dimension from 14 through 24 |
+| `illumination_all` | 11 | The stated number of illuminating directions for a compact convex body of constant width |
+| `limit_all` | 11 | For each printed slope $L$, at most $\lfloor Ls\rfloor$ pieces for all sufficiently large $s$ |
 
-Lean proves the cap-pair estimate $C$ for **all 68 cover rows**.
-The proof uses a [two-step recurrence](BorsukParity/SphereMoment.lean)
-and [integer bounds on the resulting integrals](BorsukParity/NarrowCap.lean).
-The remaining success estimate depends on the row.
+The partition and cover results apply to every bounded set of positive
+diameter. The last two columns of Table 3 concern dimensions 14 through 24.
 
-| Rows | Status of the success estimate in Lean |
-|---|---|
-| 6 partitions in dimensions 40, 50, 62, 75, 100 and 200 | **Proved.** [`TrialData.large_partition`](BorsukParity/SphericalBounds.lean) gives the six piece counts for every bounded set of positive diameter. It uses the [balanced parameters](BorsukParity/SuccessArithmetic.lean) and the [success integral](BorsukParity/SuccessBounds.lean). |
-| 18 partitions in dimensions 14–31 and 44 finite multiple covers | [The uniform-sphere theorems](BorsukParity/SphereTrials.lean) assume [`PairedPatchBound`](BorsukParity/PairPolars.lean). For a finite set of diameter one, the two opposite contact polars must have probabilities whose **sum** is at least $P$. Lean proves the passage to compact sets. |
+**Spherical probabilities.** For two opposite patches the relevant success
+bound $P$ is on the sum of the two polar probabilities. The proof uses the
+[joint mean width](BorsukParity/JointWidth.lean), the
+[contact energy](BorsukParity/ContactEnergy.lean) and two estimates under
+the same law on pairs of directions. The first controls
+[displacement](BorsukParity/SupportDisplacement.lean). The second,
+[`support_correlation`](BorsukParity/SupportBound.lean), bounds the
+expected inner product of maximizing support points. To prove it, Lean
+[controls the error at nearby directions](BorsukParity/SupportDifference.lean)
+and [takes a limit](BorsukParity/SupportLimit.lean) to express each vector
+component through the adjacent scalar degrees. The
+[norm identity](BorsukParity/SupportNorm.lean) and
+[coefficient bounds](BorsukParity/SupportCoefficients.lean) then give
+the estimate after [summation](BorsukParity/SupportSeries.lean).
 
-For the second group, [the finite-patch proof](BorsukParity/PatchAveraging.lean)
-constructs both poles and measurable maximizing contacts. It proves
-the [joint mean-width estimate](BorsukParity/JointWidth.lean) and
-[the recurrence for its dimension factor](BorsukParity/WidthAverage.lean).
-The [contact correlation](BorsukParity/ContactEnergy.lean) and support
-variance use two estimates under the same law on pairs. Lean now
-[proves the displacement estimate](BorsukParity/SupportDisplacement.lean)
-for every measurable field in a ball. For the parameters of §10 the
-remaining analytic input is `SupportCorrelation`, the upper bound for
-the expected inner product of two maximizing support points.
+**Numerical certificates.** For each of 84 rows, Lean uses a nonuniform
+subdivision of half the polar triangle. A cell and its reflection use
+separate [affine lower bounds](BorsukParity/AdaptiveTangent.lean) on the
+cap integral. A decreasing allowance at the vertices records how much
+surplus on one side can compensate for a shortfall on the other. This
+lets [interpolation](BorsukParity/AdaptiveInterpolation.lean) cover the
+whole triangle, including pairs in different cells. The 84 meshes have
+62 to 93 cells each, 6,400 in total. Lean checks the
+[integer inequalities](BorsukParity/AdaptiveEdges.lean) by kernel reduction
+and [matches each certificate](BorsukParity/AdaptiveTable.lean) to the
+dimension, radius and probability used for that row. The
+[search script](tools/chords/adaptive.py) regenerates the witnesses.
+The [independent Python verifier](tools/chords/certify.py) uses the
+paper's uniform 8,192-cell calculation and compares the inputs for all
+90 rows with the Lean tables. The six largest dimensions use the
+[balanced parameters](BorsukParity/SuccessArithmetic.lean) and
+[success integral](BorsukParity/SuccessBounds.lean).
 
-The scalar parameters and grid bounds are separate inputs. Lean checks
-the [triangular minimum scan, interpolation and right tangents](BorsukParity/TriangleMesh.lean).
-The evaluation of the 8,192 cells, including the midpoint quadrature
-and rounding of the slopes and endpoint values, remains in Python.
-The [exact verifier](tools/chords/certify.py) compares the inputs of
-all 90 rows with the Lean tables.
+**Counts and repairs.** Lean proves the cap-pair lower bound $C$ for
+all 68 cover rows by a [two-step recurrence](BorsukParity/SphereMoment.lean)
+and [integer enclosures](BorsukParity/NarrowCap.lean). For $n$ trials
+write $B=\lfloor(1-P)^n/C\rfloor$ and let $D$ be the rank cutoff of §8.
+The [one-fold bound](BorsukParity/TrialBounds.lean) is
+$n+\min\{B,\lfloor(B+D)/2\rfloor\}+1$. For higher multiplicities,
+given the total number of successes, [an even split](BorsukParity/Split.lean)
+maximizes the probability that neither end reaches $s$ hits.
+[One sample](BorsukParity/MultiSample.lean) controls the sum of the
+repair costs. The [repair argument](BorsukParity/MultiRepair.lean) and
+[integer rounding](BorsukParity/MultiBounds.lean) cover all levels through $2s-2$.
 
-[The illumination proof](BorsukParity/Illumination.lean) covers all
-11 entries in Table 3 given the isodiametric inequality and the
-one-patch probability estimate. It uses [antipodal sampling and repair](BorsukParity/Light.lean)
-with [normalized volume on the thickened set](BorsukParity/Centers.lean).
-
-For the [11 limiting ratios](BorsukParity/Limit.lean), the exact
-verifier recomputes the single-patch estimates at radius $10^{-12}$.
-Each printed slope $L$ still satisfies $Lp>1$ for the corresponding
-rational success bound $p$. Given this probability bound, Lean proves
-$b_s(d)\le\lfloor Ls\rfloor$ for all sufficiently large $s$.
-[The proof](BorsukParity/LargeCovers.lean) uses a fixed finite net and
-[rounds up the masses of membership patterns](BorsukParity/Frequency.lean).
-Its overhead is independent of $s$ and can be very large.
+**Single patches.** [The single-patch theorem](BorsukParity/AdaptiveProbability.lean)
+uses the unit chords starting in a ball of radius $r$. The
+[ball-patch hypothesis](BorsukParity/BallPatch.lean) distinguishes those
+contact sets from the more general input to Theorem 15. For illumination,
+[antipodal sampling](BorsukParity/Light.lean) uses
+[normalized volume on the thickened set](BorsukParity/Centers.lean).
+Lean proves the [isodiametric inequality](BorsukParity/Isodiametric.lean)
+by reflecting parts of the set into a slightly enlarged ball.
+For the [limiting ratios](BorsukParity/Limit.lean), the fixed positive
+radius $10^{-12}$ gives a rational probability $p$ with $Lp>1$.
+[Rounding the pattern masses](BorsukParity/Frequency.lean) costs a fixed
+number of extra pieces independent of $s$.
 
 ### Theorem 15 and the projector classifications
 
@@ -188,7 +198,7 @@ determines the action on the [orthogonal degree spaces](BorsukParity/DegreeExpan
 Identifying the [constant and linear terms](BorsukParity/LowDegrees.lean)
 then proves the [tangent-sphere expansion](BorsukParity/SphereExpansion.lean)
 for every ambient dimension $d\ge14$. This supplies both the six
-finite bounds above and the [latitude sampler](BorsukParity/LatitudeSampler.lean)
+balanced bounds above and the [latitude sampler](BorsukParity/LatitudeSampler.lean)
 used in the exponential estimate.
 
 For every rank-$d$ orthogonal projection of the complex projective plane
@@ -202,7 +212,8 @@ requires exactly $3s$.
 
 For **ranks six through eight**, [the stronger lower bound](BorsukParity/HighProjections.lean)
 for the complex projective plane is $b_s\ge\max\{3s,2s+d-1\}$.
-In particular, a partition requires at least $d+1$ pieces.
+For a single cover [the exact count](BorsukParity/ProjectorRanks.lean)
+is $d+1$.
 The [eight-dimensional model](BorsukParity/ColumnDimension.lean)
 uses centered Hermitian projectors of order three. An orthogonal triple
 gives the $3s$ term. For the dimension term, a [mixture on a complex
@@ -227,9 +238,16 @@ on oriented diameter pairs. In particular, six pieces suffice for $s=1$
 and $b_s/s$ tends to two. At equality in the diameter estimate, projection
 onto the top singular subspace preserves the covering counts.
 
-The general projection upper bound [reduces to unbalanced subspaces of rank at least three](BorsukParity/BalancedLower.lean).
-Proving that $d+1$ pieces suffice in that case, including in ranks
-six through eight, still relies on the written proof.
+The high-rank upper bounds use three covers.
+
+| Rank | Pieces | How the cover handles a possible diameter pair |
+|---|---:|---|
+| 8 | 9 | [Nine reference rays](BorsukParity/SICReferences.lean) define nine squared overlaps. Near equality, the three small overlaps specify a line of the affine plane of order three. [Choosing labels from the next parallel line](BorsukParity/SICChoices.lean) separates the [closed pieces](BorsukParity/SICCover.lean) without moving the reference rays. |
+| 7 | 8 | [Seven phase cells](BorsukParity/PhaseLattice.lean) leave only pairs of disjoint supports to check. An [eighth label](BorsukParity/ProjectorEight.lean) covers a cap about the middle eigenvector of the omitted form. |
+| 6 | 7 | [Two omitted coordinates](BorsukParity/PhaseAxes.lean) allow a [change of basis](BorsukParity/PhaseMix.lean) or a rotation of one coordinate. In the latter case [one phase cell absorbs a neighborhood of the middle axis](BorsukParity/PhasePatch.lean). |
+
+The [remaining projection upper bound](BorsukParity/ProjectorRanks.lean)
+concerns unbalanced subspaces of ranks three through five.
 The genericity results and the extension of the §26 mixture argument
 to real projectors and other matrix sizes also remain outside Lean.
 
@@ -254,6 +272,9 @@ one Lean worker. Set `LEAN_NUM_THREADS` to override this.
 lake exe cache get
 python3 -B tools/audit.py
 ```
+
+To check that the mesh search reproduces the committed Lean witnesses,
+run `python3 -B tools/chords/adaptive.py --check`.
 
 To check just the formal proofs and replay the local modules through
 the Lean kernel, run `python3 -B tools/audit.py --lean-only --replay`.

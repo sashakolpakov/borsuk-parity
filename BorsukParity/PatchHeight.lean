@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Convex.Topology
 
 @[expose] public section
 
-/-! The choice of q in §9, for all finite subsets of a chord patch.
+/-! The choice of q in §9, for finite contacts in a chord patch or a ball.
 Only the closest point of the hull needs the sharp support size d. -/
 
 open Finset Metric Set
@@ -41,30 +41,60 @@ private theorem supporting_family {ι : Type*} [Fintype ι] {a : ι → E}
     rw [Finset.weightedVSub_eq_linear_combination _ hs]
     exact hu)
 
-private theorem patch_energy {ι : Type*} [Fintype ι] {a : ι → E}
-    (hX : IsCompact X) (hdiam : diam X = 1) (hsub : Set.range a ⊆ patchContacts X z r)
+/-- Realize each unit contact as a difference x−b. The motion of x
+is controlled by that of a point y in the prescribed ball. In a chord
+patch y is the witnessing chord, whereas for a ball we can take y=x. -/
+def ContactWitness (A : Set E) (z : E) (r : ℝ) : Prop :=
+  (∀ a ∈ A, ‖a‖ = 1) ∧
+  ∃ x y b : A → E, (∀ i, x i - b i = (i:E)) ∧ (∀ i, dist (y i) z ≤ r) ∧
+    (∀ i j, dist (x i) (x j) ≤ dist (y i) (y j)) ∧ (∀ i j, dist (b i) (b j) ≤ 1)
+
+theorem patch_witness (hX : IsCompact X) (hdiam : diam X = 1)
+    (hsub : A ⊆ patchContacts X z r) : ContactWitness A z r := by
+  have hall (i : A) : ∃ x y b : X, dist (x : E) y = 1 ∧ dist ((x : E) - y) z ≤ r ∧
+      dist (x : E) b = 1 ∧ (x : E) - b = i.val := hsub i.property
+  choose x y b hxy hz _ ha using hall
+  have hm (u v : X) := (dist_le_diam_of_mem hX.isBounded u.property v.property).trans_eq hdiam
+  refine ⟨fun a h => patchContacts_unit a (hsub h),fun i => x i,fun i => (x i:E) - y i,
+    fun i => b i,ha,hz,?_,fun i j => hm (b i) (b j)⟩
+  intro i j
+  have h := (chord_contraction (hxy i) (hxy j) (hm (x i) (y j)) (hm (x j) (y i))).1
+  exact (sq_le_sq₀ dist_nonneg dist_nonneg).mp ((le_add_of_nonneg_right (sq_nonneg _)).trans h)
+
+omit [InnerProductSpace ℝ E] in
+theorem ballContacts_unit : ∀ a ∈ ballContacts X z r, ‖a‖ = 1 := by
+  rintro _ ⟨⟨x,y⟩,⟨_,hxy⟩,rfl⟩
+  exact (dist_eq_norm x y).symm.trans hxy
+
+omit [InnerProductSpace ℝ E] in
+theorem ball_witness (hX : IsCompact X) (hdiam : diam X = 1)
+    (hsub : A ⊆ ballContacts X z r) : ContactWitness A z r := by
+  have hall (i : A) : ∃ x b : E, x - b = (i:E) ∧ dist x z ≤ r ∧ b ∈ X := by
+    obtain ⟨⟨x,b⟩,⟨⟨⟨_,hx⟩,hb⟩,_⟩,he⟩ := hsub i.property
+    exact ⟨x,b,he,mem_closedBall.mp hx,hb⟩
+  choose x b he hx hb using hall
+  exact ⟨fun a ha => ballContacts_unit a (hsub ha),x,x,b,he,hx,fun _ _ => le_rfl,
+    fun i j => (dist_le_diam_of_mem hX.isBounded (hb i) (hb j)).trans_eq hdiam⟩
+
+private theorem ContactWitness.energy {ι : Type*} [Fintype ι] {a : ι → E}
+    (hwit : ContactWitness A z r) (hsub : Set.range a ⊆ A)
     {w : ι → ℝ} (hp : ∀ i, 0 ≤ w i) (hw : ∑ i, w i = 1)
     (hd : 0 < d) (hn : Fintype.card ι ≤ d) (hr : 0 < r) (hs : 0 < s)
     (hs' : ((d : ℝ)-1)/d ≤ 2*s^2) :
     pairEnergy w a ≤ 2*(r+s)^2 := by
-  have hall (i) : ∃ x y b : X, dist (x : E) y = 1 ∧ dist ((x : E) - y) z ≤ r ∧
-      dist (x : E) b = 1 ∧ (x : E) - b = a i := hsub ⟨i,rfl⟩
-  choose x y b hxy hz _ ha using hall
-  have hm (u v : X) := (dist_le_diam_of_mem hX.isBounded u.property v.property).trans_eq hdiam
-  have h₁ : pairEnergy w (fun i => (x i : E)) ≤ 2*r^2 := by
-    refine pairEnergy_ball (y := fun i => (x i : E) - y i) hw hp ?_ hz
-    intro i j
-    have h := (chord_contraction (hxy i) (hxy j) (hm (x i) (y j)) (hm (x j) (y i))).1
-    exact (sq_le_sq₀ dist_nonneg dist_nonneg).mp ((le_add_of_nonneg_right (sq_nonneg _)).trans h)
-  have h₂ : pairEnergy w (fun i => (b i : E)) ≤ 2*s^2 :=
-    (pairEnergy_diam hw hp hd hn (fun i j => hm (b i) (b j))).trans hs'
-  rw [← funext ha]
+  obtain ⟨x,y,b,he,hz,hcon,hm⟩ := hwit.2
+  let g (i : ι) : A := ⟨a i,hsub ⟨i,rfl⟩⟩
+  have h₁ : pairEnergy w (fun i => x (g i)) ≤ 2*r^2 :=
+    pairEnergy_ball (y := fun i => y (g i)) hw hp
+      (fun i j => hcon (g i) (g j)) (fun i => hz (g i))
+  have h₂ : pairEnergy w (fun i => b (g i)) ≤ 2*s^2 :=
+    (pairEnergy_diam hw hp hd hn (fun i j => hm (g i) (g j))).trans hs'
+  rw [show a = fun i => x (g i) - b (g i) from funext fun i => (he (g i)).symm]
   exact pairEnergy_sub hp hr hs h₁ h₂
 
-/-- Height of the convex hull for patch contacts. In the paper
-s = √((d−1)/(2d)) and q = √(1−(r+s)²). -/
-theorem patch_height [FiniteDimensional ℝ E] (hX : IsCompact X) (hdiam : diam X = 1) (hA : A.Finite)
-    (hsub : A ⊆ patchContacts X z r) (hpair : ∀ a ∈ A, ∀ b ∈ A, 0 < ⟪a, b⟫_ℝ)
+/-- Only the closest point of the convex hull needs a small support. -/
+theorem ContactWitness.height [FiniteDimensional ℝ E] (hwit : ContactWitness A z r)
+    (hA : A.Finite) (hpair : ∀ a ∈ A, ∀ b ∈ A, 0 < ⟪a, b⟫_ℝ)
     (hd : Module.finrank ℝ E = d) (hd' : 0 < d) (hr : 0 < r) (hs : 0 < s)
     (hs' : ((d : ℝ)-1)/d ≤ 2*s^2) (hq : q^2 + (r+s)^2 ≤ 1) :
     ∀ x ∈ convexHull ℝ A, q ≤ ‖x‖ := by
@@ -94,10 +124,19 @@ theorem patch_height [FiniteDimensional ℝ E] (hX : IsCompact X) (hdiam : diam 
     rw [zero_sub, inner_neg_left, inner_sub_right, real_inner_self_eq_norm_sq] at h
     linarith
   have hn := (supporting_family hi hp hw hm hne hsup).fintype_card_le_finrank.trans_eq hd
-  have hu (i) : ‖a i‖ = 1 := patchContacts_unit _ (hsub (ha ⟨i,rfl⟩))
-  have h := patch_energy hX hdiam (ha.trans hsub) (fun i => (hp i).le) hw hd' hn hr hs hs'
+  have hu (i) : ‖a i‖ = 1 := hwit.1 _ (ha ⟨i,rfl⟩)
+  have h := hwit.energy ha (fun i => (hp i).le) hw hd' hn hr hs hs'
   rw [pairEnergy_eq hw, hm] at h
   simp only [hu, one_pow, mul_one, hw] at h
   exact le_trans (by nlinarith [norm_nonneg v] : q ≤ ‖v‖) hmin
+
+/-- Height of the convex hull for patch contacts. In the paper
+s = √((d−1)/(2d)) and q = √(1−(r+s)²). -/
+theorem patch_height [FiniteDimensional ℝ E] (hX : IsCompact X) (hdiam : diam X = 1) (hA : A.Finite)
+    (hsub : A ⊆ patchContacts X z r) (hpair : ∀ a ∈ A, ∀ b ∈ A, 0 < ⟪a, b⟫_ℝ)
+    (hd : Module.finrank ℝ E = d) (hd' : 0 < d) (hr : 0 < r) (hs : 0 < s)
+    (hs' : ((d : ℝ)-1)/d ≤ 2*s^2) (hq : q^2 + (r+s)^2 ≤ 1) :
+    ∀ x ∈ convexHull ℝ A, q ≤ ‖x‖ := by
+  exact (patch_witness hX hdiam hsub).height hA hpair hd hd' hr hs hs' hq
 
 end BorsukParity

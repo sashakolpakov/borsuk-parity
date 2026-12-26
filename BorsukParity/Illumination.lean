@@ -17,7 +17,7 @@ theorem table_illumination {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
     {μ : Measure (Directions E)} [IsProbabilityMeasure μ]
     {m : Measure E} [m.IsAddHaarMeasure] {X : Set E}
     (a : LightRow) (ha : a ∈ lightRows) (hd : Module.finrank ℝ E = a.d)
-    (hvol : Isodiametric m) (hpolar : SinglePatchBound μ a.r a.p)
+    (hvol : Isodiametric m) (hpolar : BallPatchBound μ a.r a.p)
     (hX : IsCompact X) (hcv : Convex ℝ X) (hw : HasConstantWidth X)
     (hpos : 0 < diam X) :
     ∃ w : Fin a.lights → Directions E,

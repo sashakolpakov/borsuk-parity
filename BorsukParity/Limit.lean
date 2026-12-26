@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 probability, all sufficiently large multiplicities meet the linear
 bound, uniformly over bounded sets. -/
 theorem eventual_multicover {r p L : ℝ} (hr : 0 < r) (hp : 0 < p) (hp' : p ≤ 1)
-    (hpolar : SinglePatchBound μ r p) (hL : 1 < L*p) :
+    (hpolar : BallPatchBound μ r p) (hL : 1 < L*p) :
     ∀ᶠ s : ℕ in atTop, ∀ X : Set E, IsBounded X → 0 < diam X →
       StrictMultiCover X s ⌊L*s⌋₊ := by
   let B : ℕ := 2^⌊(1 + 2/r)^Module.finrank ℝ E⌋₊
@@ -64,7 +64,7 @@ theorem limits_valid : ∀ a ∈ limitRows,
 /-- The slopes are in thousandths. The success numerators, rounded
 down, are computed at the fixed radius 10⁻¹². -/
 theorem table_limit (a : LimitRow) (ha : a ∈ limitRows) (_hd : Module.finrank ℝ E = a.d)
-    (hpolar : SinglePatchBound μ (1/10^12) (a.success/10^50)) :
+    (hpolar : BallPatchBound μ (1/10^12) (a.success/10^50)) :
     ∀ᶠ s : ℕ in atTop, ∀ X : Set E, IsBounded X → 0 < diam X →
       StrictMultiCover X s ⌊(a.slope/1000:ℝ)*s⌋₊ := by
   obtain ⟨hp, hp', hL⟩ := limits_valid a ha

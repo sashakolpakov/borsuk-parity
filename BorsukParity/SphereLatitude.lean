@@ -112,6 +112,28 @@ theorem coord_real (hd : 2 ≤ d) {s : Set ℝ} (hs : MeasurableSet s) (h : s �
       ENNReal.ofReal (2 / mass d * (1 + t^2)^(-d/2) / 2))).aemeasurable
   · exact Eventually.of_forall fun _ _ => ENNReal.ofReal_lt_top
 
+/-- Integrate a continuous test against the coordinate density on the
+open diameter. Neither pole has positive probability. -/
+theorem coord_continuous_integral (hd : 2 ≤ d) {f : ℝ → ℝ} (hf : Continuous f) :
+    (∫ y, f y ∂coordLaw d) = ∫ y in Ioo (-1:ℝ) 1,
+      (1 / mass d * (1-y^2)^((d-3)/2)) * f y := by
+  have hi : Function.Injective cosine :=
+    (strictMono_of_hasDerivAt_pos (f' := fun t => (1+t^2)^(-(3:ℝ)/2))
+      deriv_cosine (fun _ => by positivity)).injective
+  have he := integral_image_eq_integral_abs_deriv_smul
+    (s := (univ : Set ℝ)) (f' := fun t => (1+t^2)^(-(3:ℝ)/2)) MeasurableSet.univ
+    (fun t _ => (deriv_cosine t).hasDerivWithinAt) hi.injOn
+    (fun x => (1 / mass d * (1-x^2)^((d-3)/2)) * f x)
+  rw [image_univ, cosine_range, setIntegral_univ] at he
+  have hp := (mass_bounds hd).1
+  rw [he,coordLaw,integral_map measurable_cosine.aemeasurable hf.aestronglyMeasurable,
+    cotangentLaw,integral_withDensity_eq_integral_toReal_smul (by fun_prop)
+      (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
+  apply integral_congr_ae
+  filter_upwards with t
+  rw [smul_eq_mul, smul_eq_mul, ← mul_assoc _ _ (f (cosine t)), density, ENNReal.toReal_ofReal (by positivity :
+    0 ≤ 2 / mass d * (1 + t^2)^(-d/2) / 2)]
+
 private theorem coord_three {s : Set ℝ} (hs : MeasurableSet s) (h : s ⊆ Ioo (-1) 1) :
     (coordLaw 3).real s = volume.real s * (1 / mass 3) := by
   rw [coord_real (by norm_num) hs h]

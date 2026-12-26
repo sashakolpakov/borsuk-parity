@@ -1,6 +1,6 @@
 module
 
-public import BorsukParity.Asymptotic
+public import BorsukParity.BallPatch
 public import BorsukParity.Extension
 public import BorsukParity.Frequency
 
@@ -66,7 +66,7 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 cover with leading coefficient 1/p. The additive term depends only on
 the dimension and patch radius, not on the set or the multiplicity. -/
 theorem multicover_of_polar
-    (hr : 0 < r) (hp : 0 < p) (hp' : p ≤ 1) (hpolar : SinglePatchBound μ r p) (s : ℕ)
+    (hr : 0 < r) (hp : 0 < p) (hp' : p ≤ 1) (hpolar : BallPatchBound μ r p) (s : ℕ)
     (hb : IsBounded X) (hpos : 0 < diam X) :
     StrictMultiCover X s (⌈(s:ℝ)/p⌉₊ + 2^⌊(1 + 2/r)^Module.finrank ℝ E⌋₊) := by
   refine multicover_of_normalized ?_ hb hpos
@@ -77,9 +77,7 @@ theorem multicover_of_polar
   have hsuccess (j : Fin m) : p ≤ μ.real (positivePolar (A j)) := by
     rcases (A j).eq_empty_or_nonempty with he | hne
     · simpa [he, positivePolar] using hp'
-    refine hpolar _ (hA j) hne ?_ (ballContacts_dist hK hd _ _)
-    rintro _ ⟨⟨x,y⟩, ⟨_, hxy⟩, rfl⟩
-    exact (dist_eq_norm x y).symm.trans hxy
+    exact hpolar K hK hd (z j) hne
   obtain ⟨w, hw⟩ := frequent_sample (fun j => positivePolar (A j))
     (fun j => (isOpen_positivePolar (hA j)).measurableSet) hp hsuccess s
   have hsel (x) (hx : x ∈ K) :

@@ -27,7 +27,7 @@ theorem pairSample_meas : Measurable (pairSample a hq) :=
 
 variable [Nontrivial E] [Nontrivial (plane a)] {m : ℕ}
 
-private theorem pair_rotate (R : E ≃ₗᵢ[ℝ] E) :
+theorem pair_rotate (R : E ≃ₗᵢ[ℝ] E) :
     ((frameSource a).map (pairSample a hq)).map (Prod.map (rotate R) (rotate R)) =
       (frameSource a).map (pairSample a hq) := by
   let C (u : Directions E) := (u:E)
@@ -50,14 +50,14 @@ private theorem pair_rotate (R : E ≃ₗᵢ[ℝ] E) :
     Measure.map_map hm (pairSample_meas a hq), he]
   exact h
 
-private theorem pair_first :
+theorem pair_first :
     MeasurePreserving Prod.fst ((frameSource a).map (pairSample a hq)) uniform := by
   refine ⟨measurable_fst, ?_⟩
   rw [Measure.map_map measurable_fst (pairSample_meas a hq)]
   change (uniform.prod (uniform (E := plane a))).map Prod.fst = _
   rw [Measure.map_fst_prod, measure_univ, one_smul]
 
-private theorem pair_powers (hd : Module.finrank ℝ E = m) (hm : 3 ≤ m)
+theorem pair_powers (hd : Module.finrank ℝ E = m) (hm : 3 ≤ m)
     (w : E) (j : ℕ) (f : Directions E → ℝ) (hf : Integrable f uniform) :
     (∫ uv, f uv.1 * ⟪(uv.2:E),w⟫_ℝ^j ∂(frameSource a).map (pairSample a hq)) =
       ∫ u : Directions E, f u * (∫ y, (q*⟪(u:E),w⟫_ℝ +

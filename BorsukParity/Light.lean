@@ -1,6 +1,6 @@
 module
 
-public import BorsukParity.Asymptotic
+public import BorsukParity.BallPatch
 
 @[expose] public section
 
@@ -114,12 +114,32 @@ private theorem cover_of_packing (hpack : ∀ (m : ℕ) (x : Fin m → E), (∀ 
   obtain ⟨x,hx,hs⟩ := build (B+1) le_rfl
   exact Nat.not_succ_le_self B (hpack _ x hx hs)
 
+omit [InnerProductSpace ℝ E] in
+/-- Reflection reverses all the outgoing chords while preserving the
+radius and the source diameter. -/
+private theorem reflected_contacts (X : Set E) (z : E) (r : ℝ) :
+    Neg.neg '' ballContacts X z r = ballContacts (Neg.neg '' X) (-z) r := by
+  ext a
+  constructor
+  · rintro ⟨_,⟨⟨x,y⟩,⟨⟨⟨hx,hz⟩,hy⟩,hd⟩,rfl⟩,rfl⟩
+    refine ⟨(-x,-y),⟨⟨⟨⟨x,hx,rfl⟩,?_⟩,⟨y,hy,rfl⟩⟩,?_⟩,?_⟩
+    · exact mem_closedBall.mpr ((dist_neg_neg x z).trans_le (mem_closedBall.mp hz))
+    · exact (dist_neg_neg x y).trans hd
+    · simp [neg_sub]
+      rw [sub_eq_add_neg,add_comm]
+  · rintro ⟨⟨x,y⟩,⟨⟨⟨⟨x,hx,rfl⟩,hz⟩,⟨y,hy,rfl⟩⟩,hd⟩,rfl⟩
+    refine ⟨x-y,⟨(x,y),⟨⟨⟨hx,?_⟩,hy⟩,?_⟩,rfl⟩,?_⟩
+    · exact mem_closedBall.mpr ((dist_neg_neg x z).symm.trans_le (mem_closedBall.mp hz))
+    · exact (dist_neg_neg x y).symm.trans hd
+    · simp [neg_sub]
+      rw [sub_eq_add_neg,add_comm]
+
 variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
   {μ : Measure (Directions E)} [IsProbabilityMeasure μ] {ν : Measure E} [IsProbabilityMeasure ν]
 
 omit [SecondCountableTopology E] in
 private theorem lightMiss_le (hX : IsCompact X) (hd : diam X = 1) (hp' : 2*p ≤ 1)
-    (hpolar : SinglePatchBound μ r p) (z : E) :
+    (hpolar : BallPatchBound μ r p) (z : E) :
     μ.real {w | lightMiss X r w z} ≤ 1 - 2*p := by
   let A := ballContacts X z r
   let B := Neg.neg '' A
@@ -148,19 +168,17 @@ private theorem lightMiss_le (hX : IsCompact X) (hd : diam X = 1) (hp' : 2*p ≤
     rw [inner_neg_right] at hh
     exact (neg_pos.mp hh).not_ge (hw a ha).le
   rw [measureReal_union hdis hmb, two_mul]
-  apply add_le_add (hpolar A hA hne (contacts_unit _) (ballContacts_dist hX hd z r))
-  apply hpolar B hB (hne.image _)
-  · rintro _ ⟨a,ha,rfl⟩
-    rw [norm_neg, contacts_unit z a ha]
-  · rintro _ ⟨a,ha,rfl⟩ _ ⟨b,hb,rfl⟩
-    rw [dist_neg_neg]
-    exact ballContacts_dist hX hd z r a ha b hb
-
+  apply add_le_add (hpolar X hX hd z hne)
+  have hi : Isometry (Neg.neg : E → E) := Isometry.of_dist_eq dist_neg_neg
+  have hn : B.Nonempty := hne.image _
+  have hb : B = ballContacts (Neg.neg '' X) (-z) r := reflected_contacts X z r
+  rw [hb] at hn ⊢
+  exact hpolar _ (hX.image continuous_neg) ((hi.diam_image X).trans hd) (-z) hn
 
 /-- A sample of antipodal pairs followed by individual repairs. The center
 law is used only through its mass on closed balls about source points. -/
 theorem selection_of_antipodal_trials (hr : 0 < r) (hr' : (1+4*r)^2 < 2)
-    (hp : 0 ≤ 2*p) (hp' : 2*p ≤ 1) (hpolar : SinglePatchBound μ r p)
+    (hp : 0 ≤ 2*p) (hp' : 2*p ≤ 1) (hpolar : BallPatchBound μ r p)
     (hX : IsCompact X) (hd : diam X = 1)
     (hcenter : ∀ x ∈ X, 1 / (1 + 1/(2*r))^d ≤ ν.real (closedBall x r)) (k : ℕ) :
     ∃ w : Fin (2*k + ⌊(1 + 1/(2*r))^d * (1-2*p)^k⌋₊) → Directions E,
@@ -220,7 +238,7 @@ theorem selection_of_antipodal_trials (hr : 0 < r) (hr' : (1+4*r)^2 < 2)
 /-- The illumination estimate of §13, conditional on the polar lower
 bound and the normalized center law from the isodiametric inequality. -/
 theorem illumination_of_single_patch (hr : 0 < r) (hr' : (1+4*r)^2 < 2)
-    (hp : 0 ≤ 2*p) (hp' : 2*p ≤ 1) (hpolar : SinglePatchBound μ r p)
+    (hp : 0 ≤ 2*p) (hp' : 2*p ≤ 1) (hpolar : BallPatchBound μ r p)
     (hcenter : ∀ K : Set E, IsCompact K → diam K = 1 →
       ∃ ν : Measure E, IsProbabilityMeasure ν ∧
         ∀ x ∈ K, 1 / (1 + 1/(2*r))^d ≤ ν.real (closedBall x r))

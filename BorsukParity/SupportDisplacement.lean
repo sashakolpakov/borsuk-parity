@@ -8,8 +8,8 @@ public import BorsukParity.PatchAveraging
 
 /-! The two inequalities for a finite patch must use the same pair
 of directions. Here we prove the displacement estimate for every law
-with the latitude moments and isolate the remaining estimate on support
-points. Transport to the tangent plane preserves both inequalities. -/
+with the latitude moments and state the support-point estimate
+proved in SupportBound. Transport to the tangent plane preserves both inequalities. -/
 
 open MeasureTheory Set
 open scoped InnerProductSpace

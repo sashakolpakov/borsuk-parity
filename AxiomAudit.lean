@@ -100,6 +100,13 @@ open Lean
 #print axioms BorsukParity.theorem15
 #print axioms BorsukParity.theorem15_limsup
 #print axioms BorsukParity.TrialData.large_partition
+#print axioms BorsukParity.support_correlation
+#print axioms BorsukParity.support_averaging
+#print axioms BorsukParity.euclidean_isodiametric
+#print axioms BorsukParity.TrialData.partition_all
+#print axioms BorsukParity.TrialData.multicover_all
+#print axioms BorsukParity.TrialData.limit_all
+#print axioms BorsukParity.TrialData.illumination_all
 #print axioms BorsukParity.latitude_minimum
 #print axioms BorsukParity.field_displacement
 #print axioms BorsukParity.Spherical.displacement
@@ -108,6 +115,12 @@ open Lean
 #print axioms BorsukParity.branching_eq
 #print axioms BorsukParity.compact_branch_core
 #print axioms BorsukParity.strata_bound
+#print axioms BorsukParity.ProjectorModel.Columns.nine_partition
+#print axioms BorsukParity.ProjectorModel.Columns.nine_le
+#print axioms BorsukParity.ProjectorModel.Columns.eight_partition
+#print axioms BorsukParity.ProjectorModel.Columns.seven_partition
+#print axioms BorsukParity.ProjectorModel.Columns.high_ranks_exact
+#print axioms BorsukParity.ProjectorModel.Columns.remaining_projections
 #print axioms BorsukParity.ProjectorModel.Columns.affine_partition
 #print axioms BorsukParity.ProjectorModel.projection_diam
 #print axioms BorsukParity.ProjectorModel.projection_pair_iff

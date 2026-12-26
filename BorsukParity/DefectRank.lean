@@ -115,7 +115,7 @@ private theorem operator_map (h : ProjectorModel p) :
   rw [hM _ z hz,h.gram _ hx _ hz,(Q_props h.dim hx).2.2 z hz]
 
 omit [FiniteDimensional ℝ E] in
-private theorem complete_pair (h : ProjectorModel p) {x y : V}
+theorem complete_pair (h : ProjectorModel p) {x y : V}
     (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hxy : ⟪x,y⟫_ℂ = 0) :
     ∃ z : V, ‖z‖ = 1 ∧ ⟪x,z⟫_ℂ = 0 ∧ p x + p y + p z = 0 := by
   let s : Set (Fin 3) := {0,1}
@@ -185,21 +185,9 @@ private theorem intermediate_line (h : ProjectorModel p)
     norm_num at hh''
   have hr : 1 < Module.rank ℝ V := by rw [← Module.finrank_eq_rank,finrank_real_of_complex,h.dim]; norm_num
   have hs := isConnected_sphere hr (0 : V) (show (0:ℝ) ≤ 1 by norm_num)
-  have hp : ContinuousOn p (sphere (0 : V) 1) := by
-    rw [Metric.continuousOn_iff]
-    intro x hx ε hε
-    refine ⟨ε/2,by positivity,?_⟩
-    intro y hy hyx
-    have hnx : ‖x‖ = 1 := by simpa using hx
-    have hny : ‖y‖ = 1 := by simpa using hy
-    have hle : dist (p y) (p x)^2 ≤ 2 * dist y x ^ 2 := by
-      rw [h.dist_sq hny hnx,dist_eq_norm,norm_sub_sq (𝕜 := ℂ),hnx,hny]
-      change _ ≤ 2 * ((1:ℝ)^2 - 2 * (⟪y,x⟫_ℂ).re + 1^2)
-      nlinarith [sq_nonneg (1 - ‖⟪y,x⟫_ℂ‖),Complex.re_le_norm ⟪y,x⟫_ℂ]
-    nlinarith [sq_nonneg (dist y x),dist_nonneg (x := y) (y := x)]
   let f (x : V) := ‖W.starProjection (p x)‖^2
   have hf : ContinuousOn f (sphere (0 : V) 1) :=
-    (W.starProjection.continuous.comp_continuousOn hp).norm.pow 2
+    (W.starProjection.continuous.comp_continuousOn h.continuous_on_sphere).norm.pow 2
   have hf0 : f c = 0 := by simp [f,h0]
   have hf1 : 0 < f a := pow_pos (norm_pos_iff.mpr h1) _
   let t := min (f a) (1/4)

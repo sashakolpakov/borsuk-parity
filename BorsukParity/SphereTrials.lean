@@ -8,8 +8,8 @@ public import BorsukParity.PairPolars
 @[expose] public section
 
 /-! The two-polar and balanced partition criteria with the spherical
-measures constructed from volume. The only spherical probability still needed is
-that of success on a patch. -/
+measures constructed from volume. CertifiedBounds supplies the success
+probability for every patch in the tables. -/
 
 open Set Metric Bornology MeasureTheory BorsukFormal
 open scoped InnerProductSpace

@@ -120,6 +120,13 @@ private theorem Rep.eq_zero (hu : Rep p u A) (h : ProjectorModel p) (ha : A = 0)
   | add _ _ _ _ iu iv => rw [inner_add_right, iu, iv, add_zero]
   | smul r _ _ iu => rw [real_inner_smul_right, iu, mul_zero]
 
+/-- A nonzero omitted direction yields a nonzero Hermitian form. -/
+theorem score_form (h : ProjectorModel p) (hu : u ≠ 0) :
+    ∃ T : V →ₗ[ℂ] V, T ≠ 0 ∧ T.IsSymmetric ∧
+      ∀ x, ‖x‖ = 1 → ⟪T x,x⟫_ℂ = (⟪u,p x⟫_ℝ : ℂ) := by
+  obtain ⟨T,he⟩ := h.exists_rep u
+  exact ⟨T,fun ht => hu (he.eq_zero h ht),he.symm,he.eval⟩
+
 omit [FiniteDimensional ℂ V] in
 theorem norm_sq (h : ProjectorModel p) (hx : ‖x‖ = 1) : ‖p x‖^2 = 2/3 := by
   rw [← real_inner_self_eq_norm_sq, h.gram x hx x hx, inner_self_eq_one_of_norm_eq_one hx,
@@ -132,9 +139,9 @@ theorem dist_sq (h : ProjectorModel p) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
   rw [dist_eq_norm, norm_sub_sq_real, h.norm_sq hx, h.norm_sq hy, h.gram x hx y hy]
   ring
 
-theorem compact (h : ProjectorModel p) : IsCompact (p '' sphere (0 : V) 1) := by
-  have := FiniteDimensional.proper ℂ V
-  apply (isCompact_sphere _ _).image_of_continuousOn
+omit [FiniteDimensional ℂ V] in
+theorem continuous_on_sphere (h : ProjectorModel p) :
+    ContinuousOn p (sphere (0 : V) 1) := by
   rw [Metric.continuousOn_iff]
   intro x hx ε hε
   refine ⟨ε/2, by positivity, ?_⟩
@@ -146,6 +153,10 @@ theorem compact (h : ProjectorModel p) : IsCompact (p '' sphere (0 : V) 1) := by
     change _ ≤ 2 * ((1 : ℝ) ^ 2 - 2 * (⟪y,x⟫_ℂ).re + 1 ^ 2)
     nlinarith [sq_nonneg (1 - ‖⟪y,x⟫_ℂ‖), Complex.re_le_norm ⟪y,x⟫_ℂ]
   nlinarith [sq_nonneg (dist y x), dist_nonneg (x := y) (y := x)]
+
+theorem compact (h : ProjectorModel p) : IsCompact (p '' sphere (0 : V) 1) := by
+  have := FiniteDimensional.proper ℂ V
+  exact (isCompact_sphere _ _).image_of_continuousOn h.continuous_on_sphere
 
 theorem diam_sq (h : ProjectorModel p) : diam (p '' sphere (0 : V) 1) ^ 2 = 2 := by
   have hu : diam (p '' sphere (0 : V) 1) ≤ Real.sqrt 2 := by

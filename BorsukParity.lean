@@ -5,6 +5,7 @@ public import BorsukParity.AffineSix
 public import BorsukParity.AffineTop
 public import BorsukParity.BalancedTrials
 public import BorsukParity.Branching
+public import BorsukParity.CertifiedBounds
 public import BorsukParity.Contractions
 public import BorsukParity.Cover
 public import BorsukParity.DefectRank
@@ -19,6 +20,7 @@ public import BorsukParity.PatchAveraging
 public import BorsukParity.Polars
 public import BorsukParity.ProjectionExamples
 public import BorsukParity.ProjectorGeometry
+public import BorsukParity.ProjectorRanks
 public import BorsukParity.RateLimsup
 public import BorsukParity.Retention
 public import BorsukParity.SphericalBounds
