@@ -5,7 +5,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{174965}
 \usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
-\hypersetup{pdftitle={Sharp Borsuk partitions of projector images and bounds for arbitrary sets},pdfauthor={Alexander Kolpakov}}
+\hypersetup{pdftitle={Borsuk partitions, diameter chords and images of projective spaces},pdfauthor={Alexander Kolpakov}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -19,45 +19,61 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\E}{\mathbb E}
 \DeclareMathOperator{\Var}{Var}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
 \raggedbottom
-\title{\bfseries Sharp Borsuk partitions of projector images\\and bounds for arbitrary sets}
+\title{\bfseries Borsuk partitions, diameter chords\\and images of projective spaces}
 \author{Alexander Kolpakov}
 \date{}
 \begin{document}
 \maketitle
 \vspace{-2.0em}
 \begin{abstract}
-We prove sharp Borsuk partition theorems for families of convex
-bodies of constant width in each dimension $d$ from four to eight.
-Their defining sets are orthogonal images of rank-one projectors
-on real or complex three-space. Every set containing such an image
-without increasing its diameter requires exactly $d+1$ parts of
-strictly smaller diameter.
+We study partitions of bounded Euclidean sets into pieces of strictly
+smaller diameter. The rank-one projectors onto lines in real four-space
+need at least eleven pieces in their nine-dimensional affine span.
+We prove that every orthogonal projection to a proper subspace of
+positive dimension $d$ needs at most $d+1$ pieces, measured at the
+new diameter. In dimension eight the answer is always nine.
+For the complex projective plane in its projector embedding, every
+affine image of positive dimension $d$ admits $d+1$ pieces. In
+dimensions six through eight equality holds precisely for orthogonal
+projections followed by similarities.
 
-We also consider the nine-dimensional counterexample formed by
-the real rank-one projectors of order four. Every hyperplane
-projection in its affine span requires exactly nine parts. The same
-is true after shortening any single direction by any positive amount.
-The lower bound uses spectral decompositions at a prescribed height.
-For the upper bound we exchange labels on six angular sectors as
-the height varies.
-
-For arbitrary bounded sets we obtain upper bounds of $80$, $146$,
-$276$, $533$ and $1{,}047$ parts in dimensions $9$ through $13$ by
-correcting sign parities. Sampling directions at both endpoints of
-diameter chords gives $1{,}610$, $8{,}966$ and $25{,}600$ parts in
-dimensions $14$, $20$ and $24$.
-For a compact set requiring more than $d+1$ parts, we prove that
-the exact number is preserved on passing to the closure of the
-points with at least two diameter neighbors. We give the corresponding
-reduction for multiple covers. For compact semialgebraic sets,
-$d+1$ parts suffice whenever the diameter vectors at each point
-are linearly independent. We also treat illumination.
-In dimension four the largest set of
-distinct points in which every triple contains a diameter pair has
-eight points, answering the four-dimensional part of a question of Yi.
+The proofs reduce the partition problem to points with several
+diameter neighbors. We also give bounds for arbitrary bounded sets.
+Sign patterns give $80$ pieces in dimension nine. Sampling directions
+at both ends of diameter chords gives $1{,}585$ in dimension fourteen
+and $8{,}688$ in dimension twenty. A choice of pole determined by the
+contact directions gives an upper bound of $(1.18468+o(1))^d$ both for
+partitions and for illumination of bodies of constant width.
+In dimension four we show that at most eight distinct points can
+have a diameter pair in every triple, and that eight is attainable.
 \end{abstract}
 
+\paragraph{How to read the paper.}
+Parts I and II give two ways to get bounds that work for every set.
+The first constructs a partition from the signs of coordinates.
+The second samples directions and estimates the cost of covering
+the diameter pairs they miss. Readers interested in the exact
+results for projective spaces can start with the last two sections
+of Part III. They need only the elementary contraction inequality
+\eqref{eq:contraction} from Part II. Part IV applies those reductions
+first to orthogonal projections and then to affine maps. The
+four-dimensional radius tests in the appendix are independent of
+these arguments.
+
+\clearpage
+\begingroup
+\small
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
 \section{Results}
 For a bounded set $X\subset\R^d$ its diameter is the supremum of
 $\|x-y\|$ over $x,y\in X$. Write $b(d)$ for the least number of parts
@@ -66,8 +82,13 @@ each part is required to have diameter strictly below $\diam X$.
 A finite cover gives a partition by assigning each point to the first
 set containing it. No regularity is required of the parts.
 
-A regular simplex shows that $b(d)\ge d+1$. We first describe a reduction
-for arbitrary sets and two families attaining this count.
+Write $b(X)$ for the number needed for a particular set.
+Taking closures of finitely many pieces shows that $b(X)=b(\overline X)$.
+A regular simplex gives $b(d)\ge d+1$. When can we attain this
+bound, and what can we say when it fails? Both questions lead to the
+same relation on a compact set. Join two points if they realize its
+diameter. A compact piece has smaller diameter exactly when it
+contains no such pair.
 
 \paragraph{A reduction for arbitrary bounded sets.}
 In the closure of the set, retain the points that are at the
@@ -109,18 +130,38 @@ one may add arbitrary points in $W$ preserving its diameter.
 See Corollary~\ref{cor:complex-body}. The unprojected complex
 projector set itself was treated by Kang \cite{Kang} and Li \cite{Li}.
 
-\paragraph{Projections of the nine-dimensional counterexample.}
-The compact set of real rank-one orthogonal projectors of order
-four gives $b(9)\ge11$ \cite{OpenAI}. Pullagurla \cite{PullProj}
-covered every orthogonal projection down by one dimension within
-its affine span by nine smaller pieces. Theorem~\ref{thm:trace}
-gives the matching lower bound in every direction and a direct
-analytic construction for the upper bound.
-Corollary~\ref{cor:partial} gives the same count for a contraction
-in just one direction. The proofs in Sections~\ref{sec:trace}
-and~\ref{sec:complex} can be read independently of the estimates
-for arbitrary sets. The results concern specific families and
-leave open whether $b(d)=d+1$ for $4\le d\le8$.
+\paragraph{Projecting a counterexample.}
+For real rank-one projectors of order four, $b(X)\ge11$ in dimension
+nine \cite{OpenAI}. Pullagurla \cite{PullProj} proved that any
+hyperplane projection admits nine pieces. We prove equality, including
+after any partial shortening of one direction
+(Theorem~\ref{thm:trace} and Corollary~\ref{cor:partial}). More generally,
+Theorems~\ref{thm:proper} and~\ref{thm:many} give the following
+upper bounds for orthogonal projections, with the diameter measured
+after projection.
+\[
+\begin{array}{l|rrrrr}
+ d&4&5&6&7&8\\ \hline
+ \text{Every projection}&5&6&7&8&9\\
+ \text{Almost every projection}&2&3&4&8&9
+\end{array}
+\]
+The five-piece bound in dimension four holds for every nonconstant
+affine image into $\R^4$ (Theorem~\ref{thm:affine-four}).
+
+For complex rank-one projectors of order three, every affine image of
+dimension $d>0$ admits $d+1$ pieces (Theorem~\ref{thm:affine-cp}).
+For $6\le d\le8$ we characterize equality in
+Corollary~\ref{cor:affine-cp-equality}. For $2\le d\le5$ orthogonal
+projections alone exhibit both $d$ and $d+1$, and almost every
+projection gives $d$ (Theorem~\ref{thm:all}).
+Section~\ref{sec:projector-multiple} also treats multiple covers.
+For example, when an affine map has linear part $T$ and the image
+diameter is strictly less than $\sqrt2\,\|T\|_{\rm op}$, the number
+of pieces for an $s$-fold cover of this image is between $2s$ and
+$2s+4$. The upper bound occurs for a map onto the four-sphere.
+The general problem of whether $b(d)=d+1$ remains open for
+$4\le d\le8$.
 
 \paragraph{Bounds in general.}
 For arbitrary bounded sets the starting point is a spherical cover.
@@ -163,10 +204,13 @@ Theorem~\ref{thm:omit} saves one more piece for $d\ge12$, and
 Table~\ref{tab:counts} includes the counts from coupling several
 blocks of coordinates. Starting at $d=14$ we obtain smaller bounds
 by handling both ends of each diameter chord together
-(Theorem~\ref{thm:bounds} and Table~\ref{tab:bounds}). For instance,
+(Theorem~\ref{thm:bounds}). For instance,
 this reduces the count in dimension twenty from $68{,}706$ to
-$8{,}966$. The same estimates give multiple covers and illumination
-bounds in Theorem~\ref{thm:apps}.
+$8{,}688$. The same estimates give multiple covers and illumination
+bounds in Theorem~\ref{thm:apps}. For growing $d$,
+Theorem~\ref{thm:rate} gives exponential base $1.18468$.
+The proof uses a different pole for each contact set and needs
+no numerical search.
 
 Section~\ref{sec:finite} gives a direct route to $d+1$ parts
 for finite sets. Instead of choosing one end of each diameter chord,
@@ -177,10 +221,13 @@ Section~\ref{sec:four} gives the exact size bound of eight in
 dimension four when every triple contains a diameter pair.
 These two sections can be read independently of the covering estimates.
 
-Each proof uses pairs at the diameter. In the compact case excluding
-such pairs from a closed piece forces a strict decrease in diameter.
-This is why we take closures or construct compact pieces explicitly.
+For arbitrary sets in dimension four the appendix gives five parts
+when the ratio of squared circumradius to squared diameter is at most
+$0.3092204$ or at least $0.36626$. The proof uses the geometric
+reductions of Xiang \cite{XiangRadii} and two finite certificates.
 
+\clearpage
+\part{Spherical covers and sign patterns}
 \section{Circular caps and a single parity constraint}
 \begin{theorem}\label{thm:axis}
 For every $n\ge7$,
@@ -504,6 +551,46 @@ Proposition~\ref{prop:chen} gives
 \]
 In particular $b(12)\le533$ and $b(13)\le1{,}047$.
 
+\paragraph{Sharpness within this family.}
+The threshold $n=10$ cannot be lowered by varying the shared generators.
+Keep the metric, signs and permutations above, with $k=n-1\ge3$.
+Allow arbitrary $a,h>0$ and $p,\beta\ge1$. Replace the heights
+$-1$ on $D$, $1/2$ on $E$ and $1$ on the dense patterns with
+principal magnitude $\beta$ by $-r,c,x$, respectively, with $r,c,x>0$.
+Independently replace the patterns $(0,u_p),(0,v_p)$ by
+$(t,u_q),(t,v_q)$ with $q\ge1$, making the same changes in $Z_{i,\eta}$.
+
+Suppose all internal products are nonnegative. Opposite tail vectors
+$(-r,D),(-r,-D)$ in $A$, the sparse pair against the single coordinate
+in $Z_{i,\eta}$, and the single coordinate against the negative entry
+of $v_\beta$ in $P_\sigma$ give
+$r\ge1$, $2rc\le1$ and $2cx\ge1$. Thus $x\ge1$.
+The positive height ray in $P_\sigma$ forces $t\ge0$.
+With $\epsilon$ as above, the dense pairs in $A$ force
+$2a^2\ge k-\epsilon$ and $2h^2\ge p^2+k-1-\epsilon$.
+Here and in $Z_{i,\eta}$ one can oppose all available signs except
+one unit entry whenever parity requires agreement.
+In $M_\sigma$, matching the negative entry of $v$ to $\beta$ in
+$u_\beta$, then exchanging the principal and negative positions
+between $v_p$ and $v_q$, gives
+\[
+ \beta+2ax\le k-1,\qquad p+q+2ht\le k-2 .
+\]
+In $Z_{i,\eta}$ two patterns at height $t$ and a pair at heights
+$-h,x$ give $q^2+2t^2\ge k-3+\epsilon$ and
+$p\beta\ge k-1-\epsilon+2hx$. Since $2h\ge\sqrt2\,p\ge\sqrt2$,
+we have $q+2ht\ge \sqrt{q^2+2t^2}$. Using $x\ge1$ now gives
+\[
+ p\le k-2-\sqrt{k-3+\epsilon},\quad
+ \beta\le k-1-\sqrt{2(k-\epsilon)},\quad
+ p(\beta-\sqrt2)\ge k-1-\epsilon .
+\]
+For $k=3,4$ the second bound gives $\beta<1$.
+For $k=5,6$ we have $p<3$ and $\beta<2$, so the last product is below two.
+For $k=7$ it is below $(8/3)(3/2)=4$, and for $k=8$ below
+$4(7/4)=7$. Each contradicts the required lower bound.
+This excludes only the indicated generator family.
+
 \section{Coupling several groups of coordinates}
 A second construction requires equal sign parity in all blocks. Keeping
 the parity choice flexible saves labels when some block has a coordinate
@@ -679,7 +766,6 @@ $(k/2-1)(k-3)-(k-1)\ge4$ for $k\ge7$. Hence the product on $K$ covers
 the possible deficit $\delta r_xr_y$ in every case.
 \end{proof}
 
-
 \section{Counts from spherical covers}\label{sec:table}
 The product of two closed cones with nonnegative internal products
 has the same property in the orthogonal direct sum. Form the cones
@@ -808,7 +894,6 @@ $d$ & $N_{d-2}$ at most & $b(d)$ at most & Construction in dimension $d-2$\\
 For example, at $d=20$ the count on the sphere is
 \mbox{$2^{16}+6\cdot12(2^5+12)=68{,}704$}.
 The row for $d=22$ uses $N_{20}\le N_7N_{13}\le78\cdot3136$.
-
 
 \section{From directions to smaller diameters}\label{sec:reduction}
 We now prove Proposition~\ref{prop:chen}, following Chen
@@ -1208,6 +1293,8 @@ has diameter below one. Adding the compact remainder in $K$ and
 restricting to the original set proves Proposition~\ref{prop:chen}.
 \hfill$\square$
 
+\clearpage
+\part{Bounds from diameter chords}
 \section{Sampling directions at both ends of a chord}\label{sec:chords}
 The reduction in Section~\ref{sec:reduction} uses a single distinguished
 chord to lower the dimension. We now keep all the chords in the original
@@ -1219,8 +1306,8 @@ piece.
 The last column of Table~\ref{tab:bounds} gives upper bounds on $b(d)$.
 In particular,
 \[
- b(14)\le1610,\quad b(15)\le2180,\quad
- b(20)\le8966,\quad b(24)\le25600.
+ b(14)\le1585,\quad b(15)\le2142,\quad
+ b(20)\le8688,\quad b(24)\le24490.
 \]
 \end{theorem}
 
@@ -1251,30 +1338,30 @@ for the remaining chords and one last piece.}\label{tab:bounds}
 \toprule
 $d$&$10^8 r$&$N$&$L$& $b(d)$ at most\\
 \midrule
-14&1950000&1,573&36&1,610\\
-15&1719261&2,137&42&2,180\\
-16&1584287&2,876&52&2,929\\
-17&1466466&3,843&63&3,907\\
-18&1362890&5,103&77&5,181\\
-19&1271261&6,737&94&6,832\\
+14&1950000&1,549&35&1,585\\
+15&1719261&2,099&42&2,142\\
+16&1584287&2,819&51&2,871\\
+17&1466466&3,756&62&3,819\\
+18&1362890&4,973&76&5,050\\
+19&1271261&6,547&91&6,639\\
 \midrule
-20&1189736&8,851&114&8,966\\
-21&1116821&11,577&139&11,717\\
-22&1051298&15,084&170&15,255\\
-23&992158&19,585&206&19,792\\
-24&938564&25,348&251&25,600\\
+20&1189736&8,576&111&8,688\\
+21&1116821&11,184&134&11,319\\
+22&1051298&14,525&163&14,689\\
+23&992158&18,798&198&18,997\\
+24&938564&24,249&240&24,490\\
 \midrule
-25&889814&32,712&307&33,020\\
-26&845317&42,106&373&42,480\\
-27&804569&54,068&455&54,524\\
-28&767142&69,276&555&69,832\\
-29&732668&88,584&676&89,261\\
-30&700829&113,063&823&113,887\\
-31&671350&144,058&1,005&145,064\\
+25&889814&31,187&293&31,481\\
+26&845317&40,004&355&40,360\\
+27&804569&51,188&431&51,620\\
+28&767142&65,351&523&65,875\\
+29&732668&83,261&635&83,897\\
+30&700829&105,875&771&106,647\\
+31&671350&134,393&937&135,331\\
 \midrule
-40&480967&1,200,419&5,987&1,206,407\\
-50&359873&11,619,119&43,605&11,662,725\\
-62&272797&165,037,295&473,334&165,510,630\\
+40&458537&1,066,531&5,268&1,071,800\\
+50&352008&8,783,540&32,798&8,816,339\\
+62&273114&100,713,989&288,506&101,002,496\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1717,12 +1804,10 @@ Use the function
 \[
  f(h)=I_{q^2/(q^2+h^2)}(m/2,1/2),\qquad h\ge0.
 \]
-We will bound the sum of the polar probabilities from below by
-\begin{equation}\label{eq:mainP}
- P=f(H)+\alpha\Delta,\qquad \alpha=\frac{f''(M)}{2m} .
-\end{equation}
-The sign of $\Delta$ and some elementary derivative inequalities will
-be checked for the parameters of each row.
+Our task is to lower bound the average of $f$ over two spheres.
+The support on one side can be large where it is small on the other
+side of the same sphere. We retain this dependence when taking the
+minimum.
 
 \subsection{Support points and their heights}
 We work first with a finite subset of $A$ containing the contacts
@@ -1781,97 +1866,63 @@ This inequality explains the benefit of the angular averaging. A large
 average support forces variation unless the scaling factors lose a
 substantial amount. Equation~\eqref{eq:height} accounts for that loss.
 
-\subsection{A scalar inequality}
-Define $L=-f'(H)$, $L_0=L-2\alpha t H$. Take the cubic $G$ defined by
-\[
- G(H)=f(H),\quad G'(H)=f'(H),\quad
- G''(x)=f''(M)+f'''(M)(x-M),\qquad J=f-G.
-\]
-We impose $f'''(M)<0$, $L_0>0$ and choose $b$ with
-\begin{equation}\label{eq:scalar}
- 0<b<H,\qquad (d+1)b^2\ge3q^2,\qquad bL_0\ge2c\alpha,
- \qquad \tfrac3{25}\le q^{-1}-1\le1,\quad 1-q\le\tfrac25 .
-\end{equation}
-The remaining tests on $J'$ are given here in a form suitable for
-integer arithmetic.
-\begin{equation}\label{eq:checks}
-\begin{array}{c|rrrrrrr}
- x/b &0&1/5&3/5&4/5&9/10&19/20&1\\ \hline
- -J'(x)/L_0\text{ at least}&0&1&1&q^{-1}-1&3/25&11/200&27/1000
-\end{array}
-\end{equation}
-
-\begin{lemma}\label{lem:payment}
-Under these conditions, for every $h\ge0$ and $0\le\omega\le1-q$,
-\[
- f(h)\ge G(h)+2c\alpha\omega-L_0\frac{h\omega}{1-\omega}.
-\]
-\end{lemma}
-\begin{proof}
-Differentiation gives
-\[
- -f'(x)=\frac{2}{q B(m/2,1/2)}(1+x^2/q^2)^{-d/2},\qquad
- f''(x)=\frac{d x}{q^2+x^2}(-f'(x)).
-\]
-The sign of $f^{(4)}(x)$ for positive $x$ is that of
-$(d+1)x^2-3q^2$. Thus $f''$ is concave up to the change of sign
-and convex afterwards. On the convex interval it dominates the tangent
-line $G''$ at $M$, so $J''\ge0$ there. In particular $J\ge0$ on
-$[b,\infty)$ since $J(H)=J'(H)=0$. On the first interval $J''$
-is concave and ends nonnegative, so its sign can change only from
-negative to positive. Consequently the maximum of $J'$ on any closed
-subinterval is attained at an endpoint.
-
-It suffices to prove $J(h)\ge L_0 g(h)$ where
-\[
- g(h)=\max_{0\le w\le1-q}\left(bw-\frac{hw}{1-w}\right).
-\]
-This function vanishes on $[b,\infty)$, and for $0<h<b$ its maximizing
-$w$ is $\min(1-q,1-\sqrt{h/b})$. Hence
-$-g'(h)=\min(q^{-1}-1,\sqrt{b/h}-1)$.
-On the four successive intervals from $b/5$ to $4b/5$, $9b/10$,
-$19b/20$ and $b$, upper bounds on $-g'$ are respectively
-$q^{-1}-1$, $3/25$, $11/200$, $27/1000$.
-By \eqref{eq:checks} and the endpoint property, $J'\le L_0 g'$
-on these intervals. Integrating back from $b$ proves the claim for
-$h\ge b/5$. On $[0,b/5]$ we have $J'\le0$. Also $J'\le-L_0$
-on $[b/5,3b/5]$, so $J(h)\ge 2bL_0/5$ on $[0,b/5]$.
-This suffices since $g(h)\le b(1-q)\le2b/5$.
-\end{proof}
-
-\subsection{Combining the estimates}
-Put $e=(h(u)+h(-u))/2$ and $o=(h(u)-h(-u))/2$.
-By \eqref{eq:height}, $0\le e\le M$. Since $G$ is cubic and
-$G''(x)\ge f''(M)$ on $[0,M]$,
+\subsection{A bound with two free parameters}
+Write $B_0=B(m/2,1/2)$ and keep $\Delta$ from \eqref{eq:star}.
+Put $F(x)=(f(x)-f(2M))B_0/2$.
+For $\alpha,R>0$ define
 \begin{align*}
- \tfrac12(G(e+o)+G(e-o))&=G(e)+\tfrac12 G''(e)o^2\\
- &\ge f(H)-L(e-H)+m\alpha\big((e-H)^2+o^2\big).
+ Z(x)&=F(x)-\alpha m(x-H)^2+(R+2\alpha tH)(x-H)
+              -\big(\sqrt{2c\alpha}-\sqrt{Rx}\big)_+^2,\\
+ J&=\alpha\Delta+\min_{x,y\ge0,\ x+y\le 2M}\frac{Z(x)+Z(y)}2,
+ \qquad z_+=\max\{z,0\}.
 \end{align*}
-Integrating on one sphere and retaining only the variance in the
-quadratic term yields
+Then a lower bound for the probability that one random direction selects
+one of the two endpoint patches is
+\begin{equation}\label{eq:mainP}
+ P=f(2M)+2J/B_0 .
+\end{equation}
+For a single patch use $H=M$ and take half this expression.
+For the large dimensions in Table~\ref{tab:bounds} we use a second
+estimate, Theorem~\ref{thm:balanced}, which avoids the minimization.
+
+Indeed let $h$ be the support function of the scaled transverse contacts
+and $1-\omega$ the scale at the maximizing contact. Equation~\eqref{eq:var} gives
 \[
- \E G(h)\ge f(H)+L(H-\E h)+m\alpha\Var(h).
+ m\mathbb E(h-H)^2\ge m\operatorname{Var}(h)
+ \ge\Delta+2tH\mathbb E(h-H)-2c\mathbb E\omega,
 \]
-Apply Lemma~\ref{lem:payment} and \eqref{eq:var}. The terms in
-$\E\omega$ cancel. The inequality
-$(\E h)^2\ge H^2+2H(\E h-H)$ gives
+where we used $(\mathbb E h)^2\ge H^2+2H\mathbb E(h-H)$.
+We may average this inequality over the two poles. The width estimate
+gives $\mathbb E[h/(1-\omega)]\le H$ under this average, or at a
+single pole with $H=M$. For $x>0$ the derivative of
+$Rxw/(1-w)-2c\alpha w$ in $w$ is $Rx/(1-w)^2-2c\alpha$.
+The minimum occurs at zero if $Rx\ge2c\alpha$ and at
+$1-\sqrt{Rx/(2c\alpha)}$ otherwise. Including $x=0$ by a limit gives
 \[
- \E f(h)\ge f(H)+\alpha\Delta+
- L_0\left(H-\E\frac{h}{1-\omega}\right).
+ \inf_{0\le w<1}\left(Rx\frac{w}{1-w}-2c\alpha w\right)
+ =-\big(\sqrt{2c\alpha}-\sqrt{Rx}\big)_+^2.
 \]
-Average this inequality over the two poles, with weight $1/2$ each.
-The last term has nonnegative average by
-\eqref{eq:height} and \eqref{eq:width}. Passing to dense finite subsets
-at both poles proves \eqref{eq:mainP} as a lower bound for the sum
-of the two probabilities. This is a bound on a single trial since
-the events are disjoint. For a single pole with $H=M$, the same
-proof gives half the expression in \eqref{eq:mainP}.
+Insert $w=\omega$ and use the variance bound. The two terms
+in $\E\omega$ cancel, as do those in $2\alpha tH\E(h-H)$.
+This leaves
+\[
+ \E Z(h)\le \E F(h)-\alpha\Delta+
+ R\left(\E\frac{h}{1-\omega}-H\right)
+ \le \E F(h)-\alpha\Delta .
+\] On each sphere $h(u)+h(-u)\le 2M$,
+so the same expectation is at least $J-\alpha\Delta$. Thus
+$\mathbb E F(h)\ge J$, giving the assertion by polar integration.
+Pass to compact contact sets by the dense approximation used in the polar integral.
 
 \section{Checking the integers}\label{sec:check}
-All rows of Table~\ref{tab:bounds} are certified by the accompanying
-standard-library program \texttt{certify.py}. Here are the details
-needed to reproduce the calculation. The only choices made by numerical
-search are the rational radii printed in the table.
+The certificate \code{tools/chords/chords.csv} gives the radii,
+the two integer parameters for the minimum and the trial counts.
+The program \code{tools/chords/certify.py} checks the resulting upper
+bounds using only integer and rational arithmetic. Appendix~\ref{sec:inputs}
+lists the inputs needed in addition to Tables~\ref{tab:bounds}
+and~\ref{tab:apps}.
+
+\paragraph{Parameters for dimensions through 31.}
 Use a lower approximation to the upper endpoint for $q$ in
 \eqref{eq:q}, an upper approximation to the lower endpoint for $H$
 in \eqref{eq:width}, and a lower approximation for
@@ -1889,13 +1940,54 @@ and the factor is $(d-1)/d$. The bounds on $\pi$ follow by the
 alternating series in $16\arctan(1/5)-4\arctan(1/239)=\pi$,
 verified by the tangent addition formula.
 
-For \eqref{eq:checks}, cancel the common positive factor
-$2/B(m/2,1/2)$ in the derivatives. The program uses
-$-f'''(M)/f''(M)=(d+2)M/(q^2+M^2)-1/M$.
-Choose $b$ by rounding $2c\alpha/L_0$ upwards using an upper
-bound on the numerator and a positive lower bound on the denominator.
-All seven derivative comparisons and \eqref{eq:scalar} then use
-outward bounds. To evaluate the two cap probabilities from below use
+Divide $[0,2M]$ into $n$ equal cells of length $\ell$. The positive
+decreasing slope
+\[
+ g(x)=-F'(x)=q^{-1}(1+x^2/q^2)^{-d/2}
+\]
+is convex for $(d+1)x^2\ge q^2$. Starting at $F(2M)=0$,
+accumulate lower bounds on $F$ at the grid points by summing
+$\ell$ times the midpoint slope on each cell wholly in the convex
+region, and $\ell$ times the right endpoint slope elsewhere.
+On the cell $[a,b]$ use the affine lower bound
+$F(x)\ge F(b)+(b-x)g(b)$ with both quantities on the right rounded
+down. Its left endpoint value is at most the accumulated lower bound
+at $a$, since the rounded slopes are nonincreasing. At an interior
+grid point we use the smaller of the two adjacent lower bounds.
+
+The other terms of $Z$ form a concave function, since the square root
+term with its minus sign is an infimum of affine functions.
+After this substitution the objective is concave on each grid square
+cut by the constraint $x+y\le 2M$. All vertices of a cut square are
+grid points. It therefore suffices to check pairs of grid points.
+If $z_i$ bounds $Z(i\ell)$ from below for both adjacent cells, the
+required minimum of the vertex bounds is
+\[
+ \frac12\min_{0\le j\le n}\left(z_{n-j}+\min_{0\le i\le j}z_i\right).
+\]
+The successive inner minima take only $n$ comparisons.
+
+The verifier uses $n=8192$.
+It computes slopes by repeated squaring and integer square roots, rounding
+nonnegative factors down at spacing $10^{-80}$. The two free parameters
+are the recorded integer multiples of the rounded $g(M)/10^6$, rounded
+down at the same spacing. The loss term uses an upper bound for the
+first square root and a lower bound for the second. Rounding down
+$R+2\alpha tH$ costs at most one further grid unit of precision since
+$|x-H|<1$. The calculation of $f(2M)$ uses the positive
+series for the cap probability.
+
+\paragraph{Parameters for dimensions 40 and above.}
+Use Theorem~\ref{thm:balanced} with $c,q$ from \eqref{eq:q}.
+For this calculation $t=\sqrt{c+(1-c)/m}$, independently of
+Lemma~\ref{lem:spectral}. The resulting $s=(t+c)/(1+t)$ increases
+with $t$. Use a lower approximation to $s$ in $I_s$ and an upper
+approximation in the denominator $\sqrt s$. Both endpoint patches
+have the same lower bound, and the selection events are disjoint.
+Thus $P=qI_s(m/2,1/2)/\sqrt s$ is a valid two-sided bound.
+
+\paragraph{Cap areas and trial counts.}
+To evaluate the cap probabilities from below use
 \[
  I_s(m/2,1/2)
  =\frac{2s^{m/2}}{B(m/2,1/2)}
@@ -1911,14 +2003,17 @@ its power series, and take $A\ge\log(\lambda/(2C_0))$.
 For the latter logarithm extract powers of two and use
 $\log y=2\sum_{j\ge0}u^{2j+1}/(2j+1)$ for $u=(y-1)/(y+1)$,
 $1\le y\le2$. After 90 terms the remainder is at most
-$2u^{181}/(181(1-u^2))$. With $N=\lceil A/\lambda\rceil$,
+$2u^{181}/(181(1-u^2))$. For the recorded $N$ the verifier checks $N\lambda\ge A$. Thus
 \[
  \frac{(1-P)^N}{C}\le\frac{\exp(-N\lambda)}{C_0}
  \le \frac{2}{\lambda(1+N\lambda-A)}.
 \]
 The last step uses $\exp(x)\ge1+x$ at $x=N\lambda-A\ge0$.
 Taking the floor and applying Proposition~\ref{prop:selection} gives
-the column $L$ of Table~\ref{tab:bounds}. This proves
+the column $L$ of Table~\ref{tab:bounds}. For example, at $d=20$
+we have $r=0.01189736$, and $8{,}576$ trials leave a repair cost
+of at most $111$. Including the last piece gives $8{,}688$.
+This proves
 Theorem~\ref{thm:bounds}.
 
 \section{Multiple covers and illumination}\label{sec:apps}
@@ -1946,17 +2041,17 @@ $b_s(d)\le ls+O_d(\sqrt{s\log s})$ as $s\to\infty$.
 \toprule
 $d$&$b_2(d)$&$b_3(d)$&$b_{10}(d)$&$b_{100}(d)$&$I^w_d$&$L_d$\\
 \midrule
-14&1,830&2,015&2,999&10,890&2,846&51.074\\
-15&2,458&2,691&3,933&13,814&3,857&62.944\\
-16&3,277&3,570&5,132&17,482&5,184&77.482\\
-17&4,343&4,710&6,670&22,082&6,919&95.282\\
-18&5,725&6,183&8,636&27,841&9,178&117.071\\
-19&7,510&8,082&11,148&35,048&12,108&143.733\\
-20&9,810&10,521&14,346&44,053&15,897&176.353\\
-21&12,766&13,651&18,415&55,303&20,783&216.252\\
-22&16,556&17,655&23,580&69,339&27,067&265.045\\
-23&21,404&22,768&30,129&86,844&35,130&324.702\\
-24&27,594&29,285&38,420&108,657&45,454&397.632\\
+14&1,804&1,986&2,961&10,776&2,806&50.637\\
+15&2,416&2,646&3,872&13,636&3,794&62.259\\
+16&3,213&3,501&5,039&17,212&5,087&76.449\\
+17&4,247&4,607&6,532&21,683&6,773&93.769\\
+18&5,582&6,030&8,434&27,261&8,959&114.901\\
+19&7,302&7,860&10,855&34,219&11,787&140.674\\
+20&9,509&10,202&13,928&42,883&15,431&172.100\\
+21&12,337&13,196&17,823&53,668&20,113&210.406\\
+22&15,948&17,012&22,749&67,077&26,114&257.086\\
+23&20,552&21,868&28,972&83,739&33,786&313.956\\
+24&26,407&28,034&36,822&104,423&43,574&383.228\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2032,7 +2127,7 @@ For a compact subset of $X$ contained in a ball of radius $r$, use
 one contact set $A$ as in Section~\ref{sec:patch}. The same variance argument applies
 directly, since the first endpoints lie in that ball. Write $p(r)$
 for a lower bound on half the right-hand side of \eqref{eq:mainP} with
-$H=M$. It is valid under the scalar tests for these parameters.
+$H=M$. The same triangular minimum applies with these parameters.
 An empty contact set succeeds automatically.
 
 We need the volume bound that a convex body of diameter $a$ has volume
@@ -2087,7 +2182,7 @@ of the inner square root. Hence it works for all sufficiently small $r$.
 We claim the success probability on a single patch is at least
 $p_0-O_d(r)$. Divide $v$ and $h$ by $1+2r$. The scaled support divided
 by $1-\omega$ is bounded by $h_A/(1+2r)$, of mean at most $1/2$.
-Its opposite sums are at most one. Thus the scalar proof applies with
+Its opposite sums are at most one. Thus the triangular minimum applies with
 the original $H=M=1/2$. The product estimate for the scaled support
 points is at least
 \[
@@ -2112,16 +2207,309 @@ one. For each direction combine the finitely many patches it selected.
 Each resulting compact set misses all unit pairs, and each point has
 at least $s$ memberships.
 
-The numerical inputs for this section are in \texttt{layers.csv} and
-\texttt{illumination.csv}. The two accompanying verifiers use Section~\ref{sec:check}
-for cap probabilities. For \eqref{eq:multi} they bound $(1-p)^N$
-from above by repeated squaring and use the successive binomial ratios
+The same certificate records the inputs for Table~\ref{tab:apps}.
+For \eqref{eq:multi} the verifier bounds $(1-p)^N$ from above by
+repeated squaring and uses the successive binomial ratios
 $(N-i+1)p/(i(1-p))$, rounding upward at spacing $10^{-500}$.
-For illumination the exponential estimate of Section~\ref{sec:check} applies with
-$N=k$, $p=2p(r)$ and $C_0=(1+1/(2r))^{-d}$.
-The last column rounds $1/p_0$ upwards to three decimal places.
-This proves Theorem~\ref{thm:apps}.
+For illumination use the same repeated squaring with $k$ trials
+and probability $2p(r)$. The last column rounds $1/p_0$ upwards
+to three decimal places. This proves Theorem~\ref{thm:apps}.
 
+\section{An exponential bound by changing latitude}\label{sec:rate}
+
+For growing dimension we can use the support points in a different
+way. Our estimate applies to the positive polar of a single contact
+set. It therefore gives the same exponential bound for illumination
+and for partitions. First we choose a pole by a fixed point argument.
+This alone gives base $2^{1/4}$. We then exploit the directions
+where the support is smaller than its mean.
+\begin{theorem}\label{thm:rate}
+Put $C=1.18468$. Then
+\[
+ \limsup_{d\to\infty}\max\{b(d),I^w_d\}^{1/d}\le C.
+\]
+The same bound holds for $b_{s(d)}(d)$ if $\log s(d)=o(d)$.
+\end{theorem}
+
+For comparison, the classical estimate of Schramm \cite{Schramm}
+has base $\sqrt{3/2}$. The note \cite{Prymak} obtains
+$\sqrt{9536/6375}$ for partitions. A separate manuscript
+\cite{Transport} reports a smaller base than ours for partitions
+using a common cone and Gaussian transport. We make no use of that
+claim.
+
+\subsection{A pole determined by the maximizing contacts}
+\label{sec:balance}
+
+We center the \emph{unscaled} maximizing contacts. A fixed-angle
+estimate then controls the average support with a weight given by
+the contact height. The same weight works directly in the polar
+integral.
+
+\begin{theorem}\label{thm:balanced}
+Let $m=d-1\ge13$ and $9/20\le c\le1/2$. Put
+\[
+ t=\sqrt{c+(1-c)/m},\qquad s=\frac{t+c}{1+t}.
+\]
+Suppose $A\subset S^{d-1}$ is nonempty and compact and
+$a\cdot b\ge c$ for all $a,b\in A$. Let $q$ be any positive
+lower bound on the distance from zero to $\operatorname{conv}A$.
+With normalized spherical area $\sigma$, the positive polar satisfies
+\[
+ \sigma\{w:w\cdot a>0\text{ for all }a\in A\}
+ \ \ge\ \frac{q}{2\sqrt s}\,I_s(m/2,1/2).
+\]
+One may always take $q=\sqrt c$.
+\end{theorem}
+
+\begin{proof}
+First let $A$ be finite. For $x\in\operatorname{conv}A$ set
+$p=x/\|x\|$. This is defined since $\|x\|^2\ge c$ by averaging
+the pairwise inequality. Every height $p\cdot a$ is at least $c$
+since $\|x\|\le1$. For a unit vector $u\in p^\perp$ choose $a(u)\in A$
+attaining
+\[
+ h(u)=\max_{a\in A}\frac{u\cdot a}{p\cdot a}.
+\]
+Break ties in a fixed order. The vectors $a/(p\cdot a)-p$ are distinct
+in $p^\perp$, so the exceptional directions with ties have measure zero.
+
+Write $U$ for a uniform unit vector in $p^\perp$. The map
+$x\mapsto\mathbb E a(U)$ is continuous on $\operatorname{conv} A$.
+Indeed, project a single standard Gaussian vector orthogonally to
+$p^\perp$ and normalize. As $x_j\to x$, these directions converge
+almost surely to the limiting direction, whose maximizing contact is
+almost surely unique. The maximizers therefore converge almost surely,
+and bounded convergence applies. By Brouwer's fixed point theorem there
+is a choice of $x$ for which
+\[
+ \mathbb E a(U)=x=z p,\qquad z=\|x\|\ge q.
+\]
+Fix this choice. Since $p$ is a positive multiple of a convex combination
+of contacts, $h(u)\ge0$ for all $u$.
+
+Given $U$, let $V$ be uniform on the latitude $U\cdot V=-t$ in the
+same tangent sphere. We use \eqref{eq:spectral-eigenvalue}, whose derivation
+holds for every $0<t<1$. The averaging operator here has eigenvalues
+$1,-t$ in degrees
+zero and one, and eigenvalues at most $c$ in every higher degree.
+Indeed if $Y$ is the first coordinate of a uniform point on $S^{m-2}$,
+its eigenvalue on degree $j$ is
+$\eta_j=\mathbb E(-t+\mathrm i\sqrt{1-t^2}\,Y)^j$.
+Thus
+\[
+ \eta_2=\frac{mt^2-1}{m-1}=c,\qquad
+ \eta_3=\frac{t(3-(m+2)t^2)}{m-1}<0.
+\]
+For $j\ge4$, using $t^2\le7/13$ and $\mathbb E Y^2=1/(m-1)$,
+\[
+ |\eta_j|\le\mathbb E\big(t^2+(1-t^2)Y^2\big)^2
+ \le t^4+\frac{1-t^4}{m-1}
+ \le (7/13)^2+1/12<9/20.
+\]
+
+The vector field $u\mapsto u$ has degree one and unit $L^2$ norm.
+Here the field is viewed in $\R^d$ by including $p^\perp$.
+The squared norm of the degree-one component of $a$ is therefore
+at least $(\mathbb E[U\cdot a(U)])^2$. Orthogonal decomposition
+componentwise gives the following estimate. The constant component
+has squared norm $z^2$, and the sum of the other squared norms is
+$1-z^2$. Assigning the upper bound $c$ to these others and correcting
+the linear component from $c$ to $-t$ yields
+\[
+ c\le\mathbb E[a(U)\cdot a(V)]
+ \le z^2+c(1-z^2)-(t+c)(\mathbb E[U\cdot a(U)])^2 .
+\]
+Writing $w(u)=p\cdot a(u)$ and $\kappa=\sqrt{(1-c)/(t+c)}$, we obtain
+\[
+ \frac{\mathbb E[w(U)h(U)]}{z}
+ =\frac{\mathbb E[U\cdot a(U)]}{z}\le\kappa.
+\]
+Now put $f(x)=I_{1/(1+x^2)}(m/2,1/2)$ and $g(x)=f(x)\sqrt{1+x^2}$
+for $x\ge0$. The derivative $-f'(x)=2(1+x^2)^{-d/2}/B(m/2,1/2)$
+gives
+\[
+ g''(x)=\frac{f(x)}{(1+x^2)^{3/2}}
+        -\frac{(d-2)xf'(x)}{\sqrt{1+x^2}}\ge0.
+\]
+Thus $g$ is convex and decreasing, since integrating $-f'$ to
+infinity also gives $g(x)\to0$.
+
+In polar coordinates about $p$, a vector
+$p\cos\phi-u\sin\phi$ lies in the positive polar precisely for
+$0<\phi<\operatorname{arccot} h(u)$, apart from the poles.
+The two orthogonal components of the unit vector $a(u)$ along
+$p,u$ give $w(u)\sqrt{1+h(u)^2}\le1$. The area is consequently
+\[
+ \tfrac12\mathbb E f(h(U))
+ \ge\tfrac12\mathbb E[w(U)g(h(U))]
+ \ge\tfrac{z}{2}g(\kappa)
+ \ge\frac{q}{2\sqrt s} I_s(m/2,1/2).
+\]
+The second inequality uses convexity and monotonicity of $g$ with the probability
+density $w/z$, and $1/(1+\kappa^2)=s$.
+
+Finally, take increasing finite subsets with dense union in compact $A$.
+The limiting area is bounded above by the area of the closed polar.
+The closed and positive polars have the same area, as is seen in
+polar coordinates about any fixed contact. All heights there are
+positive, and equality occurs at just one angle in each meridian.
+\end{proof}
+
+For contact sets of diameter at most $1+2r$ take
+$c=1-(1+2r)^2/2$. For endpoint patches of diameter chords the variance
+estimate in Section~\ref{sec:patch} permits the stronger choice
+\[
+ q=\sqrt{1-(r+\sqrt{(d-1)/(2d)})^2}.
+\]
+In particular if $r=o(1)$ as $d\to\infty$ the hypotheses hold
+eventually and $s\to1/\sqrt 2$. Since
+\[
+ I_s(m/2,1/2)\ge\frac{2s^{m/2}}{m B(m/2,1/2)}
+ \quad\text{and}\quad B(m/2,1/2)\le 2,
+\]
+each such polar has area at least $2^{-d/4+o(d)}$.
+
+\subsection{A change of latitude}
+
+We now move the test direction a short distance away from a
+maximizing contact. The move reduces the support after normalization.
+It concentrates our sample on a smaller set of directions, so we
+must also estimate the area of that set. These two estimates give
+\[
+ \sigma(A^+)\ge (1.18468+o(1))^{-d}\qquad(c=1/2-o(1)).
+\]
+It suffices to treat finite $A$ uniformly, by the same passage to the
+closed polar. Keep the pole and notation of Theorem~\ref{thm:balanced}. We
+write $o(1)$ uniformly for sets obeying the prescribed pairwise
+lower bound $c=c(d)\to1/2$.
+Write $v_a=a/(p\cdot a)-p$, $v_U=v_{a(U)}$, and extend $h$ to all
+of $p^\perp$ by $h(x)=\max_a x\cdot v_a$.
+
+Put $\mu=\mathbb E h(U)$. Both $h$ and the raw support $h_A$ have
+variance $O(1/m)$ on the tangent sphere. Indeed their Lipschitz
+constants are bounded since $p\cdot a\ge c$. The spherical Poincar\'e
+inequality follows from the harmonic expansion above by bounding each
+positive eigenvalue of $-\Delta_S$ below by $m-1$. More explicitly,
+$\sum_{j\ge1}j(j+m-2)\|h_j\|_2^2=\E\|\nabla_S h\|^2$
+is bounded by the squared Lipschitz constant, by the approximation
+argument in Section~\ref{sec:spectral}. The same holds for $h_A$.
+Cauchy--Schwarz therefore bounds the covariance of $w$ and $h$
+by $O(m^{-1/2})$ since $w\le1$.
+Consequently $\mathbb E[w(U)h(U)]=z\mu+O(m^{-1/2})$, giving
+$\mu\le\sqrt{\sqrt 2-1}+o(1)<0.643595$ eventually.
+Also $\mathbb E h_A(U)\le1/2+o(1)$ by the diameter bound.
+If $\mu\le0.635$, Jensen's inequality gives the required rate since
+$\sqrt{1+0.635^2}<1.18468$. Assume now $\mu>0.635$.
+
+Take $\tau=0.773$, $k=0.093$ and
+$V=-\tau U+\sqrt{1-\tau^2}\,W$ with $W$ uniform on the unit sphere
+orthogonal to $U$ in $p^\perp$. Write
+$v_U=h(U)U+\ell L$, where $L$ is a unit vector orthogonal to $U$
+and $\ell\ge0$, choosing $L$ measurably if $\ell=0$.
+Set $\epsilon=m^{-1/4}$. Retain pairs satisfying
+\[
+ w(U)\ge z-\epsilon,\quad |W\cdot L|\le\epsilon,\quad
+ |h(T)-\mu|\le\epsilon,\quad
+ h_A(T)\le\mathbb E h_A(U)+\epsilon\qquad(T=U,V).
+\]
+If the first condition has probability $p_1$, then
+$z=\E w\le z-\epsilon+p_1(1-z+\epsilon)$, so
+$p_1\ge\epsilon/(1+\epsilon)$. The others together fail with probability
+$O(m^{-1/2})$ by Chebyshev's inequality and
+$\mathbb E(W\cdot L)^2=1/(m-1)$. On retained pairs
+$y=1/w(U)$ lies in $[1.27,1.415]$ up to $o(1)$, since
+$h(U)/y\le h_A(U)$ and $z\ge\sqrt c$.
+
+For any contact put $b=1/(p\cdot a)$. Then
+$v_U\cdot v_a\ge cyb-1$ and
+$V\cdot v_a\le\min(\mu,b/2)+o(1)$.
+The function $\min(\mu,b/2)-kyb/2$ is maximized at $b=2\mu$.
+Together with $V\cdot v_U=-\tau h(U)+O(\epsilon)$ and
+$\|v_U\|^2=y^2-1$, this gives
+\begin{align*}
+ h(V-kv_U)&\le H+o(1), & H&=\mu+k(1-\mu y),\\
+ \|V-kv_U\|^2&=D+o(1), & D&=1+2k\tau\mu+k^2(y^2-1).
+\end{align*}
+
+We quantify the area reached by this shift. Write $B$ for the normalized
+projection of $W$ perpendicular to $L$. Independently of each other and
+of the pair, sample $X$ uniformly in $[-1,1]$ and $Y$ with the law of
+one coordinate on $S^{m-2}$. Before conditioning on retention,
+the vector
+\[
+ T=XU+\sqrt{1-X^2}\big(YL+\sqrt{1-Y^2}\,B\big)
+\]
+is uniform on the tangent sphere. Indeed, given $U$, the vector $B$
+is uniform perpendicular to $U,L$, so the parenthesis is uniform
+perpendicular to $U$. For each fixed $X$ the resulting marginal law
+is rotationally invariant.
+
+Condition on a retained pair. Ask that $X,Y$ be within $1/m$ of
+\[
+ \frac{-\tau-k h(U)}{\sqrt{1+2k\tau h(U)+k^2\|v_U\|^2}},
+ \qquad
+ \frac{-k\ell}{\sqrt{1-\tau^2+k^2\ell^2}},
+\]
+respectively. Both targets stay uniformly inside $(-1,1)$.
+For the first, the squared denominator minus the squared numerator
+is $1-\tau^2+k^2\ell^2$. For the second, the difference is
+$1-\tau^2$. Substitution of the targets in $T$ therefore gives
+the normalization of
+$(-\tau-kh(U))U-k\ell L+\sqrt{1-\tau^2}\,B$.
+Since $W=B+O(\epsilon)$, the sampled $T$ is within $o(1)$ of the
+normalized $V-kv_U$. The first interval has probability $1/m$.
+The density of $Y$ is proportional to $(1-Y^2)^{(m-4)/2}$
+with normalizing multiplier at least $1/2$. Since
+$\ell^2=y^2-1-\mu^2+o(1)$, the conditional probability is at least
+$(G+o(1))^{-d/2}$, where
+\[
+ G=1+\frac{k^2(y^2-1-\mu^2)}{1-\tau^2}.
+\]
+On this event $h(T)\le H/\sqrt D+o(1)$ by the uniform Lipschitz
+bound. Thus the conditional
+expectation of $f(h(T))$ is at least
+$\big(G(1+H^2/D)+o(1)\big)^{-d/2}$ by the cap estimate.
+All errors are uniform, and the retained pairs have probability at
+least a reciprocal polynomial.
+
+For completeness put $C=1.18468$ and $P=(C^2-G)D-GH^2$.
+On $[0.635,0.643595]\times[1.27,1.415]$ in $(\mu,y)$,
+$0.6<H<0.7$, $1<D<1.2$, $1<G<1.1$. With
+$\beta=k^2/(1-\tau^2)<0.022$, differentiation gives
+\begin{align*}
+ P_\mu&=2\beta\mu(D+H^2)+2k\tau(C^2-G)-2GH(1-ky)<0,\\
+ P_{yy}&= 2k^2(C^2-G)-2\beta (D+H^2)-8\beta k^2y^2\\
+ &\hspace{1cm}+8\beta y k\mu H-2Gk^2\mu^2<0.
+\end{align*}
+Indeed $0.021<\beta<0.022$, so the two positive terms in the
+second derivative sum to less than $0.018$ while $2\beta D>0.042$.
+Monotonicity in $\mu$ and concavity in $y$ reduce the test to
+$\mu=0.643595$ at the two endpoints in $y$.
+Substitution gives respectively
+$0.00002366<P<0.00002367$ and $0.00003861<P<0.00003862$.
+Thus $G(1+H^2/D)<C^2$ throughout. Integrating over
+the retained pairs and using $\sigma(A^+)=\tfrac12\E f(h(T))$
+now proves the asserted bound.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Normalize to a compact set $X$ of diameter one. As in
+Section~\ref{sec:apps}, a maximal $1/d$-separated net in $X$
+has at most $(1+2d)^d$ points. For each closed net ball the
+contacts of its points have diameter at most $1+2/d$.
+The latitude estimate gives success probability at least $p_d=(C+o(1))^{-d}$
+uniformly over nonempty contact sets, since otherwise one could
+choose a violating sequence. Empty contact sets impose no condition.
+With $\lceil(1+d\log(1+2d))/p_d\rceil$ independent directions the
+expected number of missed balls is less than one. Combine the
+compact patches assigned to each successful direction to obtain
+a strict cover. On a constant-width body the negatives of the same
+directions illuminate the boundary. Repeating a cover $s(d)$ times
+costs only a subexponential factor under the stated hypothesis.
+\end{proof}
+
+\clearpage
+\part{Criteria for partitions into few pieces}
 \section{A Borsuk theorem for finite sets}\label{sec:finite}
 
 Let $X\subset\R^d$ be finite with diameter $D>0$. A pair is
@@ -2582,10 +2970,347 @@ orthogonality. Every triple from the pentagon contains a diagonal.
 Thus the eight points have diameter one and every triple contains
 a diametral pair.
 
+\section{Reduction to points with several diameter neighbors}\label{sec:branch}
+L\'opez-Campos and Oliveros \cite[Lemma 1]{LO} show that intersecting
+a compact set with the boundary of a constant-width completion
+preserves its Borsuk number. This retains all the endpoints of
+diameter chords. We give a reduction that can also discard endpoints
+having just one diameter neighbor when testing the $d+1$ bound.
+It does not require choosing a completion. Our argument adapts
+the coloring method of Aarts, Fokkink and Vermeer
+\cite[Theorem 2]{AFV} for fixed-point-free involutions.
+
+For a compact $X\subset\R^d$ and a threshold $D>0$ write $b_D(X)$
+for the minimum number of pieces of diameter strictly less than $D$,
+with $b_D(\varnothing)=0$. Throughout this section $\diam X\le D$.
+A finite cover may be used in place of a partition, and its members
+may be taken compact by taking closures in $X$. More generally let
+$b_{s,D}(X)$ be the least number of indexed sets of diameter below
+$D$ covering every point at least $s$ times, with repetitions allowed.
+Thus $b_{1,D}(X)=b_D(X)$. Call $x,y$ neighbors if $\|x-y\|=D$.
+Define
+\[
+ E=\overline{\{x\in X:x\text{ has at least two distinct neighbors in }X\}} .
+\]
+
+\begin{theorem}\label{thm:branch}
+For all integers $d,s\ge1$,
+\[
+ b_{s,D}(E)\le b_{s,D}(X)\le\max\{2s+d-1,b_{s,D}(E)\}.
+\]
+In particular, if $b_D(X)>d+1$, passing to $E$ preserves the exact
+number of pieces required.
+\end{theorem}
+
+The threshold is held fixed on the smaller set. For an arbitrary
+bounded set of diameter $D>0$, first take its closure, which preserves
+$b_{s,D}$ by taking the closures of the sets of an $s$-fold cover.
+Indeed, among any sequence of points approaching a given limit,
+one choice of $s$ indices recurs on a subsequence.
+For example, the finite-set criteria of Theorem~\ref{thm:finite}
+apply if $E$ is finite and has diameter $D$, even when $X$ is infinite.
+
+\begin{proof}
+Restriction gives the first inequality. For the second, rescale to
+$D=1$ and assume there is a unit pair. For $F\subseteq X$ let $N(F)$
+be the union of the neighbor sets of points of $F$. This is compact
+when $F$ is, by projection of the compact set of corresponding pairs.
+Put $X'=N(X)$, so $E\subseteq X'$. The map from an oriented chord
+direction to its first endpoint in \eqref{eq:contraction} exhibits
+$X'$ as a Lipschitz image of a subset of $S^{d-1}$. Thus $X'$ admits
+covers by $O(r^{1-d})$ sets of diameter $O(r)$ by radial projection
+of a subdivided cube boundary.
+
+Put $m=\max\{2s+d-1,b_{s,1}(E)\}$. We call an indexed family of
+$m$ compact sets of diameter below one covering every point of
+a compact $H\subseteq X'$ at least $s$ times a cover of $H$,
+and take its members in $H$.
+
+\paragraph{Bounding the multiplicity.}
+Whenever such a cover $F_1,\ldots,F_m$ of $H$ exists, we may
+choose one of multiplicity at most $s+d-1\le m-s$. The empty set
+is immediate. Otherwise choose $\epsilon>0$ so small that each
+closed $\epsilon$-neighborhood of $F_i$ in $H$ still has diameter
+below one. Use the Lipschitz functions
+\[
+ f_i(x)=(\epsilon-\dist(x,F_i))_+,
+\]
+with $f_i=0$ for empty pieces. At every $x\in H$ at least $s$ of
+the values equal $\epsilon$.
+
+Choose constants $a_i\in(-\epsilon/4,\epsilon/4)$ such that no $d+1$
+of the functions $g_i=f_i+a_i$ agree at any point of $H$. Indeed,
+for fixed distinct indices $i_0,\ldots,i_d$, a tie requires
+\[
+ (a_{i_j}-a_{i_0})_{j=1}^d\in
+ \{(f_{i_0}(x)-f_{i_j}(x))_{j=1}^d:x\in H\}.
+\]
+This Lipschitz image of $H$ has zero $d$-volume by the covering
+estimate above. Replacing the selected $d$ constants by their
+differences from $a_{i_0}$ is an invertible linear change of
+variables. Thus the exceptional choices have measure zero, and
+there are only finitely many index selections.
+
+Let $g_{(s)}(x)$ denote the $s$-th largest value. This is a
+continuous function, at least $3\epsilon/4$ everywhere. The sets
+\[
+ C_i=\{x\in H:g_i(x)\ge g_{(s)}(x)\}
+\]
+are compact and lie in the indicated neighborhoods since
+$f_i(x)>0$ on $C_i$. They cover $H$ at least $s$ times and at
+most $s+d-1$ times, since at most $d$ values tie at the threshold.
+
+\paragraph{Adding a compact set.}
+Suppose $H$ has a cover and $T\subseteq X'\setminus E$ is compact
+of diameter below one. Choose the preceding $C_i$ on $H$. The
+relatively open sets
+\[
+ U_i=T\setminus N(C_i)
+\]
+cover $T$ at least $s$ times. Indeed, each point of $T$ has at most
+one neighbor, and that neighbor belongs to at most $m-s$ of the
+$C_i$. Shrink the $U_i$ to compact sets $T_i$ still covering $T$
+at least $s$ times. For this take all points where the distance
+to $T\setminus U_i$ is at least the $s$-th largest of these
+distances, using the constant one for an empty complement.
+The threshold is continuous and positive. Now $C_i\cup T_i$ is
+compact and contains no unit pair, so these unions give a cover
+of $H\cup T$.
+
+Start with a cover of $E$, padding with empty sets as needed.
+Slightly enlarge each member to a closed neighborhood in $X'$ of
+diameter below one. These $m$ sets cover some compact neighborhood
+$H$ of $E$ in $X'$ at least $s$ times, by taking the same small
+radius for all neighborhoods. If $E$ is empty start with $H$
+empty. The compact set $X'\setminus\operatorname{int}_{X'}H$ is
+disjoint from $E$ and is a union of finitely many compact sets
+of diameter below one. Add these successively by the preceding
+argument, obtaining a cover of $X'$. Finally enlarge the pieces
+slightly in $X$ in the same way to cover a compact neighborhood
+of $X'$ at least $s$ times. The compact remainder outside its
+relative interior contains no endpoint of a unit pair. Adding it
+to every piece therefore preserves the strict diameter bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:core}
+Every compact counterexample to the $d+1$ bound contains a compact
+subset with the same Borsuk number and the same diameter in which
+points with at least two diameter neighbors are dense.
+\end{corollary}
+\begin{proof}
+Take a compact subset minimal under inclusion among those retaining
+the same $b_D$, using the original diameter $D$. Such a subset
+exists by the chain form of Zorn's lemma. Indeed, if the intersection
+of a descending chain were covered by fewer compact pieces of diameter
+below $D$, slightly enlarging these to open sets would cover a member
+of the chain by compactness, a contradiction. The minimal set has
+diameter $D$, and Theorem~\ref{thm:branch} forces it to equal its
+own $E$.
+\end{proof}
+
+\begin{corollary}\label{cor:branch-width}
+If $X$ is a convex body of constant width $D$ in $\R^d$, then
+\[
+ b_{s,D}(X)=\max\{2s+d-1,b_{s,D}(E)\}.
+\]
+\end{corollary}
+\begin{proof}
+We recall the lower bound of Hujter and L\'angi
+\cite[Theorem 4]{HL}. A pair of opposite support planes perpendicular
+to $u\in S^{d-1}$ are distance $D$ apart. Since $\diam X=D$,
+the two support points are unique and differ by $Du$. They depend
+continuously on $u$ by compactness and uniqueness. Thus pulling
+back a compact $s$-fold cover along the positive support point
+gives a closed $s$-fold cover of $S^{d-1}$ with no antipodal pair
+in any member. If necessary pad to at least $d-1$ members.
+By Borsuk--Ulam (the odd map argument from Section~\ref{sec:trace} in dimension $d-1$) the distances to the first $d-1$ members agree
+at some antipodal pair, using a constant for empty members.
+Neither point can then belong to any of those members. The pair
+requires at least $2s$ further members, giving the lower bound.
+The rest follows from Theorem~\ref{thm:branch}.
+\end{proof}
+
+\section{Several neighbors at once}\label{sec:strata}
+Keep the conventions of Section~\ref{sec:branch}. Let $F\subseteq X$
+be closed. For $k\ge1$ write $S_k$ for the set of ordered tuples
+$(y_1,\ldots,y_k)$ of distinct neighbors of a common point
+$x\in X\setminus F$. We allow $x$ to have other neighbors.
+Say that a set admits $q$ parameters if it is covered by countably
+many Lipschitz images of bounded subsets of $\R^q$, allowing $q=0$.
+
+\begin{theorem}\label{thm:strata}
+Suppose every $x\in X\setminus F$ has at most $p$ neighbors.
+If $S_k$ admits $q_k$ parameters whenever nonempty, then
+\[
+ b_{s,D}(X)\le
+ \max\bigl(\{s,b_{s,D}(F)\}\cup
+ \{(k+1)s+q_k:1\le k\le p,\ S_k\ne\varnothing\}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $m$ for the right side. As in Theorem~\ref{thm:branch}, start
+with $m$ compact classes covering $F$ at least $s$ times, pad with
+empty classes if necessary, and enlarge slightly to cover a compact
+neighborhood of $F$ in $X$ with the same multiplicity requirement.
+The remaining points can be covered by finitely many compact sets
+$T\subseteq X\setminus F$ of diameter below $D$, by compactness
+of the complement of the interior of this neighborhood.
+Starting with $F=\varnothing$ is allowed.
+
+Suppose we have already covered a compact $H$ and wish to add such
+a $T$. Use the functions $f_i$ on $H$ from Theorem~\ref{thm:branch},
+with the original threshold $D$ and with $H\subseteq X$ in place of $H\subseteq X'$. We can choose continuous $g_i$
+arbitrarily close to $f_i$ so that the following property holds.
+For every tuple in $S_k\cap H^k$, if $t_j$ scores tie at the
+$s$-th largest value at $y_j$, then
+\begin{equation}\label{eq:score-ties}
+ \sum_{j=1}^k(t_j-1)\le q_k.
+\end{equation}
+The compact winner classes $C_i=\{g_i\ge g_{(s)}\}$ on $H$ still
+have diameter below $D$ when the perturbations are smaller than
+$\epsilon/4$. At most $s+t_j-1$ of them contain $y_j$. Hence for
+$x\in T$ whose neighbors in $H$ are exactly $y_1,\ldots,y_k$,
+at most $ks+q_k\le m-s$ classes meet its neighbor set. The conclusion
+is immediate for $k=0$. The same compact shrinking of
+$T\setminus N(C_i)$ as before adds $T$ while preserving all $s$
+coverings.
+
+To prove \eqref{eq:score-ties}, perturb each score by a polynomial of degree at most
+$p-1$ in the ambient coordinates, taking $p\ge1$ without loss.
+At any $k$ distinct points the evaluation map onto $\R^k$ is
+surjective. Indeed, for each point one may multiply $k-1$ affine
+functions, each zero at one of the other points and one at the
+chosen point. Thus for any prescribed groups of $t_j$ indices at
+the respective points, equality within each group imposes
+$L=\sum_j(t_j-1)$ independent affine equations on the coefficients,
+even if groups at different points overlap.
+
+Let $P$ be the total number of coefficients. If $L>q_k$, solve for
+$L$ coefficients using a nonzero minor. Restrict the absolute value
+of this minor to be at least $1/n$ and the remaining coefficients
+to $[-n,n]$. On each parametrizing set for the tuples, restricted
+to tuples in $H^k$, the solutions are Lipschitz functions of the
+parameters and the $P-L$ free coefficients, by the determinant
+formula and the Lipschitz property of $f_i$. As $q_k+P-L<P$, this
+image has zero $P$-volume by subdivision into small cubes. Take the
+countable union over positive integers $n$, minors, charts, groups
+and $k$. Outside this null set the desired bound holds.
+\end{proof}
+
+\begin{corollary}\label{cor:independent}
+Suppose that for each $x\in X\setminus F$ the vectors $x-y$ over
+all its neighbors $y$ are linearly independent. Suppose also that
+at least one of the following holds.
+\begin{enumerate}
+\item $X$ is semialgebraic, that is, given by a finite Boolean
+combination of polynomial sign conditions.
+\item There exists $\rho>0$ such that any two distinct points of
+$X$ with a common neighbor are at distance at least $\rho$.
+\end{enumerate}
+Then
+\[
+ b_{s,D}(X)\le\max\{b_{s,D}(F),(d+1)s\}.
+\]
+In particular under either assumption, if every point has at most
+two neighbors then $b_D(X)\le d+1$.
+\end{corollary}
+
+\begin{proof}
+Each $x\in X\setminus F$ has at most $d$ neighbors in $X$.
+Two distinct incident vectors of length $D$ are independent since
+opposite vectors would give a distance $2D$.
+
+\paragraph{Semialgebraic sets.}
+Consider all $(x,y_1,\ldots,y_k)\in X^{k+1}$ with distinct $y_j$
+and $\|x-y_j\|=D$. Include centers in $F$ for now.
+This set is covered by countably many embedded real analytic
+charts on each of which projection to $x$ has constant rank.
+
+Here are details of the chart assertion. Separate the finitely
+many sign patterns, treating strict inequalities as open
+restrictions. In a connected analytic coordinate domain, if any
+remaining equality $f=0$ is nontrivial, each of its zeros lies on
+a regular analytic hypersurface of the form
+$\partial^\alpha f=0$, $\nabla\partial^\alpha f\ne0$.
+Indeed, take a nonzero derivative of least order there and
+discard one differentiation. Such a derivative exists by
+analyticity and connectedness. By the analytic implicit function
+theorem and second countability these hypersurfaces admit
+countably many charts. Restrict all original conditions to them
+and proceed in lower dimension. If all equalities are identically
+satisfied, take the open locus where projection has its maximum
+rank. At lower ranks a nontrivial maximal minor vanishes, so
+the same dimension reduction applies, recomputing the rank in
+the new charts. Rank zero needs no further subdivision.
+This proves the assertion by induction.
+
+At a tuple with $x\notin F$ the fiber over $x$ is finite.
+The constant rank theorem thus forces the chart dimension to equal
+the rank at that tuple. For any curve in the chart with center
+coordinate $x(t)$ passing through $x$ at time zero, each
+$\|x(t)-y_j\|^2$ with $y_j$ held fixed has a maximum there.
+Consequently $x'(0)$ is perpendicular to all $x-y_j$. The rank
+is at most $d-k$. Restricting the charts to countably many compact
+coordinate cubes and projecting to the $y_j$ gives $q_k=d-k$ in
+Theorem~\ref{thm:strata}. Indeed $(k+1)s+d-k\le(d+1)s$.
+
+\paragraph{Uniform separation.}
+Here we need only \eqref{eq:score-ties} with $q_k=d-k$ in each
+addition step. Choose $T$ of diameter below $\min(D,\rho)$.
+For each $k$ the tuples $(x,y_1,\ldots,y_k)$ with $x\in T$ and
+distinct neighbors $y_j\in H$ form a compact set, since distinct
+neighbors are separated by at least $\rho$. Cover it by finitely
+many compact patches where each $y_j$ lies in a fixed closed ball
+of diameter less than $\rho$, the $k$ balls being pairwise
+disjoint. Each projection onto $x$ or a single $y_j$ is injective
+on a patch. In fact $x$ determines each $y_j$ by separation and
+$y_j$ determines $x$ because $\diam T<\rho$. Thus these projections
+are homeomorphisms onto their images.
+
+The set $A$ of centers of any patch admits $d-k$ parameters.
+To see this, fix a tuple with incident unit vectors $u_j$ and let
+$W$ be their span. There is a constant $c>0$ such that
+$\|\operatorname{proj}_W v\|\le c\max_j|u_j\cdot v|$ for all $v$,
+by independence. Restrict to a neighborhood where each incident
+unit vector differs from its fixed value by less than $1/(2c)$.
+For two centers $x,x'$ there, put $v=x'-x$. The incident vectors
+at $x$ have nonpositive inner products with $v$, by
+$\|x'-y_j\|\le D$, while those at $x'$ have nonnegative inner
+products with $v$. Thus $\|\operatorname{proj}_W v\|\le\|v\|/2$.
+Projection to $W^\perp$ has a Lipschitz inverse on the restricted
+center set. Finitely many such neighborhoods suffice.
+
+On a patch regard the $km$ continuous scores $g_i(y_j(x))$ as
+functions on $A$, starting with $g_i=f_i$. Approximate them
+uniformly by Lipschitz functions and add arbitrarily small
+independent constants. The same null set argument as for \eqref{eq:score-ties},
+now with independent constants at the different positions and
+$d-k$ parameters for $x$, excludes every prescribed group of
+ties with $L>d-k$. The new values prescribe small continuous
+changes on the disjoint compact images of the $y_j$ projections.
+Extend each change continuously to $H$ with arbitrarily small
+uniform norm. These operations require only the elementary fact
+that a continuous function $h$ on a nonempty compact $B$ is
+approximated uniformly on $B$ by
+$\inf_{z\in B}(h(z)+n\|\cdot-z\|)$ as $n\to\infty$, by uniform
+continuity. These approximants are Lipschitz everywhere and may
+be clipped to the range $[-\|h\|_\infty,\|h\|_\infty]$.
+Approximating successive residuals with error at most half their
+norm and summing gives an exact continuous extension of norm
+at most $2\|h\|_\infty$.
+
+The absence of each prescribed excessive tie persists under
+small uniform changes by compactness of the patch. Processing
+the finitely many patches and values of $k$ in turn therefore
+gives \eqref{eq:score-ties} throughout the addition step. This completes the proof.
+\end{proof}
+
+\clearpage
+\part{Projector images and their convex hulls}
 \section{Every hyperplane projection of the real projector example}\label{sec:trace}
 
-Write $b(X)$ for the least number of parts of diameter strictly below
-$\diam X$ in a partition of $X$. Let $V$ be the nine-dimensional
+Let $V$ be the nine-dimensional
 space of traceless real symmetric $4\times4$ matrices with inner
 product $\langle A,B\rangle=\operatorname{tr}(AB)$. For a nonzero
 $D\in V$ let $\pi_D$ denote orthogonal projection onto $D^\perp$
@@ -3297,7 +4022,7 @@ This forces $t=1$ and $z=\pi(U)\in C$, a contradiction.
 
 Thus the closure of the points with at least two diameter
 neighbors in $K$ is contained in $C$. Theorem~\ref{thm:branch},
-proved independently below, gives $b(K)\le d+1$. Restricting a
+applied to $K$, gives $b(K)\le d+1$. Restricting a
 partition to $S$ gives the upper bound, and $C\subseteq S$ gives
 the lower bound.
 \end{proof}
@@ -3308,7 +4033,8 @@ completion, which applies even to multiple covers. Indeed, $K$
 is the unique maximal superset of $C$ in $W$ of unchanged diameter,
 since every such superset is contained in $K$ by definition.
 
-There is a uniform form of the upper bound. For each $4\le d\le8$
+The upper bound is uniform in the subspace. Use $C_W,K_W$ from
+Section~1. For each $4\le d\le8$
 there exists $\epsilon_d>0$ such that every set $S\subset W$ of
 diameter $\sqrt2$ contained in
 \[
@@ -3352,343 +4078,1879 @@ In particular, scaling any one direction in the nine-dimensional
 real example by any factor in $[0,1)$ gives Borsuk number nine.
 At factor one the number is at least eleven \cite{OpenAI}.
 
-\section{Reduction to points with several diameter neighbors}\label{sec:branch}
-L\'opez-Campos and Oliveros \cite[Lemma 1]{LO} show that intersecting
-a compact set with the boundary of a constant-width completion
-preserves its Borsuk number. This retains all the endpoints of
-diameter chords. We give a reduction that can also discard endpoints
-having just one diameter neighbor when testing the $d+1$ bound.
-It does not require choosing a completion. Our argument adapts
-the coloring method of Aarts, Fokkink and Vermeer
-\cite[Theorem 2]{AFV} for fixed-point-free involutions.
-
-For a compact $X\subset\R^d$ and a threshold $D>0$ write $b_D(X)$
-for the minimum number of pieces of diameter strictly less than $D$,
-with $b_D(\varnothing)=0$. Throughout this section $\diam X\le D$.
-A finite cover may be used in place of a partition, and its members
-may be taken compact by taking closures in $X$. More generally let
-$b_{s,D}(X)$ be the least number of indexed sets of diameter below
-$D$ covering every point at least $s$ times, with repetitions allowed.
-Thus $b_{1,D}(X)=b_D(X)$. Call $x,y$ neighbors if $\|x-y\|=D$.
-Define
+\section{Every proper projection of the real order-four example}\label{sec:proper}
+We return to the example of Section~\ref{sec:trace}.
+Let $V$ be the nine-dimensional
+space of traceless real symmetric matrices of order four and put
 \[
- E=\overline{\{x\in X:x\text{ has at least two distinct neighbors in }X\}} .
+ P_q=P(q)=qq^{\mathsf T},\qquad
+ C=\{P_q-I/4:q\in\R^4,\ \|q\|=1\}\subset V .
 \]
+We identify a ray $[q]\in\R P^3$ with either unit representative when
+evaluating an even function. The set $C$ affinely spans $V$ since
+a quadratic form constant on the unit sphere is scalar.
 
-\begin{theorem}\label{thm:branch}
-For all integers $d,s\ge1$,
+\begin{theorem}\label{thm:proper}
+For every linear subspace $W\subset V$ with $1\le d=\dim W\le8$,
 \[
- b_{s,D}(E)\le b_{s,D}(X)\le\max\{2s+d-1,b_{s,D}(E)\}.
+ b\bigl(\pi_W(C)\bigr)\le d+1 ,
 \]
-In particular, if $b_D(X)>d+1$, passing to $E$ preserves the exact
-number of pieces required.
+where $\pi_W$ is orthogonal projection. For $d=8$ equality holds.
+The same statements apply to affine subspaces by translation.
 \end{theorem}
 
-The threshold is held fixed on the smaller set. For an arbitrary
-bounded set of diameter $D>0$, first take its closure, which preserves
-$b_{s,D}$ by taking the closures of the sets of an $s$-fold cover.
-Indeed, among any sequence of points approaching a given limit,
-one choice of $s$ indices recurs on a subsequence.
-For example, the finite-set criteria of Theorem~\ref{thm:finite}
-apply if $E$ is finite and has diameter $D$, even when $X$ is infinite.
+Theorem~\ref{thm:trace} settles $d=8$. For $d\le7$ we distinguish
+whether the projection shortens every original diameter chord.
+We use the fixed threshold $D$ and the notation $b_D$ of
+Section~\ref{sec:branch}. The reductions in
+Sections~\ref{sec:branch} and~\ref{sec:strata} allow us to ignore
+points with very few neighbors and concentrate on exceptional fibers.
+We use the projection theorem for semialgebraic sets
+\cite[Theorem 2.2.1]{BCR}. In particular images by polynomial maps,
+closures, and sets specified by polynomial inequalities with quantified
+real variables are semialgebraic. Projective spaces here may always be
+represented by rank-one projectors.
 
-\begin{proof}
-Restriction gives the first inequality. For the second, rescale to
-$D=1$ and assume there is a unit pair. For $F\subseteq X$ let $N(F)$
-be the union of the neighbor sets of points of $F$. This is compact
-when $F$ is, by projection of the compact set of corresponding pairs.
-Put $X'=N(X)$, so $E\subseteq X'$. The map from an oriented chord
-direction to its first endpoint in \eqref{eq:contraction} exhibits
-$X'$ as a Lipschitz image of a subset of $S^{d-1}$. Thus $X'$ admits
-covers by $O(r^{1-d})$ sets of diameter $O(r)$ by radial projection
-of a subdivided cube boundary.
+\subsection{When projection decreases the diameter}\label{sec:drop}
+The original diameter is $\sqrt2$ since
+$\|P_q-P_u\|^2=2-2(q^{\mathsf T}u)^2$. The projected diameter
+is $\sqrt2$ precisely when $W$ contains a nonzero matrix of rank
+at most two. Indeed any such traceless matrix is proportional to
+the difference of two orthogonal projectors of rank one, and
+equality under orthogonal projection requires the difference
+to lie in $W$.
 
-Put $m=\max\{2s+d-1,b_{s,1}(E)\}$. We call an indexed family of
-$m$ compact sets of diameter below one covering every point of
-a compact $H\subseteq X'$ at least $s$ times a cover of $H$,
-and take its members in $H$.
-
-\paragraph{Bounding the multiplicity.}
-Whenever such a cover $F_1,\ldots,F_m$ of $H$ exists, we may
-choose one of multiplicity at most $s+d-1\le m-s$. The empty set
-is immediate. Otherwise choose $\epsilon>0$ so small that each
-closed $\epsilon$-neighborhood of $F_i$ in $H$ still has diameter
-below one. Use the Lipschitz functions
-\[
- f_i(x)=(\epsilon-\dist(x,F_i))_+,
-\]
-with $f_i=0$ for empty pieces. At every $x\in H$ at least $s$ of
-the values equal $\epsilon$.
-
-Choose constants $a_i\in(-\epsilon/4,\epsilon/4)$ such that no $d+1$
-of the functions $g_i=f_i+a_i$ agree at any point of $H$. Indeed,
-for fixed distinct indices $i_0,\ldots,i_d$, a tie requires
-\[
- (a_{i_j}-a_{i_0})_{j=1}^d\in
- \{(f_{i_0}(x)-f_{i_j}(x))_{j=1}^d:x\in H\}.
-\]
-This Lipschitz image of $H$ has zero $d$-volume by the covering
-estimate above. Replacing the selected $d$ constants by their
-differences from $a_{i_0}$ is an invertible linear change of
-variables. Thus the exceptional choices have measure zero, and
-there are only finitely many index selections.
-
-Let $g_{(s)}(x)$ denote the $s$-th largest value. This is a
-continuous function, at least $3\epsilon/4$ everywhere. The sets
-\[
- C_i=\{x\in H:g_i(x)\ge g_{(s)}(x)\}
-\]
-are compact and lie in the indicated neighborhoods since
-$f_i(x)>0$ on $C_i$. They cover $H$ at least $s$ times and at
-most $s+d-1$ times, since at most $d$ values tie at the threshold.
-
-\paragraph{Adding a compact set.}
-Suppose $H$ has a cover and $T\subseteq X'\setminus E$ is compact
-of diameter below one. Choose the preceding $C_i$ on $H$. The
-relatively open sets
-\[
- U_i=T\setminus N(C_i)
-\]
-cover $T$ at least $s$ times. Indeed, each point of $T$ has at most
-one neighbor, and that neighbor belongs to at most $m-s$ of the
-$C_i$. Shrink the $U_i$ to compact sets $T_i$ still covering $T$
-at least $s$ times. For this take all points where the distance
-to $T\setminus U_i$ is at least the $s$-th largest of these
-distances, using the constant one for an empty complement.
-The threshold is continuous and positive. Now $C_i\cup T_i$ is
-compact and contains no unit pair, so these unions give a cover
-of $H\cup T$.
-
-Start with a cover of $E$, padding with empty sets as needed.
-Slightly enlarge each member to a closed neighborhood in $X'$ of
-diameter below one. These $m$ sets cover some compact neighborhood
-$H$ of $E$ in $X'$ at least $s$ times, by taking the same small
-radius for all neighborhoods. If $E$ is empty start with $H$
-empty. The compact set $X'\setminus\operatorname{int}_{X'}H$ is
-disjoint from $E$ and is a union of finitely many compact sets
-of diameter below one. Add these successively by the preceding
-argument, obtaining a cover of $X'$. Finally enlarge the pieces
-slightly in $X$ in the same way to cover a compact neighborhood
-of $X'$ at least $s$ times. The compact remainder outside its
-relative interior contains no endpoint of a unit pair. Adding it
-to every piece therefore preserves the strict diameter bounds.
-\end{proof}
-
-\begin{corollary}\label{cor:core}
-Every compact counterexample to the $d+1$ bound contains a compact
-subset with the same Borsuk number and the same diameter in which
-points with at least two diameter neighbors are dense.
-\end{corollary}
-\begin{proof}
-Take a compact subset minimal under inclusion among those retaining
-the same $b_D$, using the original diameter $D$. Such a subset
-exists by the chain form of Zorn's lemma. Indeed, if the intersection
-of a descending chain were covered by fewer compact pieces of diameter
-below $D$, slightly enlarging these to open sets would cover a member
-of the chain by compactness, a contradiction. The minimal set has
-diameter $D$, and Theorem~\ref{thm:branch} forces it to equal its
-own $E$.
-\end{proof}
-
-\begin{corollary}\label{cor:branch-width}
-If $X$ is a convex body of constant width $D$ in $\R^d$, then
-\[
- b_{s,D}(X)=\max\{2s+d-1,b_{s,D}(E)\}.
-\]
-\end{corollary}
-\begin{proof}
-We recall the lower bound of Hujter and L\'angi
-\cite[Theorem 4]{HL}. A pair of opposite support planes perpendicular
-to $u\in S^{d-1}$ are distance $D$ apart. Since $\diam X=D$,
-the two support points are unique and differ by $Du$. They depend
-continuously on $u$ by compactness and uniqueness. Thus pulling
-back a compact $s$-fold cover along the positive support point
-gives a closed $s$-fold cover of $S^{d-1}$ with no antipodal pair
-in any member. If necessary pad to at least $d-1$ members.
-By Borsuk--Ulam (the odd map argument from Section~\ref{sec:trace} in dimension $d-1$) the distances to the first $d-1$ members agree
-at some antipodal pair, using a constant for empty members.
-Neither point can then belong to any of those members. The pair
-requires at least $2s$ further members, giving the lower bound.
-The rest follows from Theorem~\ref{thm:branch}.
-\end{proof}
-
-\section{Several neighbors at once}\label{sec:strata}
-Keep the conventions of Section~\ref{sec:branch}. Let $F\subseteq X$
-be closed. For $k\ge1$ write $S_k$ for the set of ordered tuples
-$(y_1,\ldots,y_k)$ of distinct neighbors of a common point
-$x\in X\setminus F$. We allow $x$ to have other neighbors.
-Say that a set admits $q$ parameters if it is covered by countably
-many Lipschitz images of bounded subsets of $\R^q$, allowing $q=0$.
-
-\begin{theorem}\label{thm:strata}
-Suppose every $x\in X\setminus F$ has at most $p$ neighbors.
-If $S_k$ admits $q_k$ parameters whenever nonempty, then
-\[
- b_{s,D}(X)\le
- \max\bigl(\{s,b_{s,D}(F)\}\cup
- \{(k+1)s+q_k:1\le k\le p,\ S_k\ne\varnothing\}\bigr).
-\]
-\end{theorem}
-
-\begin{proof}
-Write $m$ for the right side. As in Theorem~\ref{thm:branch}, start
-with $m$ compact classes covering $F$ at least $s$ times, pad with
-empty classes if necessary, and enlarge slightly to cover a compact
-neighborhood of $F$ in $X$ with the same multiplicity requirement.
-The remaining points can be covered by finitely many compact sets
-$T\subseteq X\setminus F$ of diameter below $D$, by compactness
-of the complement of the interior of this neighborhood.
-Starting with $F=\varnothing$ is allowed.
-
-Suppose we have already covered a compact $H$ and wish to add such
-a $T$. Use the functions $f_i$ on $H$ from Theorem~\ref{thm:branch},
-with the original threshold $D$ and with $H\subseteq X$ in place of $H\subseteq X'$. We claim that arbitrarily small
-continuous perturbations $g_i$ give the following property.
-For every tuple in $S_k\cap H^k$, if $t_j$ scores tie at the
-$s$-th largest value at $y_j$, then
-\begin{equation}\label{eq:score-ties}
- \sum_{j=1}^k(t_j-1)\le q_k.
+Suppose $W$ contains no such matrix. We prove a little more.
+Let $T:V\to\R^d$ be any surjection with $\operatorname{ran} T^*=W$.
+Write $X=T(C)$, $D=\diam X>0$, and $x(q)=T(P_q-I/4)$.
+For each neighbor $y$ of $x=x(q)$ put $a=x-y$.
+The functional $z\mapsto\langle a,z\rangle$ on $X$ has maximum at
+$x$, since for every $z\in X$,
+\begin{equation}\label{eq:ball}
+ 2\langle a,x-z\rangle\ge\|x-z\|^2 .
 \end{equation}
-The compact winner classes $C_i=\{g_i\ge g_{(s)}\}$ on $H$ still
-have diameter below $D$ when the perturbations are smaller than
-$\epsilon/4$. At most $s+t_j-1$ of them contain $y_j$. Hence for
-$x\in T$ whose neighbors in $H$ are exactly $y_1,\ldots,y_k$,
-at most $ks+q_k\le m-s$ classes meet its neighbor set. The conclusion
-is immediate for $k=0$. The same compact shrinking of
-$T\setminus N(C_i)$ as before adds $T$ while preserving all $s$
-coverings.
+Thus $q$ is a top eigenvector of the matrix $T^*a$.
+The space of matrices in $W$ having $q$ as an eigenvector
+has dimension at most two. Otherwise a two-dimensional subspace
+of them annihilates $q$. The determinant on $q^\perp$ is odd
+on its unit circle, giving a nonzero matrix of rank at most two.
 
-To prove \eqref{eq:score-ties}, perturb each score by a polynomial of degree at most
-$p-1$ in the ambient coordinates, taking $p\ge1$ without loss.
-At any $k$ distinct points the evaluation map onto $\R^k$ is
-surjective. Indeed, for each point one may multiply $k-1$ affine
-functions, each zero at one of the other points and one at the
-chosen point. Thus for any prescribed groups of $t_j$ indices at
-the respective points, equality within each group imposes
-$L=\sum_j(t_j-1)$ independent affine equations on the coefficients,
-even if groups at different points overlap.
-
-Let $P$ be the total number of coefficients. If $L>q_k$, solve for
-$L$ coefficients using a nonzero minor. Restrict the absolute value
-of this minor to be at least $1/n$ and the remaining coefficients
-to $[-n,n]$. On each parametrizing set for the tuples, restricted
-to tuples in $H^k$, the solutions are Lipschitz functions of the
-parameters and the $P-L$ free coefficients, by the determinant
-formula and the Lipschitz property of $f_i$. As $q_k+P-L<P$, this
-image has zero $P$-volume by subdivision into small cubes. Take the
-countable union over positive integers $n$, minors, charts, groups
-and $k$. Outside this null set the desired bound holds.
-\end{proof}
-
-\begin{corollary}\label{cor:independent}
-Suppose that for each $x\in X\setminus F$ the vectors $x-y$ over
-all its neighbors $y$ are linearly independent. Suppose also that
-at least one of the following holds.
-\begin{enumerate}
-\item $X$ is semialgebraic, that is, given by a finite Boolean
-combination of polynomial sign conditions.
-\item There exists $\rho>0$ such that any two distinct points of
-$X$ with a common neighbor are at distance at least $\rho$.
-\end{enumerate}
-Then
+Consequently the vectors $a$ lie in a subspace of dimension at most two, since $T^*$ is
+injective. All have length $D$ and make pairwise angles at most
+$\pi/3$ by the diameter bound. In any triple of distinct vectors
+one lies strictly between the other two in angular order. Indeed,
+taking one as angular origin puts all three within $[-\pi/3,\pi/3]$,
+and the two extremes are at most $\pi/3$ apart. Write the middle one as
 \[
- b_{s,D}(X)\le\max\{b_{s,D}(F),(d+1)s\}.
+ a=c_1a_1+c_2a_2,\qquad c_1,c_2>0,\qquad t=c_1+c_2>1 .
 \]
-In particular under either assumption, if every point has at most
-two neighbors then $b_D(X)\le d+1$.
-\end{corollary}
+The last inequality follows from strictness in the triangle inequality.
+The top eigenvalue of $A=T^*a$ is simple. Its top eigenspace is the
+intersection of those of $T^*a_1,T^*a_2$, by positivity and the common
+maximizer $q$. If it contained a plane, a nonzero combination of these
+independent matrices would vanish there, contradicting the rank assumption.
+
+\paragraph{The middle chord.}\label{par:middle}
+The rest of this argument uses only the positive linear combination
+and simplicity of the top eigenvalue. In particular it also applies
+to any map of rays given by real quadratic forms, since a constant
+translation cancels in the differences.
+Let $\gamma>0$ be the gap between the two largest eigenvalues of $A$.
+Adding \eqref{eq:ball} for the outer two vectors with coefficients
+$c_i$ gives $2\langle a,x-z\rangle\ge t\|x-z\|^2$. Hence for $y=x-a$
+and $z=x(v)$,
+\[
+ D^2-\|z-y\|^2
+ \ge 2(1-1/t)\langle a,x-z\rangle
+ \ge 2(1-1/t)\gamma\bigl(1-(q^{\mathsf T}v)^2\bigr).
+\]
+The squared distance to $y$ therefore has a unique maximum on
+$\R P^3$, at $[q]$, with negative definite Hessian. Indeed the last
+factor equals $\|w\|^2/(1+\|w\|^2)$ in the chart $v=(q+w)/\|q+w\|$,
+$w\perp q$. On a small closed coordinate ball this Hessian remains
+negative definite even for centers near $y$. All maxima remain
+inside the ball by compactness and uniqueness at $y$.
+Strict concavity gives a unique maximizing ray for every nearby
+center. In particular $y$ lies outside the closure $F$ of the
+points of $X$ having two or more neighbors.
+
+It follows that no point of $X$ has three neighbors in $F$.
+Indeed, the middle one of any three would have just been excluded.
+The set $F$ is compact semialgebraic. Two distinct incident
+vectors are independent, since opposite ones would give distance
+$2D$. Applying Corollary~\ref{cor:independent} to $F$ with empty exceptional set
+and then Theorem~\ref{thm:branch} to $X$ proves $b(X)\le d+1$.
+
+\paragraph{An explicit four-dimensional example where the diameter drops.}
+This case occurs even in the first dimension of interest here.
+Take $W$ to consist of the matrices
+\[
+ M=\begin{pmatrix}
+ x&0&-z&w\\
+ 0&y&-w&y-x\\
+ -z&-w&z-x-y&-w\\
+ w&y-x&-w&-z
+ \end{pmatrix}.
+\]
+We check that every nonzero member has rank at least three.
+Suppose otherwise. When $w=0$ the two blocks on indices $1,3$
+and $2,4$ are both nonzero, so both must be singular.
+If $x=0$ their determinants force $z=0$ and then $y=0$.
+Scale to $x=1$ and put $t=-y$. The two determinants give
+\[
+ t=z^2-z+1>0,\qquad z=(t+1)^2/t>t,
+\]
+contradicting $t-z=(z-1)^2$.
+
+When $w\ne0$ the principal minors on $1,2,3$ and $1,2,4$
+imply that if either $x$ or $y$ vanishes, both vanish.
+This gives $\det M=w^4$, impossible. Again scale to $x=1$.
+The Schur complement of the first two coordinates is zero.
+Its off-diagonal and bottom entries give
+$yz=1$ and $-1=yw^2+(y-1)^2$. Thus $t=-y>0$.
+Its top entry gives $z-1-y-z^2-w^2/y=0$. Substitute $z=-1/t$
+and $tw^2=1+(t+1)^2$ and multiply by $t^2$ to obtain
+$t^3+t+1=0$, impossible. In particular the complementary
+projection onto $W^\perp$ embeds $\R P^3$ into $\R^5$, since
+both nonzero differences and nonzero tangent vectors to the
+projector set have rank two.
+
+\subsection{When projection preserves the diameter}\label{sec:rp}
+Suppose now that $D=\sqrt2$ and $1\le d\le7$. Write
+$\Phi([q])=\pi_W(P_q-I/4)$ and $X=\Phi(\R P^3)$.
+Choose a basis $A_1,\ldots,A_r$ of $W^\perp$, where $r=9-d$, and set
+\[
+ p(q)=(q^{\mathsf T}A_iq)_{i=1}^r,\qquad F_h=p^{-1}(h).
+\]
+Two image points are at distance $\sqrt2$ precisely when their
+representatives are orthogonal rays of equal height $p$.
+Indeed, the squared distance before projection is
+$2-2(q^{\mathsf T}u)^2$, and equality of heights means that the
+difference belongs to $W$. Each endpoint in $X$ of a diameter pair has a unique lift to
+$\R P^3$. Fixing a lift of the other endpoint forces the same
+height for all lifts, and the projection and height together
+determine the projector.
+\paragraph{Intersections of quadrics.}
+In projective coordinates the fiber $F_h$ is cut out by the forms
+\[
+ Q_i(x)=x^{\mathsf T}(A_i-h_iI)x,\qquad 1\le i\le r .
+\]
+These forms are independent since the $A_i$ are traceless and independent.
+We use the terms line and plane for projective subspaces of dimensions
+one and two. Orthogonal complements refer to the underlying vector
+spaces. In particular the neighbors of $q$ are $F_{p(q)}\cap q^\perp$.
+
+Let $E$ consist of the rays $q$ for which, at $h=p(q)$, at least one
+of the following occurs.
+\begin{enumerate}
+\item The set $F_h\cap q^\perp$ contains a line.
+\item The restrictions of all the $Q_i$ to $q^\perp$ span a space
+of dimension at most one.
+\end{enumerate}
+Zero restrictions are allowed in the second condition. Both conditions
+are closed. For the first use compactness of the space of lines,
+represented by orthogonal projections of rank two. For the second
+use the minors testing that span dimension.
+
+Outside $E$ a ray has at most four neighbors. To see this, choose
+a nonzero restricted quadratic on the plane $q^\perp$. If it factors
+over $\R$, each of its at most two lines meets the common zero set
+in at most two points, since on each line some other restriction
+is nonzero. The two lines may use different restrictions.
+Otherwise the real zero set is empty, a point,
+or a nonsingular real conic. In the last case a real linear change
+of coordinates gives the equation $xz-y^2=0$, parametrized by
+$[a^2:ab:b^2]$. An independent restriction gives a binary quartic,
+nonzero since the only quadratics vanishing under the substitution
+are multiples of $xz-y^2$.
+
+No three distinct neighbors of such a ray are collinear in the
+projective plane $q^\perp$, since the quadratics would then vanish
+on their entire line. The corresponding matrices $P_{u_j}$ are
+linearly independent. In fact each of at most four such points
+can be separated from the others by a quadratic. Use the product
+of a linear form vanishing on two of the others and one vanishing
+on the third, choosing both nonzero at the chosen point. For fewer
+points use the same construction with some conditions omitted.
+Evaluating the resulting quadratic by the trace pairing proves
+independence. Compressing to $q^\perp$ now proves independence of
+the diameter vectors $P_q-P_{u_j}$, which belong to $W$.
+Corollary~\ref{cor:independent} reduces us to covering $\Phi(E)$.
+The sets $X$ and $\Phi(E)$ are compact semialgebraic.
+
+\paragraph{Relations among the restricted quadratics.}
+For $h=p(q)$ let $J(q)$ be the space of $\lambda\in\R^r$ with
+$\sum_i\lambda_i Q_i$ vanishing on $q^\perp$. For any nonzero
+$\lambda\in J(q)$ the matrix $C=\sum_i\lambda_i A_i$ has compression
+to $q^\perp$ equal to $(\lambda\cdot h)I$, with the same scalar on
+the unit vector $q$ as a quadratic form. Taking the trace shows that
+the scalar is zero. Consequently
+\begin{equation}\label{eq:rp67-factor}
+ C=qv^{\mathsf T}+vq^{\mathsf T},\qquad
+ 0\ne v\perp q,\qquad F_h\subset q^\perp\cup v^\perp .
+\end{equation}
+For fixed $\lambda$ there are at most two possible normal rays $q$,
+by the two linear factors of $x^{\mathsf T}Cx$.
+
+\paragraph{Lines in one fiber.}
+If $F_h$ contains a plane, the equation of the plane divides all
+the quadratics. Factoring it out leaves $r$ independent linear forms.
+Thus $r\le4$ and $F_h$ consists of a plane with possibly a line
+for $r=2$ or a point for $r=3$ added to it. For $r=4$ it is
+just the plane. There is at most one such height since two projective
+planes in $\R P^3$ intersect.
+
+When there is no plane, $F_h$ contains at most $\max\{2,6-r\}$ lines.
+Indeed, if two distinct lines meet, restriction to their plane
+makes the quadratics multiples of the product of the two line
+equations. There are $r-1$ independent combinations divisible by
+the plane equation. Thus $r-1\le4$, and outside this plane
+the common zeros lie in the common zero set of $r-1$ independent
+linear forms. This adds at most a plane for $r=2$, a line for $r=3$,
+a point for $r=4$ and nothing for $r=5$. Each plane contains at most
+two lines of $F_h$.
+If instead all lines are pairwise disjoint, three are impossible.
+In vector coordinates $(x,z)\in\R^2\oplus\R^2$ adapted to the first
+two, the quadratics are $x^{\mathsf T}M_i z$. A third disjoint line
+would be a graph $z=Rx$ with $R$ invertible, making all $M_iR$
+skew-symmetric. This contradicts independence since the skew-symmetric
+matrices of order two form a space of dimension one.
+
+Write $E_h=E\cap F_h$. Each line $L$ of $F_h$ contributes to $E_h$
+the set $L^\perp\cap F_h$, which has at most two points unless
+$L^\perp$ also lies in $F_h$. In this last case $h=0$, by summing
+the heights of an orthonormal basis adapted to the two lines.
+
+Call a point of $E_h$ extra if it does not come from a line in
+this way. At each extra point $q$, $\dim J(q)=r-1$, since
+the restrictions have span of dimension one. If they all vanished,
+$q^\perp$ would lie in $F_h$. Taking $r-1$ independent relations
+in \eqref{eq:rp67-factor} yields
+\[
+ F_h\subset q^\perp\cup U,\qquad
+ U=\bigcap_{j=1}^{r-1}v_j^\perp .
+\]
+The $v_j$ are independent since the $C_j$ are.
+All lines of $F_h$ must lie in $U$, so there are at most two for
+$r=2$ and at most one for $r=3$.
+
+\paragraph{Four or more height coordinates.}
+First consider $r\ge4$, so $d\le5$. Omit for now the possible
+plane fiber and any fiber containing two perpendicular lines.
+The omitted part of $\Phi(E)$ is closed because only the plane
+height and zero can be involved.
+
+In any remaining fiber an extra point forces $r=4$, since there
+are $r-1$ independent $v_j$ perpendicular to $q$ in \eqref{eq:rp67-factor}.
+In that case $U$ is just a point in projective space, so there are
+no contributing lines. Two distinct extra points would give
+two three-dimensional subspaces $J(q),J(q')$ of $\R^4$ with at least
+two independent common elements. Both corresponding quadratic forms
+would be divisible by both linear forms with normals $q,q'$,
+which makes them proportional. Thus there is at most one extra point.
+If there is no extra point, at most two lines contribute at most
+two points each. In every case $|E_h|\le4$.
+
+Each remaining center therefore has at most three neighbors in
+$\Phi(E)$. Any three such vectors $P_q-P_{u_j}$ are independent.
+A relation would have coefficients summing to zero by pairing
+with $P_q$, giving an affine dependence among three distinct
+unit-norm projectors, impossible since a line meets a sphere in
+at most two points. The same argument works with fewer vectors.
+Corollary~\ref{cor:independent} reduces the problem to the omitted fibers.
+A plane requires $r=4$, hence $d=5$, and takes six labels by
+Theorem~\ref{thm:realplane}. For a pair of perpendicular lines at
+height zero, in adapted orthogonal coordinates $(x,z)$ all forms
+are $x^{\mathsf T}M_i z$ with $M_i$ of order two. Independence
+forces $r=4$, with all bilinear forms in the span. The fiber is
+exactly the two lines, each covered by three compact angular arcs
+of length $\pi/3$. Sets on the respective fibers may use the same
+six labels, since different heights cannot give a diameter pair
+and there are at most two fibers. This proves the claim for $d\le5$.
+
+\paragraph{Two or three height coordinates.}
+It remains to treat $r=2,3$, that is, $d=7,6$, respectively.
+Consider first nonzero heights without a plane.
+At any extra point $J(q)=h^\perp$, by the trace calculation.
+For $r=2$ there are at most two extra points by the factorization.
+For $r=3$ there is at most one, since two independent quadratics
+cannot have two distinct linear factors in common.
+Thus whenever there is an extra point we have
+\[
+ |E_h|\le
+ \begin{cases}
+ 2\cdot2+2=6 & (r=2),\\
+ 2\cdot1+1=3 & (r=3).
+ \end{cases}
+\]
+In particular, if $q\in E_h$ has $k$ neighbors within $E_h$, then
+$k+\operatorname{rank} dp_q\le d$ in these cases.
+
+Otherwise each point of $E_h$ comes from a line, so $E_h$ is still
+finite. Let $t$ count the lines of $F_h$ through $q\in E_h$.
+A line $L$ contributes at most one neighbor of $q$ unless $q\in L$,
+since then and only then is $L^\perp\subset q^\perp$.
+Consequently $k\le6-r+t$. Moreover $k\le2(6-r)-1\le d$
+by counting all the other points of $E_h$.
+The kernel of $dp_q$ contains the tangent directions of the $t$
+lines. Any three such directions are independent, since otherwise
+three lines lie in a plane on which all the quadratics must vanish.
+Hence for $t\le3$,
+\[
+ k+\operatorname{rank} dp_q\le 6-r+t+3-t=d ,
+\]
+and for $t>3$ the rank is zero so the same bound holds.
+
+We recall the parameter argument from Corollary~\ref{cor:independent}. A set defined in analytic charts by
+finitely many polynomial sign conditions can be covered by countably
+many analytic manifold charts on which a given analytic map has
+constant rank. Where a point is isolated in its fiber, each such
+chart through it has dimension equal to that rank by the constant
+rank theorem. Passing to countably many compact coordinate cubes
+makes the maps Lipschitz.
+We now count parameters for tuples of neighbors within $E$ with
+center at a nonzero height without a plane. Impose
+$p(u_i)=p(q)$, $u_i\perp q$ and distinctness of the $u_i$.
+Require membership in
+$E$ for each ray in $(q,u_1,\ldots,u_k)$. For each membership use
+either the condition on the span of the restrictions or a witnessing
+line, adjoining its rank-two projection as a variable in the latter
+case. These are finitely many systems of polynomial conditions.
+Projection to $h=p(q)$ has finite fibers at the heights under
+consideration, including all the line choices. On the constant rank
+charts its rank is at most $\operatorname{rank} dp_q\le d-k$.
+These chart parametrizations also give the required bounds on the
+tuples of image neighbors by composing with $\Phi$ and omitting the
+center, since every diameter endpoint has a unique lift.
+Theorem~\ref{thm:strata}, applied now to $\Phi(E)$, therefore leaves
+only the closed subset coming from height zero and the possible
+plane fiber. Different heights can use the same labels, as there
+are at most two of them here and different heights cannot give a
+diameter pair.
+
+\paragraph{A plane fiber.}
+We cover by compact sets of rays containing no orthogonal pair.
+By Theorem~\ref{thm:realplane} a plane takes six labels. For $d=6$
+one further label covers the extra point. For $d=7$ an extra line
+meets the plane at a point. The six sets may be thickened slightly
+by compactness, covering a neighborhood of that point in the line.
+A projective line is an angular circle of circumference $\pi$,
+with orthogonality at distance $\pi/2$. The remaining closed arc
+has length less than $\pi$ and takes two labels by bisection.
+
+\paragraph{Height zero without a plane.}
+First suppose $F_0$ contains no pair of perpendicular lines.
+If there are no extra points, $|E_0|\le2(6-r)\le d+1$.
+Otherwise, for $r=3$ any two distinct extra points $q,q'$ give
+two-dimensional spaces $J(q),J(q')\subset\R^3$ with a nonzero
+common vector. The corresponding quadratic has the two distinct
+normal rays $q,q'$ in \eqref{eq:rp67-factor}, so $q\perp q'$.
+There are at most four such rays and at most one contributing line.
+Hence $|E_0|\le4+2=6$.
+
+For $r=2$ fix an extra point $q$. Use the two planes $q^\perp$
+and $v^\perp$ in \eqref{eq:rp67-factor}. If for any such choice the
+first plane meets $F_0$ in at most one point, six labels on the
+second plane and one further label suffice. Otherwise every such
+first plane carries a nonsingular real conic. Indeed its intersection
+with $F_0$ is the zero set of one nonzero restricted quadratic,
+possibly with the other restriction identically zero, and contains
+no line. Any such conic lies in one of the two fixed planes, since
+a line meets it in at most two points. Thus there are at most two
+possible first planes, hence at most two extra points. All the
+lines of $F_0$ lie in the fixed second plane, so $|E_0|\le2+2\cdot2=6$.
+
+\paragraph{Perpendicular lines.}
+Finally let $L,L^\perp$ be perpendicular lines in $F_0$. In the
+orthogonal splitting they define, all the quadratic forms have only
+mixed terms $x^{\mathsf T}M_i z$. Thus a point with $x,z\ne0$ in
+$F_0$ lies on a whole line in $F_0$ joining $[x,0]$ to $[0,z]$.
+There are at most $4-r$ such additional lines.
+
+Cover each of $L,L^\perp$ by three compact arcs of length $\pi/3$.
+If there is just one additional line, write it as
+$[u\cos\theta+v\sin\theta]$ with unit endpoints $u\in L$ and
+$v\in L^\perp$. Use $0<\epsilon<\pi/8$. Add the angular interval
+$[-\epsilon,\pi/2-2\epsilon]$ to an arc containing $u$,
+and $[\pi/2-2\epsilon,\pi/2+2\epsilon]$ to an arc containing $v$.
+Both intervals have length less than $\pi/2$, and every point of
+each has nonzero inner product with every point of the respective
+arc since only the endpoint coordinate contributes.
+The remaining interval $[\pi/2+2\epsilon,\pi-\epsilon]$ takes
+a seventh label.
+
+Two additional lines are possible only for $d=7$. Slightly thicken
+the six initial arcs. On each additional line, with unit endpoints
+$u_i\in L$ and $v_i\in L^\perp$, what remains is contained in
+compact subarcs of the two open arcs
+\[
+ [a u_i+b v_i]\quad\hbox{and}\quad [a u_i-b v_i],
+ \qquad a,b>0.
+\]
+Each open arc contains no orthogonal pair. If the two additional
+lines are not perpendicular, orient the endpoints so $u_1\cdot u_2$
+and $v_1\cdot v_2$ are nonnegative, at least one positive.
+Subarcs with the same sign can then share a label, giving eight
+labels in all.
+
+If the two additional lines are perpendicular, start instead with
+the four endpoints. They form an orthonormal basis and the four
+lines join consecutive rays in a cycle on this basis. Give the four
+endpoint neighborhoods separate labels, taking them small enough
+to avoid orthogonal pairs. Each line again leaves two compact
+subarcs away from its endpoints. Pair the four lines into two pairs
+of adjacent lines. Within each pair, the interiors on different
+lines have nonzero inner product because only the common coordinate
+contributes. The four subarcs of a pair therefore take two labels,
+one subarc from each line per label. This gives eight labels and
+completes the proof.
+\hfill$\square$
+
+\section{Typical projections of real projectors of any order}\label{sec:generic}
+For $n\ge3$ let $V_n$ be the space of traceless real symmetric
+matrices of order $n$, of dimension $N=n(n+1)/2-1$, and set
+$C_n=\{P_q-I/n:q\in\R^n,\ \|q\|=1\}$.
+
+\begin{theorem}\label{thm:many}
+If $n-1\le c<N$, then for almost every subspace $W\subset V_n$
+of codimension $c$,
+\[
+ b(\pi_W(C_n))\le\max\{2,2n-1-c\}.
+\]
+In particular almost every projection of the real order-four
+counterexample to dimensions four, five and six admits respectively
+two, three and four parts.
+\end{theorem}
 
 \begin{proof}
-Each $x\in X\setminus F$ has at most $d$ neighbors in $X$.
-Two distinct incident vectors of length $D$ are independent since
-opposite vectors would give a distance $2D$.
+We use smooth volume on the Grassmannian $G$ of $(N-c)$-planes.
+First consider projections with diameter below $\sqrt2$. The
+function
+\[
+ g(W)=\max_{q\perp u}\|\pi_W(P_q-P_u)\|^2
+\]
+on $G$, with $q,u$ unit, is the squared diameter. Indeed a nonzero
+difference of two projectors has spectrum $a,-a,0,\ldots,0$ with
+$0<a\le1$. Its projection can maximize the norm only when $a=1$,
+since the projected set has positive diameter. The function $g$ is
+locally Lipschitz, being the maximum of smooth functions whose
+first derivatives in each compact coordinate neighborhood are
+uniformly bounded. By Rademacher's theorem it is differentiable almost
+everywhere. At a differentiability point every maximizing
+$Z=P_q-P_u$ gives the same differential, since
+$g(W')-\|\pi_{W'}Z\|^2$ has a minimum at $W$.
+In the chart of graphs of maps $B:W\to W^\perp$ this differential is
+\[
+ B\longmapsto 2\langle B\pi_W Z,\pi_{W^\perp}Z\rangle .
+\]
+Indeed to first order the projection matrix changes by the block
+matrix with off-diagonal entries $B,B^*$ and zero diagonal blocks,
+by writing the projection onto a graph as
+$\binom{I}{B}(I+B^*B)^{-1}(I\ \ B^*)$.
+Both factors in the differential are nonzero and their norms
+are fixed by $g(W)$ and $\|Z\|^2=2$. Equality of the rank-one
+tensors thus determines $Z$ up to sign. Its simple extreme eigenlines
+determine the pair. A compact set with just one diameter pair
+admits two pieces by cutting it by the perpendicular bisector
+and using the two closed halves.
 
-\paragraph{Semialgebraic sets.}
-Consider all $(x,y_1,\ldots,y_k)\in X^{k+1}$ with distinct $y_j$
-and $\|x-y_j\|=D$. Include centers in $F$ for now.
-This set is covered by countably many embedded real analytic
-charts on each of which projection to $x$ has constant rank.
+Assume now that the diameter is preserved. Each endpoint has a
+unique lift, as in Section~\ref{sec:rp}. Put $a=n-1$.
+An incidence of $k$ distinct neighbors at one center consists of
+a ray $q$ and distinct rays $u_i\subset q^\perp$ with
+$P_q-P_{u_i}\in W$. If these $k$ matrices are independent, this is
+a smooth family of dimension
+\[
+ \dim G+a+k(a-1)-kc .
+\]
+Indeed, $q$ and the $u_i$ contribute $a$ and $k(a-1)$ parameters,
+and requiring a subspace of codimension $c$ to contain a specified
+$k$-plane costs $kc$ parameters. This follows from the Grassmannian
+of subspaces in its orthogonal complement. Local orthonormal frames
+give smooth product charts. We take an impossible Grassmannian
+choice to give the empty family.
 
-Here are details of the chart assertion. Separate the finitely
-many sign patterns, treating strict inequalities as open
-restrictions. In a connected analytic coordinate domain, if any
-remaining equality $f=0$ is nontrivial, each of its zeros lies on
-a regular analytic hypersurface of the form
-$\partial^\alpha f=0$, $\nabla\partial^\alpha f\ne0$.
-Indeed, take a nonzero derivative of least order there and
-discard one differentiation. Such a derivative exists by
-analyticity and connectedness. By the analytic implicit function
-theorem and second countability these hypersurfaces admit
-countably many charts. Restrict all original conditions to them
-and proceed in lower dimension. If all equalities are identically
-satisfied, take the open locus where projection has its maximum
-rank. At lower ranks a nontrivial maximal minor vanishes, so
-the same dimension reduction applies, recomputing the rank in
-the new charts. Rank zero needs no further subdivision.
-This proves the assertion by induction.
+For almost every $W$ every such collection is independent.
+If a minimally dependent collection exists, a relation among the
+differences gives a relation among the $P_{u_i}$ with coefficients
+summing to zero by pairing with $P_q$. The positive and negative
+sides are equal positive semidefinite matrices, so the rays on each
+side span the same $t$-dimensional subspace of $q^\perp$. This uses
+that the kernel of a positive combination of projectors is the
+intersection of their kernels. Here $2\le t\le a$ by distinctness.
+There are at least $2t$ rays, so we can select $2t-1$ with independent
+differences. Count a choice of $q$, a $t$-plane in $q^\perp$,
+$2t-1$ rays in this plane and a $W$ containing their differences
+from $P_q$. The dimension above $\dim G$ is
+\[
+ a+t(a-t)+(2t-1)(t-1)-(2t-1)c
+ \le (2-t)a+t^2-3t+1\le1-t<0 .
+\]
+In the last step $a\ge t$ and $t\ge2$.
+The projections of these lower-dimensional families to $G$ are null
+by smooth charts. There are only finitely many choices of $t$.
 
-At a tuple with $x\notin F$ the fiber over $x$ is finite.
-The constant rank theorem thus forces the chart dimension to equal
-the rank at that tuple. For any curve in the chart with center
-coordinate $x(t)$ passing through $x$ at time zero, each
-$\|x(t)-y_j\|^2$ with $y_j$ held fixed has a maximum there.
-Consequently $x'(0)$ is perpendicular to all $x-y_j$. The rank
-is at most $d-k$. Restricting the charts to countably many compact
-coordinate cubes and projecting to the $y_j$ gives $q_k=d-k$ in
-Theorem~\ref{thm:strata}. Indeed $(k+1)s+d-k\le(d+1)s$.
-
-\paragraph{Uniform separation.}
-Here we need only \eqref{eq:score-ties} with $q_k=d-k$ in each
-addition step. Choose $T$ of diameter below $\min(D,\rho)$.
-For each $k$ the tuples $(x,y_1,\ldots,y_k)$ with $x\in T$ and
-distinct neighbors $y_j\in H$ form a compact set, since distinct
-neighbors are separated by at least $\rho$. Cover it by finitely
-many compact patches where each $y_j$ lies in a fixed closed ball
-of diameter less than $\rho$, the $k$ balls being pairwise
-disjoint. Each projection onto $x$ or a single $y_j$ is injective
-on a patch. In fact $x$ determines each $y_j$ by separation and
-$y_j$ determines $x$ because $\diam T<\rho$. Thus these projections
-are homeomorphisms onto their images.
-
-The set $A$ of centers of any patch admits $d-k$ parameters.
-To see this, fix a tuple with incident unit vectors $u_j$ and let
-$W$ be their span. There is a constant $c>0$ such that
-$\|\operatorname{proj}_W v\|\le c\max_j|u_j\cdot v|$ for all $v$,
-by independence. Restrict to a neighborhood where each incident
-unit vector differs from its fixed value by less than $1/(2c)$.
-For two centers $x,x'$ there, put $v=x'-x$. The incident vectors
-at $x$ have nonpositive inner products with $v$, by
-$\|x'-y_j\|\le D$, while those at $x'$ have nonnegative inner
-products with $v$. Thus $\|\operatorname{proj}_W v\|\le\|v\|/2$.
-Projection to $W^\perp$ has a Lipschitz inverse on the restricted
-center set. Finitely many such neighborhoods suffice.
-
-On a patch regard the $km$ continuous scores $g_i(y_j(x))$ as
-functions on $A$, starting with $g_i=f_i$. Approximate them
-uniformly by Lipschitz functions and add arbitrarily small
-independent constants. The same null set argument as for \eqref{eq:score-ties},
-now with independent constants at the different positions and
-$d-k$ parameters for $x$, excludes every prescribed group of
-ties with $L>d-k$. The new values prescribe small continuous
-changes on the disjoint compact images of the $y_j$ projections.
-Extend each change continuously to $H$ with arbitrarily small
-uniform norm. These operations require only the elementary fact
-that a continuous function $h$ on a nonempty compact $B$ is
-approximated uniformly on $B$ by
-$\inf_{z\in B}(h(z)+n\|\cdot-z\|)$ as $n\to\infty$, by uniform
-continuity. These approximants are Lipschitz everywhere and may
-be clipped to the range $[-\|h\|_\infty,\|h\|_\infty]$.
-Approximating successive residuals with error at most half their
-norm and summing gives an exact continuous extension of norm
-at most $2\|h\|_\infty$.
-
-The absence of each prescribed excessive tie persists under
-small uniform changes by compactness of the patch. Processing
-the finitely many patches and values of $k$ in turn therefore
-gives \eqref{eq:score-ties} throughout the addition step. This completes the proof.
+We can now apply Sard's theorem \cite{Sard} to the independent
+incidences for $1\le k\le N-c$. For almost every $W$ the nonempty
+fibers have dimensions $a+k(a-1-c)$. Projecting the smooth charts
+on compact coordinate cubes gives as many parameters for $S_k$.
+Theorem~\ref{thm:strata} with empty exceptional set gives
+the bound, since
+\[
+ k+1+a+k(a-1-c)=a+1+k(a-c)\le 2a+1-c.
+\]
+If even the one-neighbor family is empty, the diameter cannot
+have been preserved.
 \end{proof}
+
+\section{Affine images of the real order-four projector set in four dimensions}
+\label{sec:affine-four}
+
+\begin{theorem}\label{thm:affine-four}
+Let $A_1,\ldots,A_4$ be real symmetric $4\times4$ matrices.
+If the compact set
+\[
+ X=\{\Phi(q)=(q^{\mathsf T}A_iq)_{i=1}^4:\ q\in\R^4,\ \|q\|=1\}
+\]
+has positive diameter, then $b(X)\le5$.
+Equivalently, every nonconstant affine image in $\R^4$ of the
+rank-one projectors on $\R^4$ admits five parts of smaller diameter.
+\end{theorem}
+
+Here affine translations can be absorbed by adding scalar matrices.
+We work on real projective space, using unit representatives for rays.
+Put $D=\diam X$. A neighbor of a point means a point at distance $D$.
+Every neighbor is an extreme point of $\conv X$, since it lies on
+the boundary of a strictly convex ball of radius $D$ containing $X$.
+For neighbors $x=\Phi(q)$ and $y=\Phi(u)$ put $a=x-y$ and
+$A(a)=\sum_i a_i A_i$. The inequalities
+\begin{equation}\label{eq:affine-ball}
+ 2\langle a,x-z\rangle\ge\|x-z\|^2,\qquad
+ 2\langle a,z-y\rangle\ge\|z-y\|^2 \qquad (z\in X)
+\end{equation}
+follow by expanding the two ball conditions. Thus $q$ and $u$
+are top and bottom eigenvectors of $A(a)$, respectively, and are
+orthogonal. Every top eigenvector represents $x$ and every bottom
+eigenvector represents $y$.
+
+\paragraph{Removing dependent triples.}
+Let $E$ be the closure of the set of points having at least two
+neighbors. By Theorem~\ref{thm:branch} it suffices to prove
+$b_D(E)\le5$. For $y\in X$ consider the smooth function
+$g_y(q)=\|\Phi(q)-y\|^2$ on $\R P^3$. If this function has a
+unique nondegenerate maximum then $y\notin E$. Indeed, uniqueness
+persists near $y$, by the implicit function theorem near the
+maximizing ray and compactness away from it.
+
+For any $x\in X$, the vectors to any three distinct neighbors in
+$E$ are linearly independent. Suppose otherwise, and write
+$a_i=x-y_i$ for the three vectors. They have length $D$ and pairwise
+angles at most $\pi/3$. Hence in their common plane one lies
+strictly between the others in angular order. Write
+\[
+ a_2=c_1a_1+c_3a_3,\qquad c_1,c_3>0,\qquad \lambda=c_1+c_3>1 ,
+\]
+where the last inequality is strict by the triangle inequality
+and distinctness.
+
+We claim that the top eigenspace $U$ of $A(a_2)$ is one-dimensional.
+It is contained in the top eigenspaces for $a_1,a_3$, since any
+representative of $x$ simultaneously maximizes the three forms
+and both coefficients are positive. Hence the three $y_i$ have
+representatives in $U^\perp$. If $\dim U\ge2$, distinctness forces
+$\dim U^\perp=2$. On its projective line, writing a unit vector
+as $v=e\cos\theta+f\sin\theta$ in an orthonormal basis, $\Phi(v)$
+is affine in $(\cos2\theta,\sin2\theta)$. Thus
+$D^2-\|x-\Phi(v)\|^2$ is a nonnegative trigonometric polynomial of
+degree at most two in $2\theta$. Its three distinct zeros force it
+to vanish identically. Indeed, each zero has multiplicity at least
+two, and multiplication by $e^{4i\theta}$ gives an ordinary polynomial
+of degree at most four in $e^{2i\theta}$. The three distinct points
+$y_i$ on a sphere are noncollinear and their plane contains $x$.
+The ellipse traced by $\Phi(v)$ therefore lies in that plane and
+on the circle of radius $D$ about $x$. It is the entire circle,
+since a nondegenerate ellipse contained in a circle equals it.
+This contradicts the diameter.
+
+We may now apply the middle chord argument of
+Section~\ref{sec:drop}. Indeed $A(a_2)$ plays the role of $T^*a$
+up to a scalar matrix, which has no effect on its eigenvalue gap.
+The two outer ball inequalities in \eqref{eq:affine-ball} and
+$\lambda>1$ imply that $g_{y_2}$ has a unique nondegenerate
+maximum. Thus $y_2\notin E$, a contradiction.
+
+\paragraph{Reduction to small differential rank.}
+Let $K$ be the set of all diameter endpoints $\Phi(q)$ with
+$\operatorname{rank}d\Phi_q\le1$ for some representative $q$.
+It is compact. At a center $x\in E\setminus K$ the vectors to
+all its neighbors are orthogonal to the image of $d\Phi_q$ at
+any representative of $x$. Since that image has dimension at
+least two, the preceding argument leaves at most two neighbors
+in $E$. By the Tarski--Seidenberg theorem $E$ is semialgebraic,
+since $X$ is the image of the unit sphere by a polynomial map and
+the conditions defining $E$, including closure, are first-order
+conditions over the reals. Applying Corollary~\ref{cor:independent}
+to $E$ with closed subset $E\cap K$, we need only prove
+$b_D(K)\le5$.
+
+\paragraph{Small sets of rays.}
+We record a finite bound. Any set of at most ten rays in $\R^4$
+can be colored with five colors so orthogonal rays have different
+colors. Otherwise a smallest counterexample, of size $n\le10$,
+has minimum degree at least five in its orthogonality graph.
+If every two-dimensional vector space contains at most two rays,
+each pair has at most two common neighbors. Counting pairs of
+neighbors gives $10n\le 2\binom n2$, impossible.
+Take $m\ge3$ rays in a two-dimensional space $P$, counting all
+those in $P$, and $k$ rays in $P^\perp$. Each ray in $P$ has
+at most one neighbor there. Each ray outside both spaces is
+orthogonal to at most one ray in $P$. Hence
+\[
+ 4m\le mk+10-m-k ,
+\]
+so $k\ge3$. Use two colors on each of the two spaces, with disjoint
+palettes and both colors used in each space. This is possible
+since the graph within each space is a matching with isolated
+vertices. The remaining at most four rays each have at least three
+colors available. If there are four, $m=k=3$ and every ray of $P$
+has a neighbor among the four by the degree bound. Thus the
+available lists have union of size at least four, since the four
+rays cannot all forbid the same color of $P$. In this case distinct
+available colors can be chosen. Indeed, if the first three lists
+have union of size three, give the fourth an outside color and use
+the three common colors. Otherwise reserve any color of the fourth
+list and choose distinct colors for the first three, which still
+have at least two each and at least three in union. For at most
+three remaining rays the initial lists already allow a greedy choice.
+
+\paragraph{Bilinear forms and invariant subspaces.}
+Choose one unit representative $q$ with $\operatorname{rank}d\Phi_q\le1$
+for each point of $K$. Define
+\[
+ B(q,u)=(q^{\mathsf T}u,q^{\mathsf T}A_1u,\ldots,q^{\mathsf T}A_4u)
+ \in\R^5,\qquad L(q)=B(q,\R^4).
+\]
+For every chosen representative $\dim L(q)\le2$, since $B(q,q)$
+has first coordinate one and $B(q,q^\perp)$ has dimension at most
+one by the differential condition. For two distinct chosen
+representatives $q,u$, a nonzero $B(q,u)$ is never proportional
+to $B(q,q)$. In fact proportionality would give
+$B(q,u)=cB(q,q)$ with $c=q^{\mathsf T}u$, $0<|c|<1$. Writing
+$u=cq+\sqrt{1-c^2}\,v$ gives $B(q,v)=0$ and
+$\Phi(u)=c^2\Phi(q)+(1-c^2)\Phi(v)$, impossible by extremality
+and distinctness of the images.
+
+Take a maximal linearly independent family $q_1,\ldots,q_m$ of
+chosen representatives. Write $L_i=L(q_i)$, $b_i=B(q_i,q_i)$
+and $b_{ij}=B(q_i,q_j)$. Make a graph on the indices by joining
+$i,j$ precisely when $b_{ij}\ne0$. On any connected set of $t$
+indices the sum of the corresponding $L_i$ has dimension at most
+$t+1$. Start with dimension at most two and adjoin vertices along
+edges, using the nonzero intersections. In particular for any
+subset of at most three indices the values of $B$ on pairs of
+vectors from their span generate a space of dimension at most
+four. In the disconnected case this follows as well since mixed
+terms between components vanish and two basis vectors alone
+give at most three values up to linear span.
+
+If $m\le3$, it follows that $K$ has affine dimension at most three,
+as the first coordinate of $B(q,q)$ is one. The classical Borsuk
+theorem in three dimensions \cite{Grunbaum} gives $b_D(K)\le4$. We can also assume
+$X$ has affine dimension four, by the same theorem. Henceforth
+$m=4$ and $\sum_i L_i=\R^5$, since these spaces contain every
+$B(q_i,q_j)$ and the $q_i$ form a basis.
+
+If the graph is disconnected, the components give an orthogonal
+splitting with all mixed terms zero, since the first entry of
+$B$ is the scalar product. If a singleton is split off from three
+other vertices, every diameter endpoint is the image of a ray
+in one of the two spaces. Indeed the image of a mixed ray is a
+convex combination of the images of its two normalized components.
+The three-vector block has image of affine dimension at most three
+by the preceding argument, costing four labels, and the singleton
+costs one.
+
+We may also exclude any orthogonal decomposition into two
+two-dimensional spaces with all mixed terms zero, whether or not
+it comes from the graph. Here all diameter endpoints lie on the
+two corresponding ellipses, allowing segments and points.
+A proper ellipse with unequal semiaxes and diameter $D$ takes
+two labels, since only the major axis realizes the diameter.
+The same bound holds for segments and for smaller diameters.
+A circle of diameter $D$ takes three labels by arcs of one third
+of a turn. If both are such circles, some pair across them is
+at distance less than $D$. Otherwise the two direction planes
+are orthogonal and the difference of the centers is perpendicular
+to both, by expanding the squared distances. This forces a common
+center, giving cross distances $D/\sqrt2$. Thus we can share a
+label on small closed arcs around the chosen pair. The remaining
+closed arc of each circle has length less than a full turn and
+takes two labels by bisection.
+
+\paragraph{The connected case.}
+We prove that $K$ has at most ten points, so the finite bound
+above applies by orthogonality of diameter pairs. The graph is
+now connected, and the dimension bound $4+1$ is attained.
+Thus every $L_i$ has dimension two, and in any ordering along
+a spanning tree each new $L_i$ meets the preceding sum in exactly
+the one-dimensional space along the joining edge. We write
+$[w]$ for the one-dimensional span of $w\ne0$.
+
+We first record a counting rule. Call an index $i$ a leaf if
+\[
+ L_i\cap\sum_{j\ne i}L_j
+\]
+is one-dimensional. Then $b_i$ is outside the sum of the other
+spaces, by the nonproportionality proved above. For any further
+chosen representative $q=\sum_i a_iq_i$, write $w_i=B(q,q_i)$.
+Their span is $L(q)$ and has dimension at most two. If $i$ is a
+leaf with $a_i\ne0$, then $w_i$ has nonzero image modulo the sum
+of the other spaces. Thus the $w_j$ for $j\ne i$ together span at
+most one dimension. If two leaves $i,j$ have nonzero coefficients,
+then $w_k=w_l=0$ on the remaining two indices. For each pair of
+leaves this allows at most one further ray. In fact, the kernels
+of $B(q_k,\cdot)$ and $B(q_l,\cdot)$ both have dimension two
+and are distinct. If they coincided, their common kernel would
+equal $\operatorname{span}(q_k,q_l)^\perp$ by the first coordinates,
+giving the excluded orthogonal splitting into two planes. Thus
+their intersection has dimension at most one.
+
+Choose a spanning tree. If it is a star, its three outer indices
+are leaves by ordering any one of them last. The central space
+meets each outer space along the direction of its joining edge.
+We will also use this configuration when the tree is a path.
+Indeed if the path is $1,2,3,4$ and $[b_{12}]=[b_{23}]$, then
+$L_1,L_2,L_3$ contain the same direction and $L_3$ meets $L_4$
+along $[b_{34}]$. We may regard $L_3$ as central, with three
+outer spaces meeting it in lines, without requiring $b_{13}\ne0$.
+The analogous description holds if $[b_{23}]=[b_{34}]$.
+
+In any of these configurations let $c$ be central, and for the
+three outer indices $i$ put $P_i=L_i\cap L_c$. These intersections
+have dimension one, and the three outer spaces contribute
+independent dimensions modulo $L_c$ since the total dimension is
+five. Thus each outer index is a leaf. If all $P_i$ coincide, the
+central index too is a leaf, since the sum of the three outer
+spaces then has dimension four. Every further ray uses at least
+two indices, giving at most $\binom42=6$ further rays.
+
+Otherwise there are at most three further rays using two outer
+indices. A remaining ray must be supported on $c$ and just one
+outer index $i$, with both coefficients nonzero. There is an outer
+$j$ with $P_j\ne P_i$ and $b_{jc}\ne0$. Indeed two outer spaces
+with different $P$ have zero intersection, so each group with
+the same $P$ needs an edge to the center for connectivity.
+We have $w_j=a_c b_{jc}\ne0$ and
+\[
+ w_c=a_c b_c+a_i b_{ic}\in P_j
+\]
+by the counting rule for the leaf $i$. Since $b_c\notin P_j$,
+this determines at most one ratio $a_i/a_c$. There are at most
+three such rays, again giving at most six further rays.
+
+It remains to treat the path $1,2,3,4$ with distinct consecutive
+edge directions. Put $e=b_{12},f=b_{23},g=b_{34}$. Then
+$L_2=\operatorname{span}(e,f)$ and $L_3=\operatorname{span}(f,g)$.
+The vectors $b_1,e,f,g,b_4$ form a basis of $\R^5$, by the total
+dimension and nonproportionality. Thus nonconsecutive spaces
+have zero intersection, so all nonconsecutive $b_{ij}$ vanish.
+The ends are leaves and we may write
+\[
+ b_2=\alpha e+\beta f,\qquad b_3=\gamma f+\delta g,
+ \qquad \alpha\beta\gamma\delta\ne0.
+\]
+There is at most one further ray using both ends. If $a_1\ne0$
+and $a_4=0$, the three vectors
+\[
+ w_2=(a_1+\alpha a_2)e+(\beta a_2+a_3)f,\quad
+ w_3=(a_2+\gamma a_3)f+\delta a_3g,\quad w_4=a_3g
+\]
+span at most one dimension. When $a_3\ne0$, we need
+$a_2=-\gamma a_3$ and $w_2=0$, allowing at most one ray.
+When $a_3=0$ we have $a_2\ne0$, so $a_1=-\alpha a_2$, again at
+most one. The other end contributes at most two by reversal.
+If neither end is used, then $a_2a_3\ne0$ and $w_1=a_2e,w_4=a_3g$
+force the $f$ coefficient of $w_2$ to vanish, allowing at most
+one ray. Thus there are at most $1+2+2+1=6$ further rays in
+this final case. Including the four basis rays proves the bound
+of ten and completes the proof of Theorem~\ref{thm:affine-four}.
+\hfill$\square$
+
+\section{All projections of the complex projective plane}\label{sec:cp}
+In this section let $V$ be the eight-dimensional real space of traceless Hermitian
+$3\times3$ matrices with inner product $\tr(AB)$. Write
+\[
+ \mathcal P=\{P=uu^*:u\in\C^3,\ \|u\|=1\},\qquad
+ C=\{P-I/3:P\in\mathcal P\}.
+\]
+
+\begin{theorem}\label{thm:all}
+For every $d$-dimensional subspace $W\subseteq V$ with $2\le d\le8$,
+the orthogonal projection $X=\pi_W(C)$ has affine dimension $d$,
+diameter $\sqrt2$ and
+\[
+ d\le b(X)\le d+1 .
+\]
+For $2\le d\le5$, both values occur and $b(X)=d$ on an open
+dense set of full measure in the Grassmannian. For $6\le d\le8$
+one always has $b(X)=d+1$. Projection onto any line gives
+Borsuk number two.
+\end{theorem}
+
+The cases $d=6,7,8$ are Theorems~\ref{thm:complex-two}, \ref{thm:complex} and~\ref{thm:li}.
+We treat $2\le d\le5$ together. The main cases are projections
+to dimensions four and five. We use the following consequence of
+Corollary~\ref{cor:independent}. If $Y\subset\R^d$ is compact and
+semialgebraic of diameter at most $D$, $F\subseteq Y$ is closed,
+and every point in $Y\setminus F$ has at most two neighbors
+at distance $D$ in $Y$, then
+\begin{equation}\label{eq:reduce}
+ b_D(Y)\le\max\{d+1,b_D(F)\}.
+\end{equation}
+Indeed, any two distinct incident diameter vectors are linearly
+independent, since opposite vectors would give a distance $2D$.
+
+\paragraph{Diameter pairs.}
+Put $U=W^\perp$ in $V$ and write $\pi,H$ for the projections onto
+$W,U$, extended to vanish on scalar matrices. The set $C$ affinely
+spans $V$, since a traceless Hermitian form constant on the unit
+sphere is zero. We have
+\[
+ \|\pi(P)-\pi(Q)\|^2
+ =2-2\tr(PQ)-\|H(P)-H(Q)\|^2 .
+\]
+For $d\ge2$ the determinant, being odd on the connected unit sphere
+of $W$, vanishes somewhere there. A nonzero singular traceless
+Hermitian matrix of order three has eigenvalues $t,0,-t$ with $t>0$.
+Thus $W$ contains a difference $P-Q$ of orthogonal projectors in
+$\mathcal P$, giving diameter $D=\sqrt2$.
+A pair attains $D$ precisely when $PQ=0$ and $H(P)=H(Q)$.
+Each endpoint has a unique lift to $\mathcal P$. Indeed, fixing a
+lift of its neighbor forces the same $H$-value on every lift of
+the endpoint, which already has its $\pi$-value fixed.
+
+\paragraph{Reducing the neighbors.}
+Identify each $P$ with its complex line when writing $P^\perp$.
+For a Hermitian matrix $A$ let $L_P(A)$ be the traceless part of its
+compression to $P^\perp$, extended by zero on $P$. Thus
+\[
+ L_P(A)=(I-P)A(I-P)-\tfrac12\tr((I-P)A)(I-P).
+\]
+Call $P$ exceptional if $\dim_{\R} L_P(U)\le1$, and let $F$ consist
+of diameter endpoints in $X$ whose lift is exceptional. The rank
+condition is closed since it is expressed by vanishing minors.
+Both $X$ and $F$ are compact semialgebraic sets by the projection
+theorem for semialgebraic sets \cite[Theorem 2.2.1]{BCR}. For $F$,
+one projects the compact set of pairs $(P,Q)$ satisfying the rank
+condition on $P$, $PQ=0$ and $H(P)=H(Q)$.
+
+Each endpoint $\pi(P)$ outside $F$ has at most two neighbors.
+Indeed the projectors $Q$ on $P^\perp$ form a sphere in a real
+affine three-space. Subtracting $(I-P)/2$ gives all traceless
+Hermitian matrices on the plane of norm $1/\sqrt2$, as seen from
+their two eigenvalues. The equations $\tr(AQ)=\tr(AP)$ for $A\in U$
+cut this sphere by affine equations whose normals span $L_P(U)$.
+Two independent equations leave at most two points.
+Consequently \eqref{eq:reduce} applies to $X,F$.
+
+\paragraph{A multiple lower bound.}
+Let $b_s(X)$ be the least number of indexed sets of diameter below
+$\diam X$ covering each point at least $s$ times, repetitions allowed.
+For $s\ge1$ and every $W$ of dimension $d\ge2$ we have
+\begin{equation}\label{eq:cp-multi}
+ b_s(X)\ge 2s+d-2 .
+\end{equation}
+Indeed, take a compact $s$-fold cover by taking closures of any such
+cover and pad with empty sets if necessary to obtain at least $d-2$
+members. Let $f_i$ be distance to the $i$-th set in $W$, with
+$f_i=1$ for an empty set. For a unit $A\in W$ put
+\[
+ P_\pm(A)=A^2\pm A/\sqrt2 .
+\]
+By Borsuk--Ulam, the continuous odd map from $S^{d-1}$ to $\R^{d-1}$
+with coordinates $\det A$ and
+\[
+ f_i\bigl(\pi(P_+(A))\bigr)-f_i\bigl(\pi(P_-(A))\bigr),
+ \qquad 1\le i\le d-2 ,
+\]
+has a zero. At that zero the eigenvalues are $1/\sqrt2,0,-1/\sqrt2$,
+so $P_\pm(A)$ are the two extreme spectral projectors and their
+images form a diameter pair. Neither endpoint can belong to any
+of the first $d-2$ sets, since equal distance zero would put both
+there. Thus at least $2s$ further sets are required, proving
+\eqref{eq:cp-multi}. If the determinant vanishes identically on $W$,
+omit that coordinate and use $d-1$ distances to get
+$b_s(X)\ge 2s+d-1$.
+
+\begin{lemma}\label{lem:triple}
+Suppose $2\le d\le5$. If some point of $F$ has three distinct
+neighbors in $F$, then $d=5$ and in a unitary basis $W$ is the
+space of all traceless real symmetric matrices.
+\end{lemma}
+\begin{proof}
+Write $P=uu^*$ for the lift of the common endpoint, and
+$Q_i$ for those of its three neighbors. Write $R_i=I-P-Q_i$.
+For each $A\in U$ the diagonal in the three lines $P,Q_i,R_i$
+is $(a,a,-2a)$ with $a=\tr(AP)$ independent of $i$.
+
+First, $a$ vanishes identically on $U$. Otherwise, for $A$ in
+the kernel of this functional both $L_P(A)$ and $L_{Q_i}(A)$
+vanish. In fact, each image space has dimension at most one and
+contains a matrix with nonzero diagonal, while these compressions
+have zero diagonal. Thus the only possible nonzero entries of $A$
+are between $P$ and $Q_i$. This for two distinct $Q_i$ forces
+$A=0$, contradicting $\dim U=8-d\ge3$.
+
+For each $i$ choose a unit vector $r_i$ in $R_i$. The values
+$u^*Ar_i$, as $A$ varies in $U$, span at most a real line in
+$\C$ by exceptionality of $Q_i$. Consider the real vector space
+of complex linear functionals on $P^\perp$ given by
+\[
+ \mathcal L=\{z\mapsto u^*Az:A\in U\}.
+\]
+Evaluation at $r_1,r_2$ is injective on $\mathcal L$, so its real
+dimension is at most two. Each $A$ is determined by this functional
+and $L_P(A)$ since $a=0$. Thus
+\[
+ 3\le\dim U\le\dim_{\R}\mathcal L+\dim_{\R} L_P(U)\le2+1 .
+\]
+Equality holds throughout, giving $d=5$.
+
+Choose a nonzero $B$ spanning $L_P(U)$. In an orthonormal basis
+of $P^\perp$ it is purely imaginary. Indeed if $f,g$ are unit
+eigenvectors for the opposite eigenvalues, use
+$(f+g)/\sqrt2$ and $i(f-g)/\sqrt2$. Its null rays, meaning those
+with $z^*Bz=0$, are exactly the rays with real representatives,
+since the equation is $\operatorname{Im}(\overline z_1z_2)=0$.
+All $R_i$ are null rays because $\tr(AR_i)=-2a=0$.
+Choose the $r_i$ real in this basis. Then $r_3=c_1r_1+c_2r_2$
+with both coefficients real and nonzero.
+
+The evaluation map on $r_1,r_2$ identifies $\mathcal L$ with
+the full product of two real lines $\ell_1,\ell_2\subset\C$ by
+the dimension equality. Its values at $r_3$ therefore fill
+$c_1\ell_1+c_2\ell_2$, which has dimension at most one.
+Hence $\ell_1=\ell_2$. Changing the phase of $u$ makes this
+line purely imaginary. All entries of $A\in U$ in the resulting
+basis are now purely imaginary. The space of such Hermitian
+matrices has real dimension three, so it equals $U$. Its orthogonal
+complement in $V$ is precisely the claimed real space.
+\end{proof}
+
+\paragraph{The upper bound.}
+If no point of $F$ has three neighbors in $F$, apply
+\eqref{eq:reduce} to $F,\varnothing$ and then to $X,F$ to get
+$b_D(X)\le d+1$. In the remaining case of Lemma~\ref{lem:triple},
+every diameter difference $P-Q$ is a real symmetric matrix,
+and $P,Q$ project onto its simple positive and negative eigenlines.
+They are therefore real. All diameter endpoints lie in the
+centered real projector set, which admits six strict pieces by
+Theorem~\ref{thm:realplane}. Apply \eqref{eq:reduce} to $X$ with
+this real set in place of $F$ to obtain $b_D(X)\le6=d+1$.
+Finally any projection onto a line is covered by the two halves
+of its enclosing interval, each of strictly smaller diameter.
+
+\paragraph{A typical projection.}
+We now prove $b(X)=d$ for almost every $W$ with $2\le d\le5$.
+Use smooth volume on the real Grassmannian $G$ of $d$-planes
+in $V$. Put $c=8-d$, so $\dim G=dc$. For $k=1,2,3$ consider the
+incidence space of
+\[
+ (P,Q_1,\ldots,Q_k,W),\qquad P,Q_i\in\mathcal P,\quad
+ PQ_i=0,\quad Q_i\ne Q_j\ (i\ne j),\quad P-Q_i\in W.
+\]
+The $k$ differences are real linearly independent. A relation
+among them has coefficients summing to zero by pairing with $P$.
+It would therefore give an affine dependence among at most three
+distinct points on the sphere of projectors in $P^\perp$, which
+is impossible.
+
+For $k>d$ the incidence space is empty. Otherwise it is a smooth
+manifold of dimension
+\[
+ 4+2k+(d-k)c .
+\]
+Indeed $P$ ranges over a complex projective plane, and each $Q_i$
+over a complex projective line, subject only to the open condition
+of distinctness. After that choice $W$ contains the span of the
+$k$ differences, so the remaining choice is a $(d-k)$-plane in
+an $(8-k)$-space. Local orthonormal frames obtained by Gram--Schmidt
+give these product charts, with the Grassmannian coordinates
+given by graphs of linear maps.
+
+By Sard's theorem \cite{Sard} applied to projection onto $G$, almost
+every $W$ is a regular value for all three maps. The dimensions of
+the nonempty fibers for $k=1,2,3$ are therefore respectively
+\[
+ 6-c=d-2,\qquad 8-2c=2d-8,\qquad 10-3c=3d-14 .
+\]
+Negative dimension means that the fiber is empty.
+In particular the third fiber has dimension at most one. If three
+distinct neighbors occurred at any $P$, the affine equations on
+the sphere in $P^\perp$ would cut out at least a circle. By varying
+the three $Q_i$ independently in disjoint arcs we would obtain a
+three-dimensional submanifold of the fiber. Thus every point
+has at most two neighbors.
+
+The ordered tuples of $k$ distinct neighbors of a common point
+in $X$ are exactly the images of the corresponding fibers under
+$(P,Q_1,\ldots,Q_k,W)\mapsto(\pi(Q_1),\ldots,\pi(Q_k))$,
+by uniqueness of the lifts. They are covered by countably many
+Lipschitz images of bounded parameter sets of the indicated
+dimensions, by restricting smooth charts to compact coordinate
+cubes. Theorem~\ref{thm:strata}, with empty exceptional set, bounds
+$b_s(X)$ by the largest of $s$ and $(k+1)s$ plus the parameter
+dimension for each nonempty family of $k$-tuples. Hence
+\[
+ b_s(X)\le
+ \begin{cases}
+ 2s+d-2,&d=2,3,\\
+ \max\{2s+d-2,3s+2d-8\},&d=4,5.
+ \end{cases}
+\]
+Taking $s=1$ gives $b(X)\le d$. Together with \eqref{eq:cp-multi}
+this proves the generic equality. The locus $b(X)=d$ is open.
+Indeed a compact strict cover by $d$ pieces pulls back to a compact
+cover of $C$ whose images still have diameter below $\sqrt2$ for
+all nearby projections, by uniform continuity. Full measure implies
+density.
+
+\paragraph{Sharpness of the upper bound.}
+For $d=2,3$ take any $d$-plane in the space of traceless Hermitian
+matrices supported on a fixed complex two-plane. Their determinants
+vanish, so the strengthened form of \eqref{eq:cp-multi} gives
+$b(X)\ge d+1$. For $d=4,5$ take any $d$-plane in the traceless
+real symmetric space. Projection onto $W$ first projects onto
+that real space and then onto $W$. In particular $X$ contains
+the projection of the real projector set. By Theorem~\ref{thm:realplane} this subset has the same diameter and requires $d+1$
+parts. This completes the proof of Theorem~\ref{thm:all}.
+\hfill$\square$
+
+\paragraph{Linear contractions.}
+The following observation applies to arbitrary compact sets.
+Let $T$ be a linear contraction on a finite-dimensional Euclidean
+domain, possibly with a different Euclidean target. Its subspace
+of equality is
+\[
+ W=\{v:\|Tv\|=\|v\|\}=\ker(I-T^*T),
+\]
+where the second equality uses positive semidefiniteness.
+If $Z$ is compact with positive diameter and
+$\diam\pi_W(Z)=\diam Z$, then
+\[
+ \diam T(Z)=\diam Z,\qquad b(T(Z))=b(\pi_W(Z)).
+\]
+Indeed, for either image, a pair of original points retains the
+original diameter exactly when it is a diameter pair of $Z$ with
+difference in $W$. Pull any strict cover of either image back to
+$Z$, take closures there and send the pieces to the other image.
+The closures preserve the strict bounds in the first image by
+continuity. In the second image the pieces are compact and contain
+no diameter pair. This gives both inequalities and preserves any
+prescribed covering multiplicity.
+
+\begin{corollary}
+For every linear contraction $T$ on $V$ with equality subspace $W$
+of dimension $2\le d\le8$, the image $T(C)$ has diameter $\sqrt2$
+and $b(T(C))=b(\pi_W(C))\le d+1$, with equality in the bound for
+$6\le d\le8$.
+\end{corollary}
+
+\section{Arbitrary affine images of the complex projective plane}
+\label{sec:affine-cp}
+
+Keep $V,\mathcal P,C$ from Section~\ref{sec:cp}.
+The following extension uses the upper bound in Theorem~\ref{thm:all}
+on a subspace determined by the diameter after applying the map.
+
+\begin{theorem}\label{thm:affine-cp}
+Let $X$ be any affine image of $C$ of positive affine dimension $d$.
+Then $b(X)\le d+1$, and this is sharp for every $1\le d\le8$.
+If the linear part $T$ of the map satisfies
+$\diam X<\sqrt2\,\|T\|_{\rm op}$, then also $b(X)\le6$.
+\end{theorem}
+
+\begin{proof}
+Discard a translation and write $x(P)=T(P-I/3)$, $X=T(C)$.
+Here $d=\operatorname{rank}T$ since $C$ affinely spans $V$.
+Put
+\[
+ D=\diam X,\qquad \delta=D^2/2,\qquad
+ F=\delta I_V-T^*T,\qquad K=\ker F.
+\]
+Every nonzero singular matrix in $V$ is a nonzero multiple of
+$P-Q$ for orthogonal $P,Q\in\mathcal P$, by the spectral theorem.
+Consequently
+\begin{equation}\label{eq:singular-positive}
+ \langle Z,FZ\rangle\ge0\qquad (Z\in V,\ \det Z=0).
+\end{equation}
+The operator $F$ itself may have a negative eigenvalue.
+
+\paragraph{A scalar on each oriented diameter pair.}
+Suppose $x=x(P)$ and $y=x(Q)$ are at distance $D$.
+The functional $z\mapsto\langle x-y,z\rangle$ on $X$ attains
+its maximum at $x$ and its minimum at $y$, by Cauchy--Schwarz
+and the diameter bound. Thus $P,Q$ project onto a top and a bottom
+eigenline of $A=T^*(x-y)$, respectively. The difference of the
+two extreme eigenvalues is $D^2>0$, so $PQ=0$.
+Writing $Z=P-Q$, we obtain
+\begin{equation}\label{eq:pair-scalar}
+ FZ=\lambda(x,y)(P+Q-2I/3),\qquad
+ \lambda(x,y)=3\bigl(\delta-\lambda_{\max}(A)\bigr).
+\end{equation}
+Indeed $FZ=\delta Z-A$ is traceless and has the same eigenvalue
+on the two lines. In particular $\lambda$ is continuous on oriented
+diameter pairs, independent of the lifts and changes sign on reversal.
+
+Suppose now that $x$ has two distinct neighbors $y=x(Q)$ and
+$y'=x(Q')$. Use the same lift $P$ of $x$ for both. Pairing
+\eqref{eq:pair-scalar} with $P-Q'$ and using self-adjointness
+of $F$ gives
+\[
+ \lambda(x,y)(1-\tr(QQ'))=\lambda(x,y')(1-\tr(QQ')).
+\]
+The factor is positive. Subtracting the two vector equations gives
+$F(Q-Q')=-\lambda(x,y)(Q-Q')$.
+Since $Q-Q'$ is singular, \eqref{eq:singular-positive} yields
+$\lambda(x,y)\le0$.
+
+Let $E$ be the closure in $X$ of points with at least two neighbors.
+The sign inequality holds for every edge starting in $E$.
+Indeed, if such a point has just one neighbor, take a sequence
+of points with at least two neighbors converging to it and choose
+one neighbor of each. Any subsequential limit of the chosen neighbors
+must be that unique neighbor, so continuity gives the inequality.
+Reversal now forces $\lambda(x,y)=0$ for every diameter pair
+in $E$. In particular
+\begin{equation}\label{eq:branch-kernel}
+ x(P),x(Q)\in E,\quad \|x(P)-x(Q)\|=D
+ \quad\Longrightarrow\quad PQ=0,\quad P-Q\in K .
+\end{equation}
+
+\paragraph{Covering the closed subset.}
+If $E$ contains no diameter pair then $b_D(E)\le1$.
+Otherwise, let $W\subseteq K$ be any linear subspace containing
+all the differences in \eqref{eq:branch-kernel}, for example $K$
+itself. Then $\pi_W(C)$ has diameter $\sqrt2$.
+Pull back a compact strict cover of this projection to $C$,
+intersect with $T^{-1}(E)$ and apply $T$. The resulting compact
+pieces cover $E$ and contain no diameter pair by
+\eqref{eq:branch-kernel}. Thus Theorem~\ref{thm:all} yields
+\[
+ b_D(E)\le b(\pi_W(C))\le 1+\dim W\le1+d ,
+\]
+since $T^*T$ equals $\delta I_V$ on $K$ and $\delta>0$.
+Theorem~\ref{thm:branch} proves $b(X)\le d+1$.
+Sharpness follows from the orthogonal examples in
+Theorem~\ref{thm:all}.
+
+\paragraph{When the operator norm bound is strict.}
+Suppose $D<\sqrt2\,\|T\|_{\rm op}$, so some $B\in V$ satisfies
+$\langle B,FB\rangle<0$. We claim that
+\[
+ W_0=\{Z\in K:\det Z=0\}
+\]
+is a linear subspace. At a nonzero $Z\in W_0$ the determinant
+hypersurface in $V$ is smooth. Indeed the derivative of the
+determinant in the direction $H$ is a nonzero multiple of
+$\tr(RH)$, where $R$ projects onto the kernel line of $Z$,
+as is seen in an eigenbasis. By \eqref{eq:singular-positive}
+the form $\langle H,FH\rangle$ is nonnegative on the tangent space.
+To see this, substitute a smooth curve $Z+tH+O(t^2)$ on the
+hypersurface and use $FZ=0$. Every element of $K$ is tangent,
+since otherwise adding a multiple of that element to $B$ would
+give a tangent vector with negative value. For any nonzero
+$Z,Z'\in W_0$ the cubic $\det(sZ+tZ')$ therefore has both pure
+coefficients and both mixed coefficients zero, by the derivatives
+at $Z$ and $Z'$. This proves the claim.
+
+Every all-singular linear subspace of $V$ has dimension at most
+four. For a nonzero such subspace choose a unitary basis and scale
+a member to $Z=\operatorname{diag}(1,-1,0)$. For every other member
+$H$, the coefficients of $t$ and $t^2$ in $\det(Z+tH)$ show that
+\[
+ H=\begin{pmatrix}M&v\\v^*&0\end{pmatrix},\qquad
+ \tr M=0,\qquad |v_1|=|v_2|.
+\]
+The image of $H\mapsto v$ has real dimension at most two, since
+the first complex coordinate determines the second on this linear
+image. Its kernel has dimension at most three. If a nonzero $v$
+occurs, fix such an $H$. For any kernel member with top block $N$,
+the identity
+$\det\left(\begin{smallmatrix}M+tN&v\\v^*&0\end{smallmatrix}\right)
+=v^*(M+tN)v=0$ gives $v^*Nv=0$. This is a nontrivial real
+linear constraint on traceless Hermitian $N$ of order two,
+so the kernel has dimension at most two in this case.
+
+Taking $W=W_0$ above now gives $b_D(E)\le5$. Outside $E$ the degree
+is at most one. The set of possible single neighbors lies in $X$,
+which admits four parameters by the usual affine charts on
+$\C P^2$, restricted to countably many compact cubes and composed
+with $x$. Theorem~\ref{thm:strata} gives $b(X)\le6$.
+\end{proof}
+
+\begin{corollary}\label{cor:affine-cp-equality}
+For $6\le d\le8$ an affine image as in Theorem~\ref{thm:affine-cp}
+has $b(X)=d+1$ if and only if all nonzero singular values of $T$
+are equal.
+\end{corollary}
+\begin{proof}
+If $b(X)=d+1$ then $D=\sqrt2\,\|T\|_{\rm op}$.
+Thus $T/\|T\|_{\rm op}$ is a contraction with equality space
+$K$ as above, and a diameter pair gives a difference $P-Q\in K$
+of orthogonal projectors. By the contraction argument of
+Section~\ref{sec:cp} and Theorem~\ref{thm:all},
+$d+1=b(\pi_K(C))\le\dim K+1$, forcing $\dim K=d$.
+Conversely, if all nonzero singular values agree then $T$ is
+orthogonal projection onto a $d$-plane followed by a similarity
+onto its image, and Theorem~\ref{thm:all} gives equality.
+\end{proof}
+
+\section{Multiple covers of projector images}\label{sec:projector-multiple}
+
+Recall that $b_s(Y)=b_{s,\diam Y}(Y)$ for a set of positive diameter.
+For images of projectors there are two lower bounds. One counts
+mutually orthogonal lines, and the other uses the dimension of the
+subspace on which the map preserves lengths.
+
+\begin{proposition}\label{prop:projector-multiple}
+In the notation and under the hypotheses of
+Proposition~\ref{prop:trace-general}, for every integer $s\ge1$,
+\[
+ b_s(Y)\ge\max\{ks,2s+m-1\}.
+\]
+If $T$ strictly shortens each nonzero vector in $W^\perp$, then
+$b_s(Y)$ equals the corresponding number for orthogonal projection
+onto $W$.
+\end{proposition}
+\begin{proof}
+Start with $I/k$ and use the decomposition at fixed $H$-value in
+Proposition~\ref{prop:trace-general}. Choose one projector $P$
+in the decomposition and repeat with $(I-P)/(k-1)$. At each step
+normalize the projection onto the remaining orthogonal complement.
+Its $H$-value is still zero, and all terms of its decomposition
+are supported on its range. This gives $k$ orthogonal rays with
+projectors of zero $H$-value. Their images have all distances
+$\sqrt2$, requiring $ks$ labels.
+
+For the dimension bound we adapt the Borsuk--Ulam argument of
+Hujter and L\'angi \cite[Theorem 4]{HL} to the spectral mixtures
+in Section~\ref{sec:trace}. Suppose $n=2s+m-2$ labels suffice.
+Assign each ray exactly $s$ distinct labels covering its image.
+In the two mixtures at $A\in S^{m-1}\subset W$, let
+$p_i^\pm(A)$ be the probabilities that a sampled ray carries label
+$i$. These are continuous, interchange at antipodes and each
+list sums to $s$. As the net radius tends to zero,
+\[
+ \sup_A p_i^+(A)p_i^-(A)\longrightarrow0 .
+\]
+Indeed, for independent draws the product is the probability of
+sharing label $i$. On this event the squared distance deficit from
+$2$ is bounded below by the uniform strict gap of the finite cover,
+whereas its expectation tends uniformly to zero by the proof of
+Proposition~\ref{prop:trace-general}.
+
+For each net take a common zero of the first $m-1$ differences
+$p_i^+-p_i^-$ by Borsuk--Ulam, with no conditions if $m=1$.
+Pass to a subsequential limit of the two probability lists.
+Each still sums to $s$, and their supports are disjoint.
+The first $m-1$ entries agree and thus vanish in both lists.
+The remaining $2s-1$ positions cannot accommodate two disjoint
+lists of total mass $2s$ with entries at most one.
+The last assertion follows from the contraction argument of
+Section~\ref{sec:cp}.
+\end{proof}
+
+In particular, in Corollary~\ref{cor:complex-body} we have
+\[
+ b_s(C)=b_s(S)=b_s(K)\ge\max\{3s,2s+d-1\}.
+\]
+Indeed the closure of the points of $K$ with at least two diameter
+neighbors lies in $C$. Apply Theorem~\ref{thm:branch} to $K$
+and use the lower bound on $C$.
+
+\begin{corollary}\label{cor:affine-cp-multiple}
+In Theorem~\ref{thm:affine-cp}, suppose
+$D=\diam X<\sqrt2\,\|T\|_{\rm op}$. With
+$r=\dim W_0\le\min\{4,d-1\}$ as in its proof, we have
+\[
+ 2s+\max\{0,r-1\}\le b_s(X)\le 2s+r.
+\]
+In particular $b_s(X)/s$ tends to two.
+\end{corollary}
+\begin{proof}
+Use the notation of the proof of Theorem~\ref{thm:affine-cp},
+translating $X$ so that $x(P)=T(P-I/3)$.
+A diameter pair requires $2s$ labels. If $r\ge1$, each unit
+$Z\in W_0$ has eigenvalues $1/\sqrt2,0,-1/\sqrt2$.
+The continuous map $Z\mapsto x(Z^2+Z/\sqrt2)$ takes opposite
+points of this sphere to a diameter pair, since the two projectors
+differ by $\sqrt2 Z$. Pulling back a compact strict $s$-fold
+cover gives a compact $s$-fold cover of $S^{r-1}$ with no antipodal
+pair in a class. Such a cover requires at least $2s+r-1$ labels
+by the distance-function argument of Section~\ref{sec:cp}, using
+$r-1$ distances and omitting the determinant coordinate.
+
+Let $U$ be the compact set of diameter endpoints in $X$.
+By the argument following \eqref{eq:pair-scalar},
+$\lambda(x,y)$ depends only on $x$ for $x\in U$ and $y$ a neighbor.
+The resulting $\lambda(x)$ is continuous since projection from
+the compact space of oriented diameter pairs onto $U$ is a quotient
+map. Define
+\[
+ g(x(P))=\pi_{W_0}(P-I/3)=\delta^{-1}\pi_{W_0}T^*x(P).
+\]
+The identity follows from $T^*T=\delta I_V$ on $W_0$.
+If $x(P),x(Q)$ are neighbors with $\lambda(x(P))\ne0$,
+then \eqref{eq:pair-scalar} gives $P+Q-2I/3\perp W_0$.
+If $\lambda(x(P))=0$ then $P-Q\in W_0$, so the two projections
+under $g$ are at distance $\sqrt2$. They are antipodes since
+$\|g(x)\|\le1/\sqrt2$ by the unit eigenvalue calculation above.
+Thus $x\mapsto(\lambda(x),g(x))$ is nonzero throughout $U$ and
+sends neighbors to opposite vectors. Normalize to obtain a continuous
+map to $S^r$. Theorem~\ref{thm:branch} gives $2s+r$ labels on this
+sphere, since each point has just one neighbor. Pull back the compact
+classes to $U$, thicken slightly in $X$ while preserving strict
+diameter, and add to every class the compact remainder outside
+the open thickened sets. This remainder contains no diameter endpoint.
+
+Finally, if $r=d$, then $T$ vanishes on $W_0^\perp$ by rank and
+$T^*T=\delta I_V$ on $W_0$, contradicting the strict inequality.
+Hence $r\le d-1$.
+\end{proof}
+
+The upper bound $2s+4$ occurs. For $q\in\mathbb C^3$ with
+$\|q\|=1$, the affine projector image
+\[
+ q\longmapsto
+ (2\overline q_1q_2,2\overline q_1q_3,2|q_1|^2-1)
+ \in\mathbb C^2\times\R
+\]
+is the unit sphere $S^4$. Indeed the squared norm is one, and
+the last coordinate fixes $|q_1|$, leaving every direction in the
+first four coordinates available away from the poles. The last
+coordinate alone has linear part of norm $2\sqrt{2/3}>\sqrt2$,
+so $D=2<\sqrt2\,\|T\|_{\rm op}$. The same sphere bounds used
+above give $b_s(S^4)=2s+4$.
+
+\subsection{Convex hulls}
+Every conclusion in this paper about the Borsuk number of a
+compact projector image applies unchanged to any set between the
+image and its convex hull. More generally, let $Z$ be compact of
+diameter $D>0$ in Euclidean space. Its convex hull is compact,
+with the same diameter. Every diameter endpoint of the hull is
+extreme by the ball argument and therefore belongs to $Z$.
+Take a compact strict cover of $Z$ and enlarge the pieces slightly
+in the hull, retaining the strict bounds. These cover a neighborhood
+of $Z$. The compact remainder outside the interior of their union
+contains no diameter endpoint and can be added to every piece.
+This proves the assertion by restriction. For multiple covers use
+the interior of the set covered at least $s$ times instead.
+In particular the results give partitions of the corresponding
+images of positive semidefinite matrices of trace one, by spectral
+decomposition.
+
+\appendix
+\section{Five parts in four dimensions at small and large circumradius}
+\label{sec:radii}
+
+The following computer-assisted result extends two ranges in
+Xiang's Theorems 1.1 and 1.2 \cite{XiangRadii}. For large radii
+we average the constraints before bounding their coefficients.
+For small radii we use the topology of the tangent bundle of the
+two-sphere to rule out a uniformly large set of bad phases.
+Here and throughout this appendix all terminating decimals are exact.
+
+\begin{theorem}\label{thm:radii}
+Let $X\subset\R^4$ be bounded, with diameter $D>0$ and circumradius
+$R$. Put $r=R^2/D^2$. Then $b(X)\le5$ in each of the following cases.
+\begin{enumerate}
+\item $r\ge0.36626$.
+\item Four points of the closed convex hull of $X$ have squared
+circumradius at least $0.36405D^2$.
+\item $r\le0.3092204$.
+\end{enumerate}
+In the first two cases the pieces may each have squared diameter
+at most $0.9999999D^2$.
+\end{theorem}
+
+The corresponding thresholds in \cite{XiangRadii} are $0.36635$,
+$0.3641$ and $0.30922$. The four-point hypothesis concerns the
+radius of the quadruple itself. The radius conditions alone leave
+$0.3092204<r<0.36626$ untreated. Scale to $D=1$ and take the
+closed convex hull, preserving both diameter and circumradius.
+At the end, assign overlaps in a cover to the first piece containing
+each point and restrict to the original set.
+
+\subsection{Large radii and the four-point condition}
+
+We use the contact reduction and the rational polytope test of
+\cite[Sections 2--4]{XiangRadii}. We describe the changes to their
+inputs and justify the extra inequalities.
+In the horizontal three-space $\sum_{i=1}^4 x_i=0$ sort the
+coordinates in decreasing order, permuting the four anchors along
+with them. Let $P$ be projection onto this space in $\R^4$ and put
+$X_j=P(e_1+\cdots+e_j)$, $z_j=x_j-x_{j+1}$ for $1\le j\le3$.
+Then $x=\sum_j z_jX_j$. Write $t$ for the vertical coordinate,
+$q=\|x\|^2+t^2$, and $B$ for the matrix of horizontal anchor
+columns in Xiang's polar frame. For a rectangle
+$[l,u]\times[a,b]$ in squared radius and face height,
+the average of the four unit-ball constraints with weights $w_k$
+uniform on the last $k$ indices gives
+\[
+ q+\sum_{j=1}^3 C_{kj}z_j+(a+b)t\le1-l+(b-a)L_t,
+ \qquad C_{kj}\le-2X_j^{\mathsf T}Bw_k .
+\]
+Here $k=1,2,3$ and $L_t=0.61$ bounds $|t|$ when $a<b$.
+
+\paragraph{Joint coefficient bounds.}
+In the degree-six expansion of $\sqrt2 X_j^{\mathsf T}Bw_k$
+in \cite[Section 3]{XiangRadii}, each nonconstant term uses an
+ordered product from six independent draws. The distribution
+depends on the six squared-distance deficits of the anchors.
+Each draw is an edge matrix or zero. Conditional on the count
+vector $c$ of the seven types, average over all orderings and
+denote the nonconstant sum by $P_{kj}(c)$. Write
+$U_{kj}=\max_c P_{kj}(c)$ and let $E_{kj}$ be the scalar tail
+bound there. Before downward rounding the lower coefficient is
+\[
+ -\sqrt2\bigl(X_j^{\mathsf T}w_k+U_{kj}+E_{kj}\bigr).
+\]
+For $\xi\in\{1/10,1/4,1/2\}$ use the weights
+$\xi w_1+(1-\xi)w_2$. Since both series use the same draws and
+each term is affine in the weights, conditioning gives the bound
+\[
+ U_{\xi j}=\max_c\{\xi P_{1j}(c)+(1-\xi)P_{2j}(c)\}.
+\]
+Keep the weighted sum of the two tail bounds. Therefore to the
+weighted sum of the two rounded coefficients we can add
+\[
+ 10^{-7}\left\lfloor10^7(\sqrt2)_{\rm lo}
+ \bigl(\xi U_{1j}+(1-\xi)U_{2j}-U_{\xi j}\bigr)\right\rfloor ,
+\]
+where $(\sqrt2)_{\rm lo}=10^{-10}\lfloor10^{10}\sqrt2\rfloor$.
+The bracket is nonnegative by maximizing the two summands separately.
+This proves validity of all three additional ball inequalities.
+
+\paragraph{Four anchors.}
+Let $S_*=0.36405$. Recenter at the minimum ball of the four
+points in the second hypothesis. Its squared radius $S$ is in
+$[S_*,3/8]$. Since $S>1/3$ all four are supporting contacts by
+the variance inequality of \cite[Section 2]{XiangRadii}.
+Their positive center weights are at least $1-3(1-2S_*)$,
+and $3/8-S_*<(1-3(1-2S_*))^2$. Thus the sum of the six deficits
+is below one as required in the four-anchor reduction.
+The center-weighted ball inequalities give $q\le1-S$.
+The vertical range has length at most one, so orient the vertical
+axis to give $t\ge-1/2$. Use $(l,u,a,b)=(S_*,3/8,0,0)$,
+the six averaged inequalities, and neither the fifth-contact
+constraint nor $q\le u$. Use the score coefficients
+\[
+ \theta=(0.45379091,0.44534610,0.24497089,0.00350339).
+\]
+The central class satisfies $t\ge\sum_{j=1}^3\theta_jz_j+\theta_4$.
+For the reverse inequality use the original index of a largest
+horizontal coordinate, allowing ties for the check.
+
+\paragraph{Five contacts.}
+For $r\ge0.36635$ the diameter bound $0.999983828$ in
+\cite[Theorem 1.1]{XiangRadii} suffices. On $[0.36626,0.36635]$
+a minimal system of supporting contacts has four or five members,
+since for $k$ contacts the variance inequality gives $2r\le1-1/k$.
+Four give the preceding case. For five choose the face opposite a
+contact of least weight $\mu$. The face argument in
+\cite[Section 2]{XiangRadii} still applies, since the convex quadratic
+\[
+ (1-2\mu)(3/8-0.36626)+3\mu^2/8
+\]
+is below $2/75$ at $\mu=0,1/5$. Thus the face has squared minimum
+radius $r-h^2$, where $h$ is the distance from the center to its
+affine span and $16h^2\le r$. If $h\le0.047$ then
+$r-h^2\ge0.364051>S_*$. Heights $h\ge0.152$ are impossible.
+
+For the intervening heights take rows $0$ through $51$ of Xiang's
+large-radius table, starting the numbering at zero. Replace the
+radius interval throughout by $[0.36626,0.36635]$. Bisect the
+height intervals in rows $0,1,19,26,41$ and use the score of row
+$4$ also in rows $2,3$. Keep all other scores. Here the constraints
+include the fifth ball and $q\le u$ as in \cite[Section 3]{XiangRadii}.
+
+The initial box is $0\le z_j\le1$, $|t|\le1$, with $t\ge-1/2$
+for four anchors. Indeed $q\le1-S_*<3/4$ in both cases and the
+nonnegative inner products of the $X_j$ give
+$\|x\|^2\ge z_j^2\|X_j\|^2\ge3z_j^2/4$.
+
+The rational verification in \code{tools/d4/verify.py} checks the
+scalar preconditions and coverage by these 57 closed rectangles.
+For each rectangle and for the separate four-anchor test, it bounds
+the two closed score regions by rational polytopes using supporting
+planes of the convex quadratic constraints. Rearrangement bounds the
+squared distance by reversing the sorted coordinates of one point,
+except that a common largest coordinate stays matched in a peripheral
+class. Each resulting bound is convex in either argument with the
+other fixed. The check enumerates the vertices, tests completeness
+and verifies a bound below $0.9999999$ on every vertex pair, including
+the diagonal. This proves the first two assertions.
+
+\subsection{Small radii and three phases}
+
+Use the three-phase method of Pullagurla \cite{PullRadii} in the
+form of \cite[Sections 5--6]{XiangRadii}. Translate the circumcenter
+to the origin and use $r_0=0.3092204$ as the squared radius of the
+enclosing ball. The five closed cones of a regular unit simplex
+consist of the points maximizing inner product with a specified
+vertex among the five. Each is generated by the negatives of
+the other four vertices. A bad orientation has a diameter pair
+in one cone. Xiang's localization labels such a pair by the cone
+and a division of its four generators into two unordered pairs.
+There are fifteen labels.
+
+\paragraph{Endpoint coordinates.}
+For clarity we specify the data passed to the numerical tests.
+Set $M=1/(2r_0)-1$. In a frame adapted to the label, the first
+two axes span the plane of the two pair bisectors. The two endpoint
+types have the form $tU$ and $tV$ with separate parameters, where
+\[
+\begin{aligned}
+ W&=9-30s+30s^2+15d^2+15f^2,\qquad
+ \nu^2=((2-5s)^2+15f^2)/W,\\
+ U&=(C,Z,P_1,P_2)=(3-5s,\sqrt5\,s,\sqrt{15}\,d,\sqrt{15}\,f)/\sqrt W,\\
+ V&=\mathcal JU=((-2C+\sqrt5 Z)/3,(\sqrt5 C+2Z)/3,-P_2,-P_1).
+\end{aligned}
+\]
+An endpoint is admissible if
+\[
+ 0\le s\le1/10,\quad |d|\le(1-s)/3,\quad |f|\le s,\quad
+ \nu\ge M,\quad 0\le t\le\sqrt{r_0},\quad
+ t^2+r_0+2t\sqrt{r_0}\,\nu\ge1 .
+\]
+Here $\nu$ is nonnegative. The localization proof of
+\cite[Section 5]{XiangRadii} applies at $r_0$ because
+$M^2>3/8$, $3M/2>0.92$, and
+$4-20s+40s^2-M^2(9-30s+45s^2)$ is convex and negative at
+$s=1/10,1/4$. These are the numerical conditions for the two
+leading pairs to exist and be disjoint.
+
+Write $R_q$ for rotation by $q$ in the first two axes, fixing
+the other two. For independently admissible $x=tU$ and $y=t'V'$
+put $F_{xy}(q)=\|x-R_q y\|^2$. The following finite tests use
+\[
+ h_*=0.139642,\qquad \beta_*=0.112011,\qquad
+ \delta_*=0.027631,\qquad h_*=\beta_*+\delta_* .
+\]
+\begin{enumerate}
+\item $F_{xy}(q)>1$ for $0.175\le q\le1.5$.
+\item $F_{xy}(q)>1.059$ for $0.45\le q\le1.42$.
+\item For four admissible endpoints $x_1,y_3,x_2,y_2$ of alternating
+types with $d_1\ge |d_3|$ and $\|x_2-y_2\|\ge1$, at least one of
+$F_{x_1y_3}(h_*)$, $F_{x_2y_3}(\delta_*)$,
+$F_{x_1y_2}(\beta_*)$ exceeds one.
+\end{enumerate}
+
+\paragraph{Checking the changes of parameters.}
+Set $k(q)=(2\cos q+\sqrt5\sin q)/3$, $l=k'$. Direct expansion gives
+\[
+ -\langle U,R_q V'\rangle
+ =k(CC'-ZZ')-l(CZ'+ZC')+P_1P_2'+P_2P_1'.
+\]
+For the first two tests take absolute values of $d,f,d',f'$ and
+bound the last two products below by $-|P_1P_2'|-|P_2P_1'|$.
+Admissibility and the other terms are unchanged by the sign choices.
+For the first test we use Xiang's interval calculation at the new
+radius. For the second use $k\ge0.9$, $l\le0.43$ on $[0.45,0.8]$
+and $k\ge0.836$, $l\le0.042$ on $[0.8,1.42]$. Indeed $k>0$,
+$k''=-k$ and $l$ decreases. The endpoint bounds follow by alternating
+Taylor estimates through powers ten and eleven for cosine and sine,
+using $2.23606<\sqrt5<2.23607$. These one-sided bounds suffice
+since $C\ge3\nu/2>0.92$ and $0\le Z\le0.09$ by
+$\sqrt W\ge3-5s$. Also $\nu\le2/3$ and $t\ge0.53$ since
+$0.53^2+0.31+2(0.53)(0.557)(2/3)<1$.
+
+The function $F_{xy}$ increases on $[0,0.175]$. On $[0,0.14]$
+we have $l\ge0.64$ and
+\[
+ F'_{xy}=2tt'\{l(CC'-ZZ')+k(CZ'+ZC')\}
+ \ge2(0.53)^2(0.64)(0.92^2-0.09^2)>0.30.
+\]
+If the three cross distances in the third test were at most one,
+then at the original angles their squared values would be at most
+$1-e_i$, respectively, where
+\[
+ (h_0,\delta,\beta)=(0.13962,0.02762,0.112),\qquad
+ (e_1,e_2,e_3)=10^{-8}(660,330,330).
+\]
+
+We keep the old trigonometric data in the subdivision certificate
+of \cite[Section 6]{XiangRadii}. A distance leaf now tests
+$F_{x_1y_3}(0.13962)>1-e_1$, bisecting endpoint boxes if necessary.
+At a quadratic leaf let $G_i$ for $i\le3$ be one minus the respective
+squared cross distances at the old angles, and
+$G_4=\|x_2-y_2\|^2-1$. With the stored nonnegative multipliers
+$\lambda_i$, the supposed configuration would give
+\[
+ G_4+\sum_{i=1}^3\lambda_iG_i\ge\sum_{i=1}^3\lambda_i e_i.
+\]
+The same positive semidefinite certificate bounds the left side
+above by a constant plus four separate quadratic functions of the
+endpoints, including the trigonometric error allowance. The verifier
+distributes the new allowance among the four maxima, rounds increments
+down, rechecks each bound and tests that their sum with the constant
+is strictly below the right side.
+
+The script \code{tools/d4small/verify.py} removes 31 infeasibility
+leaves and their parent splits, testing the surviving siblings on the
+full parent boxes. It moves two splits of $d_1$ from $0.0445897$
+to $0.0447000$. The check starts at the root and uses integer
+arithmetic throughout. There are 1,653 leaves in the first test,
+311 and 46,399 on the two subintervals of the second, and 178,555
+tree nodes with 29,560,414 three-dimensional leaves in the third.
+
+\paragraph{Bad phases on tangent circles.}
+Fix a label and the fourth axis of its frame. In the orthogonal
+three-space let the third axis $p$ vary on $S^2$. The first axis
+lies on the unit tangent circle at $p$ and orientation fixes the
+second. Let $E_p$ consist of the phases on this circle for which
+an admissible pair at distance one belongs, in the given frame,
+to the compact set under consideration. This enlarges the bad set.
+The incidence set of such frames is compact by projection from
+the compact frame and endpoint data.
+
+Two phases in $E_p$ cannot have circular separation in $[0.175,1.5]$.
+Indeed, compare the first-type endpoint of the earlier phase to the second-type
+endpoint of the later phase along the shorter arc. Thus separation
+below $0.175$ is an equivalence relation, since $2(0.175)<1.5$.
+Each class is compact and lies on an arc of span less than $0.175$,
+as seen by lifting about any member and comparing the extremes.
+Gaps between successive classes exceed $1.5$.
+
+Each class has measure at most $h_*$ in radians. To see this, put
+its extremes at $0,H$ and suppose $H>h_*$. Choose the first-type
+endpoint $x_1$ at zero and second-type endpoint $R_H y_3$ at $H$.
+We may arrange $d_1\ge|d_3|$ by reflecting with $\mathcal J R_{-H}$
+if necessary to exchange the extremes and types, then simultaneously
+negating the last two coordinates if needed. This uses
+$\mathcal J R_q\mathcal J=R_{-q}$. Apply each isometry to the
+entire configuration. The reflection takes an intermediate phase
+$m$ to $H-m$ and preserves arc length. In the resulting coordinates a phase
+$m\in[\beta_*,H-\delta_*]$ in the class would give endpoints
+$R_m x_2,R_m y_2$ at distance one. The three cross distances at
+angles $H,H-m,m$ are at most one, so monotonicity contradicts
+the third test. The class measure is at most
+$\beta_*+\delta_*=h_*$. There are at most four classes, and
+four leave total measure at most $2\pi-6$. Hence $|E_p|\le3h_*$.
+
+\paragraph{Matching nearby triples.}
+Call $p$ high when $|E_p|>0.365$. A high circle has exactly three
+classes, each of measure greater than $0.365-2h_*$, with each gap
+shorter than $2\pi-3-0.365$. Suppose two high points lie within
+spherical distance $0.06$ of the same point $p$. Transport their
+frames to $p$ by shortest rotations. No two phases, one from each
+transported set, can have circular separation in $[0.45,1.42]$.
+Indeed, compare endpoints of opposite types in the order of the
+shorter arc. Their original squared distance was at most one.
+The two rotations can be applied successively with total angle
+at most $0.12$. While the squared distance is at least one, the
+absolute derivative per unit angle is bounded by
+\[
+ 2\sqrt{\|x\|^2\|y\|^2-(x\cdot y)^2}
+ \le 2\sqrt{r_0^2-(1/2-r_0)^2}=\sqrt{4r_0-1}<0.49 .
+\]
+Here the moving endpoint has perpendicular velocity of norm at most
+its own norm. The final squared distance is at most
+$1+0.12(0.49)<1.059$, contradicting the second test.
+
+Every class in the first transported set has a point within $0.45$
+of the second set. Otherwise the whole class lies in one gap of
+the second set with clearance exceeding $1.42$ on each side, since
+its span is less than $0.175$. This contradicts
+\[
+ 2(1.42)+0.365-2h_*>2\pi-3-0.365 .
+\]
+A matched pair of classes has every cross separation below $0.45$
+by the forbidden interval and $0.45+2(0.175)<1.42$.
+Two classes cannot match the same one since $2(0.45)+0.175<1.5$.
+This gives a bijection.
+
+\paragraph{A cap without high points.}
+If the open caps of radius $0.06$ about high points covered $S^2$,
+take a finite subcover. Choose a unit tangent vector in each of the
+three classes at each center and transport the triple continuously
+over its cap by shortest rotation. View each oriented tangent plane
+as a complex line. The tensor product of the three vectors is a
+local unit section of its third tensor power. In an oriented
+orthonormal frame its coordinate is the product of the three complex
+coordinates. On overlaps the products differ in argument by at most
+$3(0.45)<\pi/2$ by the bijection. Weight each section by the
+positive part of $0.06$ minus distance from its center and extend
+by zero. Their sum is continuous and has positive real inner product
+with any active unit section, hence never vanishes.
+
+This is impossible. In complex stereographic charts related by
+$w=1/z$, tangent coordinates transform by $-1/z^2$. On the equator
+the third tensor power has transition $-1/z^6$. Each nonvanishing
+coordinate function would extend without zeros across its disk
+and have winding number zero, whereas their ratio has winding number
+of absolute value six.
+
+There is therefore an open cap of radius $0.06$ containing no high
+point. Its area fraction is $(1-\cos(0.06))/2>0.000899$.
+The average length of the compact phase sets satisfies
+\[
+ \operatorname{avg}_p |E_p|
+ \le(1-0.000899)3h_*+0.000899(0.365)
+ =0.418877520526<2\pi/15 .
+\]
+This holds for every fixed fourth axis. Haar averaging over frames
+and the union bound over the fifteen labels give an orientation
+with no bad label. Each of the five closed cones then meets the
+compact set in a set of diameter strictly below one. This proves
+the last assertion of Theorem~\ref{thm:radii}.
+
+\paragraph{Why the measure estimate matters.}
+For $0.3<r<1/3$ put $c=\sqrt{1-1/(4r)}$. In the bisector plane
+of one cone choose orthonormal $a,b$ with $a$ pointing to its
+simplex vertex. The two opposite pair bisectors are
+$a/\sqrt6\pm\sqrt{5/6}\,b$. Consider the triangle
+\[
+ x,y=\sqrt r(ca\pm\sqrt{1-c^2}\,b),\qquad z=-\sqrt r\,a .
+\]
+It contains zero, so its circumradius is $\sqrt r$. We have
+$\|x-y\|=1$ and $\|x-z\|^2=\|y-z\|^2=2r(1+c)<1$.
+Since $c>1/\sqrt6$, both $x$ and $y$ are positive combinations
+of $a$ and their respective bisectors, strictly inside the same
+cone. An open set of orientations thus fails for this fixed triangle.
+
+\clearpage
+\section{Numerical inputs for the chord bounds}\label{sec:inputs}
+The radius column is $10^8r$. Write $A,B$ for the integer multipliers
+of $g(M)/10^6$ defining $\alpha,R$ in Section~\ref{sec:check}.
+For ordinary partitions use $N$ and the radius in
+Table~\ref{tab:bounds}. Dimensions $40,50,62$ require no multipliers.
+For the limiting column use $r=0$ and the last two entries below.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$d$&$A$&$B$&$A$ (limit)&$B$ (limit)\\
+\midrule
+14&397057&862273&362404&813971\\
+15&397492&867500&365738&819548\\
+16&399470&874444&369239&825294\\
+17&401481&880838&372700&830851\\
+18&404111&887718&376295&836563\\
+19&406783&894270&379918&842270\\
+20&409443&900492&383425&847727\\
+21&412037&906347&387461&854103\\
+22&415542&913430&390839&859279\\
+23&417962&918591&394865&865595\\
+24&421407&925256&398024&870403\\
+25&424823&931756&&\\
+26&428182&938053&&\\
+27&431455&944115&&\\
+28&434619&949934&&\\
+29&437648&955440&&\\
+30&442409&963799&&\\
+31&445216&968823&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The next five blocks give the remaining inputs for
+Table~\ref{tab:apps}. The last column counts individual directions
+for multiple covers and antipodal pairs for illumination.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+\multicolumn{5}{c}{Two-fold covers}\\
+$d$&$10^8r$&$A$&$B$&Trials\\
+\midrule
+14&1713936&392621&855232&1766\\
+15&1579097&394798&862916&2371\\
+16&1429773&396430&868919&3160\\
+17&1356772&399269&876549&4182\\
+18&1264979&402081&883561&5504\\
+19&1183324&404915&890261&7208\\
+20&1110593&407719&896611&9396\\
+21&1045175&410439&902587&12199\\
+22&986979&414069&909843&15776\\
+23&933472&416589&915117&20344\\
+24&884763&420116&921896&26157\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}{rrrrr}
+\toprule
+\multicolumn{5}{c}{Three-fold covers}\\
+$d$&$10^8r$&$A$&$B$&Trials\\
+\midrule
+14&1579359&390129&851391&1948\\
+15&1460554&392544&859162&2600\\
+16&1359804&395067&866490&3442\\
+17&1267170&397477&873130&4536\\
+18&1184887&400437&880254&5947\\
+19&1111493&403400&887048&7759\\
+20&1045513&406312&893492&10082\\
+21&986128&409132&899553&13051\\
+22&932414&412454&906264&16838\\
+23&883629&415430&912220&21658\\
+24&839123&419027&919083&27781\\
+\bottomrule
+\end{tabular}\par\medskip
+\begin{tabular}{rrrrr}
+\toprule
+\multicolumn{5}{c}{Ten-fold covers}\\
+$d$&$10^8r$&$A$&$B$&Trials\\
+\midrule
+14&1162115&382566&840242&2909\\
+15&1087324&385187&847345&3812\\
+16&1020176&388089&854481&4970\\
+17&960370&391448&862019&6451\\
+18&906432&394180&868220&8339\\
+19&857603&397415&875015&10743\\
+20&813203&401220&882565&13795\\
+21&772809&404473&889016&17664\\
+22&735887&407426&894845&22561\\
+23&701953&411256&902011&28747\\
+24&671114&415064&909057&36552\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}{rrrrr}
+\toprule
+\multicolumn{5}{c}{100-fold covers}\\
+$d$&$10^8r$&$A$&$B$&Trials\\
+\midrule
+14&492984&370616&823977&10611\\
+15&468697&374125&831009&13458\\
+16&446667&377541&837608&17021\\
+17&426528&380815&843759&21475\\
+18&408434&384493&850483&27031\\
+19&391495&388091&856942&33964\\
+20&375893&391863&863613&42601\\
+21&361476&394920&868961&53351\\
+22&348115&399012&876042&66720\\
+23&335707&402057&881277&83332\\
+24&324150&405978&887976&103959\\
+\bottomrule
+\end{tabular}\par\medskip
+\begin{tabular}{rrrrr}
+\toprule
+\multicolumn{5}{c}{Illumination}\\
+$d$&$10^8r$&$A$&$B$&Trials\\
+\midrule
+14&2149562&393167&798526&1369\\
+15&1960054&394333&806091&1856\\
+16&1797864&396206&813818&2493\\
+17&1657707&398291&821140&3325\\
+18&1535559&400094&827441&4404\\
+19&1428306&402764&834616&5801\\
+20&1333499&405019&840741&7603\\
+21&1249189&408157&847956&9920\\
+22&1173802&410326&853360&12890\\
+23&1106060&413471&860097&16690\\
+24&1044910&416612&866655&21540\\
+\bottomrule
+\end{tabular}\par\medskip
+\end{center}
 
 \section*{Verification and provenance}
+\addcontentsline{toc}{section}{Verification and provenance}
 The Lean development accompanying this article proves
 Theorem~\ref{thm:axis} and Theorem~\ref{thm:main} for all the stated
 dimensions. It imports Chen's formal proof of
@@ -3698,21 +5960,27 @@ positive diameter in Euclidean space of dimension $k+3$, with $k\ge6$,
 it gives pairwise disjoint sets with the required union and strict
 diameter bounds. Empty parts are allowed. The axiom check reports only
 \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
-The other results, including the omitted axis, the block constructions,
-the estimates for diameter chords and the results in
-Sections~\ref{sec:finite}--\ref{sec:strata}, have
-proofs in the text. Separate Python programs check the generator
-products in Section~\ref{sec:omit} and the numerical calculations for
-all three tables by exact arithmetic. They also reproduce the graph
-enumeration for Theorem~\ref{thm:four}. The projector proofs require
-no computer calculation. These computations do not
-formalize the geometric or analytic proofs. The files and instructions
-are at
+The Lean file \code{BorsukParity/Middle.lean} also checks the two
+distance inequalities for the middle of three chords and the
+uniqueness conclusion in Section~\ref{sec:drop}.
+
+The remaining theorems are not formalized. Python checks the
+generator products in Section~\ref{sec:omit}, the arithmetic of all
+three tables and the graph enumeration in Theorem~\ref{thm:four}.
+The projector results need no computation. A symbolic check of the
+matrix example in Section~\ref{sec:drop} is included. The two radius
+tests in Appendix~\ref{sec:radii} use exact certificates, with the
+small-radius check also requiring a C compiler.
+The files and instructions are at
 \url{https://github.com/sashakolpakov/borsuk-parity}.
 
 OpenAI Codex was used for finding the constructions, developing and
 checking proofs, preparing the Lean code and writing the manuscript.
+This work is distributed under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
 
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 \bibitem{Chen} Chen Zhisui.
 \href{https://hexagonmath.org/abs/2612.05638v1}{Upper Bounds for the
@@ -3788,5 +6056,26 @@ Lusternik and Schnirelmann}. Topology \textbf{35} (1996), 1051--1056.
 \bibitem{HL} Mih\'aly Hujter and Zsolt L\'angi.
 \href{https://arxiv.org/abs/1206.0892}{On the multiple Borsuk numbers of sets}.
 Israel Journal of Mathematics \textbf{199} (2014).
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy.
+\emph{Real Algebraic Geometry}. Ergebnisse der Mathematik und ihrer
+Grenzgebiete (3), vol.~36, Springer, 1998.
+\bibitem{Grunbaum} B. Gr\"unbaum.
+\href{https://doi.org/10.1017/S0305004100032849}{A simple proof of
+Borsuk's conjecture in three dimensions}. Proc. Cambridge Philos.
+Soc. \textbf{53} (1957), 776--778.
+\bibitem{Sard} A. Sard. The measure of the critical values of
+differentiable maps. \emph{Bulletin of the American Mathematical
+Society} \textbf{48} (1942), 883--890.
+\bibitem{XiangRadii} Chucheng Xiang.
+\href{https://zenodo.org/records/25246007/files/paper.pdf}{Five-part Borsuk partitions in four dimensions at small and large circumradius}.
+\href{https://zenodo.org/records/25246007}{Zenodo 25246007}, version 1.0.0 (2026).
+\bibitem{PullRadii} Aditya Reddy Pullagurla.
+\href{https://doi.org/10.5281/zenodo.24829824}{Five-part Borsuk partitions in $\R^4$ for squared circumradius $\le773/2500$, and further five-part criteria (computer-assisted)}.
+Zenodo 24829824 (2026).
+
+\bibitem{Transport} \href{https://prymak.net/aiomn/2610-02v1.pdf}{An
+improved upper bound for Borsuk's partition question}. AI-originated
+mathematical notes, curated by Andriy Prymak. Version 2610-02v1,
+October 6, 2026.
 \end{thebibliography}
 \end{document}
