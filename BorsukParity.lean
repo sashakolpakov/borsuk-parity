@@ -1,12 +1,19 @@
 module
 
+public import BorsukParity.BalancedTrials
+public import BorsukParity.Branching
 public import BorsukParity.Contractions
 public import BorsukParity.Cover
 public import BorsukParity.Hulls
+public import BorsukParity.Illumination
 public import BorsukParity.Latitude
+public import BorsukParity.Limit
 public import BorsukParity.Middle
 public import BorsukParity.Polars
-public import BorsukParity.SampledCover
+public import BorsukParity.ProjectorGeometry
+public import BorsukParity.Retention
+public import BorsukParity.Strata
+public import BorsukParity.Targets
 public import BorsukFormal.Reduction
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 

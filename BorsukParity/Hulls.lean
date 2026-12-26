@@ -1,6 +1,6 @@
 module
 
-public import BorsukParity.Multiplicity
+public import BorsukParity.Threshold
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.Analysis.Normed.Module.Convex
@@ -24,22 +24,8 @@ variable {E : Type*} [MetricSpace E] {X : Set E} {s n : ℕ}
 overlap is closed. All labels on a point in the closure hold simultaneously. -/
 theorem strictMultiCover_closure_iff (hb : IsBounded X) :
     StrictMultiCover (closure X) s n ↔ StrictMultiCover X s n := by
-  constructor
-  · exact fun h => h.restrict hb.closure subset_closure (diam_closure X).symm
-  rintro ⟨C, hC, hc⟩
-  refine ⟨fun i => closure (C i), fun i => ⟨closure_mono (hC i).1, ?_⟩, ?_⟩
-  · rw [diam_closure, diam_closure]
-    exact (hC i).2
-  · let V := ⋃ f : Fin s ↪ Fin n, ⋂ j, closure (C (f j))
-    have hV : IsClosed V :=
-      isClosed_iUnion_of_finite fun _ => isClosed_iInter fun _ => isClosed_closure
-    have hsub : X ⊆ V := by
-      intro x hx
-      obtain ⟨f, hf⟩ := hc x hx
-      exact mem_iUnion.mpr ⟨f, mem_iInter.mpr fun j => subset_closure (hf j)⟩
-    intro x hx
-    obtain ⟨f, hf⟩ := mem_iUnion.mp (closure_minimal hsub hV hx)
-    exact ⟨f, mem_iInter.mp hf⟩
+  rw [← coverBelow_diam, ← coverBelow_diam, diam_closure]
+  exact coverBelow_closure_iff hb
 
 theorem strictPartition_closure_iff (hb : IsBounded X) :
     StrictPartition (closure X) n ↔ StrictPartition X n := by

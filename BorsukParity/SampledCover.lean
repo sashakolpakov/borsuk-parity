@@ -133,19 +133,19 @@ variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
   {μ ν : Measure (Directions E)} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
   {P C : ℝ}
 
-/-- From the two single-cap probability inputs to an actual strict partition.
-This gives the bound without the additional pairing of repair pieces. -/
-theorem partition_of_patch_probability (hX : IsCompact X) (hd : diam X = 1)
-    (hr : 0 < r) (hr' : r < 1/4) (hp : 0 ≤ P) (hp' : P ≤ 1) (hC : 0 < C)
+/-- Average over samples, then count disjoint pairs of caps around
+separated unhit chords. The same sample works for either repair rule. -/
+theorem packing_of_patch_probability (hX : IsCompact X)
+    (hp : 0 ≤ P) (hp' : P ≤ 1) (hC : 0 < C)
     (hgood : ∀ e, μ.real {w | badPatch X c r w e} ≤ 1 - P)
     (hcap : ∀ u : E, ‖u‖ = 1 → C ≤ ν.real (capPair c r u)) (n : ℕ) :
-    StrictPartition X (n + ⌊(1-P)^n / C⌋₊ + 1) := by
+    ∃ w : Fin n → E, UnhitPackingBound X w r ⌊(1-P)^n / C⌋₊ := by
   have hb : IsClosed {p : Directions E × Directions E | badPatch X c r p.1 p.2} := by
     have hw : Continuous (fun p : Directions E × Directions E => (p.1 : E)) := by fun_prop
     have he : Continuous (fun p : Directions E × Directions E => c • (p.2 : E)) := by fun_prop
     exact (closed_missesSide hX hw he).inter (closed_missesSide hX hw he.neg)
   obtain ⟨w, hw⟩ := exists_sample_bound (ν := ν) (badPatch X c r) hb.measurableSet hp hp' hgood n
-  apply partition_of_unhit_packing (w := fun i => (w i : E)) hX hd hr hr'
+  refine ⟨fun i => (w i : E), ?_⟩
   intro m x y hu hs
   let A := fun i => capPair c r (x i - y i)
   have hdis : Pairwise (Function.onFun Disjoint A) := by
@@ -169,19 +169,24 @@ theorem partition_of_patch_probability (hX : IsCompact X) (hd : diam X = 1)
     _ = ν.real (⋃ i, A i) := (measureReal_iUnion_fintype hdis hm).symm
     _ ≤ (1-P)^n := (measureReal_mono hsub).trans hw
 
-/-- A uniform single-trial bound for normalized compact sets yields the
-same count on every bounded set of positive diameter. -/
-theorem borsuk_of_patch_probability [ProperSpace E]
+/-- From the two single-cap probability inputs to an actual strict partition.
+This gives the bound without the additional pairing of repair pieces. -/
+theorem partition_of_patch_probability (hX : IsCompact X) (hd : diam X = 1)
     (hr : 0 < r) (hr' : r < 1/4) (hp : 0 ≤ P) (hp' : P ≤ 1) (hC : 0 < C)
-    (hgood : ∀ K : Set E, IsCompact K → diam K = 1 →
-      ∀ e, μ.real {w | badPatch K c r w e} ≤ 1 - P)
-    (hcap : ∀ u : E, ‖u‖ = 1 → C ≤ ν.real (capPair c r u))
-    (n : ℕ) (hb : IsBounded X) (hpos : 0 < diam X) :
+    (hgood : ∀ e, μ.real {w | badPatch X c r w e} ≤ 1 - P)
+    (hcap : ∀ u : E, ‖u‖ = 1 → C ≤ ν.real (capPair c r u)) (n : ℕ) :
     StrictPartition X (n + ⌊(1-P)^n / C⌋₊ + 1) := by
+  obtain ⟨w, hw⟩ := packing_of_patch_probability hX hp hp' hC hgood hcap n
+  exact partition_of_unhit_packing hX hd hr hr' hw
+
+omit [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
+/-- Pass from normalized strict partitions to arbitrary bounded sets. -/
+theorem partition_of_normalized_partition [ProperSpace E] {n : ℕ}
+    (h : ∀ K : Set E, IsCompact K → diam K = 1 → StrictPartition K n)
+    (hb : IsBounded X) (hpos : 0 < diam X) : StrictPartition X n := by
   refine partition_of_normalized ?_ hb hpos
   intro K hK hd
-  obtain ⟨A, -, hA, hu⟩ :=
-    partition_of_patch_probability hK hd hr hr' hp hp' hC (hgood K hK hd) hcap n
+  obtain ⟨A, -, hA, hu⟩ := h K hK hd
   have hs (i) : closure (A i) ⊆ K :=
     closure_minimal (hu ▸ subset_iUnion A i) hK.isClosed
   refine ⟨fun i => closure (A i), fun i => ⟨?_, ?_⟩, Subset.antisymm (iUnion_subset hs) ?_⟩
@@ -191,5 +196,18 @@ theorem borsuk_of_patch_probability [ProperSpace E]
   · intro x hx
     obtain ⟨i, hi⟩ := mem_iUnion.mp (hu.symm ▸ hx : x ∈ ⋃ i, A i)
     exact mem_iUnion.mpr ⟨i, subset_closure hi⟩
+
+/-- A uniform single-trial bound for normalized compact sets yields the
+same count on every bounded set of positive diameter. -/
+theorem borsuk_of_patch_probability [ProperSpace E]
+    (hr : 0 < r) (hr' : r < 1/4) (hp : 0 ≤ P) (hp' : P ≤ 1) (hC : 0 < C)
+    (hgood : ∀ K : Set E, IsCompact K → diam K = 1 →
+      ∀ e, μ.real {w | badPatch K c r w e} ≤ 1 - P)
+    (hcap : ∀ u : E, ‖u‖ = 1 → C ≤ ν.real (capPair c r u))
+    (n : ℕ) (hb : IsBounded X) (hpos : 0 < diam X) :
+    StrictPartition X (n + ⌊(1-P)^n / C⌋₊ + 1) := by
+  exact partition_of_normalized_partition
+    (fun K hK hd => partition_of_patch_probability hK hd hr hr' hp hp' hC (hgood K hK hd) hcap n)
+    hb hpos
 
 end BorsukParity

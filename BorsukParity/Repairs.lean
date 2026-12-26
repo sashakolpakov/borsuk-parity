@@ -32,15 +32,21 @@ private theorem far_chords (hX : IsCompact X) (hd : diam X = 1)
   exact ⟨bound u v huv.1 huv.2.1 huv.2.2.1 hu,
     bound v u huv.2.1 huv.1 ((dist_comm v u).trans huv.2.2.1) hv⟩
 
-/-- A packing bound on unhit chords gives centers of closed balls of radius
-2r meeting all of them. If no B centers work, greedily prepend a chord
-whose two endpoints avoid every earlier ball. -/
-theorem repair_centers (hX : IsCompact X) (hd : diam X = 1)
-    (hpack : ∀ (m : ℕ) (x y : Fin m → E), (∀ i, Unhit X w (x i) (y i)) →
-      (∀ i j, i ≠ j → 2*r < dist (x i - y i) (x j - y j) ∧
-        2*r < dist (x i - y i) (y j - x j)) → m ≤ B) :
-    ∃ c : Fin B → E, ∀ x y, Unhit X w x y →
-      ∃ i, dist x (c i) ≤ 2*r ∨ dist y (c i) ≤ 2*r := by
+/-- No separated list of unhit chords, allowing either orientation, is
+longer than B. -/
+def UnhitPackingBound (X : Set E) (w : Fin n → E) (r : ℝ) (B : ℕ) : Prop :=
+  ∀ (m : ℕ) (x y : Fin m → E), (∀ i, Unhit X w (x i) (y i)) →
+    (∀ i j, i ≠ j → 2*r < dist (x i - y i) (x j - y j) ∧
+      2*r < dist (x i - y i) (y j - x j)) → m ≤ B
+
+/-- A maximal list covers every missed chord even if, after constructing
+the list, we choose either one of the two endpoints at each index. -/
+theorem repair_list (hX : IsCompact X) (hd : diam X = 1)
+    (hpack : UnhitPackingBound X w r B) :
+    ∃ m ≤ B, ∃ x y : Fin m → E, (∀ i, Unhit X w (x i) (y i)) ∧
+      ∀ u v, Unhit X w u v → ∃ i,
+        (dist u (x i) ≤ 2*r ∨ dist v (x i) ≤ 2*r) ∧
+        (dist u (y i) ≤ 2*r ∨ dist v (y i) ≤ 2*r) := by
   by_contra! hmiss
   have build (m : ℕ) (hm : m ≤ B+1) :
       ∃ x y : Fin m → E, (∀ i, Unhit X w (x i) (y i)) ∧
@@ -51,14 +57,22 @@ theorem repair_centers (hX : IsCompact X) (hd : diam X = 1)
     | succ m ih =>
       have hm' := Nat.le_of_succ_le_succ hm
       obtain ⟨x, y, hxy, hsep⟩ := ih (hm'.trans (Nat.le_succ B))
-      let c : Fin B → E := fun i => if h : i.val < m then x ⟨i.val, h⟩ else 0
-      obtain ⟨u, v, huv, hfar⟩ := hmiss c
+      obtain ⟨u, v, huv, hfar⟩ := hmiss m hm' x y hxy
       have sep (i : Fin m) :
           2*r < dist (x i - y i) (u - v) ∧ 2*r < dist (x i - y i) (v - u) := by
-        have hi : c (i.castLE hm') = x i := by simp [c, i.isLt]
-        have hf := hfar (i.castLE hm')
-        rw [hi] at hf
-        exact far_chords hX hd (hxy i) huv hf.1 hf.2
+        by_cases hf : dist u (x i) ≤ 2*r ∨ dist v (x i) ≤ 2*r
+        · have hfar' := hfar i hf
+          have hg : Unhit X w (y i) (x i) :=
+            ⟨(hxy i).2.1, (hxy i).1, (dist_comm _ _).trans (hxy i).2.2.1,
+              fun j => ((hxy i).2.2.2 j).symm⟩
+          have h := far_chords hX hd hg huv hfar'.1 hfar'.2
+          constructor
+          · rw [← dist_neg_neg, neg_sub, neg_sub]
+            exact h.2
+          · rw [← dist_neg_neg, neg_sub, neg_sub]
+            exact h.1
+        · push Not at hf
+          exact far_chords hX hd (hxy i) huv hf.1 hf.2
       refine ⟨Fin.cons u x, Fin.cons v y, ?_, ?_⟩
       · intro i
         cases i using Fin.cases with
@@ -83,13 +97,23 @@ theorem repair_centers (hX : IsCompact X) (hd : diam X = 1)
   obtain ⟨x, y, hxy, hsep⟩ := build (B+1) le_rfl
   exact Nat.not_succ_le_self B (hpack (B+1) x y hxy hsep)
 
+/-- The unpaired bound always takes the first endpoint of each chord. -/
+theorem repair_centers (hX : IsCompact X) (hd : diam X = 1)
+    (hpack : UnhitPackingBound X w r B) :
+    ∃ c : Fin B → E, ∀ x y, Unhit X w x y →
+      ∃ i, dist x (c i) ≤ 2*r ∨ dist y (c i) ≤ 2*r := by
+  obtain ⟨m, hm, x, _, _, hc⟩ := repair_list hX hd hpack
+  let c : Fin B → E := fun i => if h : i.val < m then x ⟨i.val, h⟩ else 0
+  refine ⟨c, fun u v huv => ?_⟩
+  obtain ⟨i, hi, _⟩ := hc u v huv
+  have he : c (i.castLE hm) = x i := by simp [c, i.isLt]
+  exact ⟨i.castLE hm, by rw [he]; exact hi⟩
+
 /-- Deterministic repair using at most one extra piece per
 packed chord, followed by one last piece for the uncovered points. -/
 theorem partition_of_unhit_packing (hX : IsCompact X) (hd : diam X = 1)
     (hr : 0 < r) (hr' : r < 1/4)
-    (hpack : ∀ (m : ℕ) (x y : Fin m → E), (∀ i, Unhit X w (x i) (y i)) →
-      (∀ i j, i ≠ j → 2*r < dist (x i - y i) (x j - y j) ∧
-        2*r < dist (x i - y i) (y j - x j)) → m ≤ B) :
+    (hpack : UnhitPackingBound X w r B) :
     StrictPartition X (n+B+1) := by
   obtain ⟨c, hc⟩ := repair_centers hX hd hpack
   let C : Fin B → Set E := fun i => X ∩ closedBall (c i) (2*r)

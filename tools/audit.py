@@ -9,9 +9,9 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 
 
-def run(*args, capture=False, env=None):
+def run(*args, capture=False):
     result = subprocess.run(
-        args, cwd=root, text=True, env=env, stdout=subprocess.PIPE if capture else None
+        args, cwd=root, text=True, stdout=subprocess.PIPE if capture else None
     )
     if capture:
         print(result.stdout, end="", flush=True)
@@ -19,7 +19,19 @@ def run(*args, capture=False, env=None):
     return result.stdout
 
 
+def check_modules(stage, names, expected):
+    actual = set(names)
+    if actual != expected or len(names) != len(actual):
+        raise SystemExit(
+            f"{stage} coverage mismatch. Missing {sorted(expected - actual)}, "
+            f"unexpected {sorted(actual - expected)} or duplicate report."
+        )
+
+
 def audit_lean(replay):
+    # Replay workers each load a separate imported environment. Limit both
+    # the compiler and leanchecker unless the caller chose a thread count.
+    os.environ.setdefault("LEAN_NUM_THREADS", "1")
     run("lake", "build", "BorsukParity")
     # Lean enforces the axiom allowlist. Check coverage against the source tree
     # independently, so a forgotten import cannot silently skip a proof file.
@@ -29,19 +41,15 @@ def audit_lean(replay):
         for path in (root / "BorsukParity").rglob("*.lean")
     }
     rows = re.findall(r"^Audited (\S+) \((\d+) declarations\)$", report, re.MULTILINE)
-    checked = {name for name, _ in rows}
-    if checked != expected or len(rows) != len(checked):
-        raise SystemExit(
-            f"Lean module coverage mismatch. Missing {sorted(expected - checked)}, "
-            f"unexpected {sorted(checked - expected)} or duplicate report."
-        )
+    check_modules("Axiom audit", [name for name, _ in rows], expected)
     print(f"Checked {sum(int(n) for _, n in rows)} declarations in {len(rows)} modules.",
           flush=True)
     if replay:
-        # Each replay worker loads a separate imported environment.
-        env = os.environ.copy()
-        env.setdefault("LEAN_NUM_THREADS", "2")
-        run("lake", "env", "leanchecker", "--verbose", "BorsukParity", env=env)
+        print("Replaying local modules through the kernel.", flush=True)
+        report = run("lake", "env", "leanchecker", "--verbose", "BorsukParity", capture=True)
+        names = re.findall(r"^replaying (\S+)$", report, re.MULTILINE)
+        check_modules("Kernel replay", names, expected)
+        print(f"Replayed {len(names)} modules.", flush=True)
 
 
 def main():

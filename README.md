@@ -78,30 +78,73 @@ dimensions. In [the root module](BorsukParity.lean), `sphere_parity`
 gives the closed cover of the unit sphere and `borsuk_bound` gives the
 strict partition with $2^{d-3}+2d-2$ parts for $d\ge9$. The latter uses
 [Chen's pinned reduction](https://github.com/zsc907/Borsuk_research/tree/41e9519e06cdbe77e3640f34a551fdd3a3c13a58).
-The table includes proofs added after the verification note in the PDF.
+The formalization has grown since the verification note in the PDF.
 
-| Section | What Lean proves |
+**Theorem 22** holds for every covering multiplicity $s\ge1$. Let $E$
+be the closure of the points with at least two diameter neighbors.
+[The branching proof](BorsukParity/Branching.lean) gives
+
+$$b_{s,D}(E)\le b_{s,D}(X)\le\max\{2s+d-1,b_{s,D}(E)\}.$$
+
+It keeps the original threshold $D$ even if $E$ is empty or has smaller
+diameter. The same file proves the compact core corollary.
+[The several-neighbor theorem](BorsukParity/Strata.lean) in §18 also
+holds for every $s$. The Lean proof counts the distinct labels tied
+across all the neighbors, so it can use constant perturbations of the
+scores.
+
+| Section | Further results checked in Lean |
 |---|---|
-| §§8–9 | [Chord contraction, endpoint uniqueness and joint directional width](BorsukParity/Chords.lean). [Selection](BorsukParity/Selection.lean), [independent sampling](BorsukParity/Sampling.lean) and [repairs](BorsukParity/Repairs.lean) give the [unpaired partition bound](BorsukParity/SampledCover.lean) below. |
-| §11 | [Polar estimates](BorsukParity/Polars.lean) include the sharp height-loss infimum, variance deduction and two-pole integral bound with the attained triangle minimum. The spectral and mean-width estimates are inputs. |
-| §14 | [Latitude calculation](BorsukParity/Latitude.lean) proves $G(1+H^2/D)<1.18468^2$ throughout the rectangle. The cleared polynomial exceeds $0.00002366$ everywhere, by exact arithmetic. |
-| §§17, 26 | On a compact set of positive diameter, [multiple covers](BorsukParity/Multiplicity.lean) extend from any subset containing every diameter endpoint. [Taking the closure](BorsukParity/Hulls.lean) preserves the label counts of bounded sets. A compact set and every set between it and its closed convex hull have the same counts. |
+| §§8–9 | [Independent sampling](BorsukParity/Sampling.lean), [selection](BorsukParity/Selection.lean), [pairing](BorsukParity/Pairing.lean) and the [rank bound](BorsukParity/RankBound.lean) give both the [ordinary](BorsukParity/SampledCover.lean) and [paired](BorsukParity/PairedCover.lean) selection bounds. Lean also checks [endpoint contraction and joint width](BorsukParity/Chords.lean), [the two disjoint polar events](BorsukParity/PatchPolars.lean) and [the contact height estimate](BorsukParity/PatchHeight.lean). |
+| §§10–11 | [Polar estimates](BorsukParity/Polars.lean) include the height-loss infimum, the variance deduction and the attained triangle minimum. [Polar and cap integration](BorsukParity/PolarIntegral.lean) and [passage from finite to compact contacts](BorsukParity/CompactPolar.lean) use the spherical coordinate law stated in `HasCotangentLaw`. |
+| §14 | [The balanced pole](BorsukParity/Pole.lean) uses Brouwer's theorem and a measurable maximizing contact. [The convexity and spectral estimates](BorsukParity/Balanced.lean), [latitude calculation](BorsukParity/Latitude.lean), [retention probability](BorsukParity/Retention.lean), [target intervals](BorsukParity/Targets.lean) and [net argument](BorsukParity/Nets.lean) isolate the inputs to the [three exponential bounds](BorsukParity/Asymptotic.lean). |
+| §§17, 26 | [Multiple covers](BorsukParity/Multiplicity.lean) extend from any subset containing all diameter endpoints of a compact set. [Closure and convex hulls](BorsukParity/Hulls.lean) preserve the label counts in the cases stated in the paper. |
 | §21.1 | [The middle chord argument](BorsukParity/Middle.lean) gives the weighted ball and squared distance inequalities and uniqueness of the diameter neighbor in the image. |
-| §§24, 26 | For compact sets of positive diameter, [a linear contraction](BorsukParity/Contractions.lean) gives the same partition and multiple-cover counts as projection onto $\ker(I-T^*T)$ when this projection preserves the original diameter. |
+| §§24–26 | [Contractions](BorsukParity/Contractions.lean) preserve the counts for projection onto the subspace of preserved lengths when it retains the diameter. [The affine reduction](BorsukParity/AffineProjectors.lean) and [complex projector calculation](BorsukParity/ProjectorGeometry.lean) give the affine dimension plus one bound for the complex projective plane **assuming the diameter-preserving projection bound of §24**. |
 
-For §8, `borsuk_of_patch_probability` assumes a lower bound $P$ on
-single-trial success for each patch and a lower bound $C>0$ on the
-measure of each opposite cap pair. For each trial count $n$ it gives a strict
-partition of every bounded set of positive diameter into at most
-$n+\lfloor(1-P)^n/C\rfloor+1$ pieces. The proof checks joint
-measurability, averages over the independent trials and packs the
-unhit chords.
+### What the numerical proofs require
 
-The spherical integral formulas, the estimate for pairing repairs and
-the asymptotic probability argument remain written proofs. Lean therefore
-does not yet certify the numerical chord tables or Theorem 15 end to end.
-The branching theorem and the dimension-specific projector results also
-remain outside the formalization.
+For each trial count $n$, `borsuk_of_paired_probability` takes a
+lower bound $P$ for success on every patch and a lower bound $C>0$
+for opposite cap pairs. With $B=\lfloor(1-P)^n/C\rfloor$ and the
+rank cutoff $D$ of §8 it gives $n+\min\{B,\lfloor(B+D)/2\rfloor\}+1$
+pieces. [The integer certificates](BorsukParity/TrialData.lean) and
+[their proof](BorsukParity/TrialBounds.lean) verify this calculation
+for **all 24 single-cover rows** in the chord file, including the
+additional dimensions 75, 100 and 200. The Python verifier recomputes
+the rational inputs and compares them with Lean's list.
+
+The two probability inequalities remain hypotheses of
+`TrialData.table_partition`. For the balanced method,
+[`table_partition_of_balanced`](BorsukParity/BalancedTrials.lean)
+reduces them to the spherical coordinate law, a spectral moment bound
+and two scalar integral comparisons, with the geometric parameters
+specified in its statement. The analytic estimates for the other rows
+also remain partly outside Lean. Python checks the full 90-row computation.
+
+[The illumination proof](BorsukParity/Illumination.lean) covers all
+11 entries in Table 3 given the isodiametric inequality and the
+one-patch probability estimate. It uses [antipodal sampling and repair](BorsukParity/Light.lean)
+with [normalized volume on the thickened set](BorsukParity/Centers.lean).
+
+For the [11 limiting ratios](BorsukParity/Limit.lean), the exact
+verifier recomputes the single-patch estimates at radius $10^{-12}$.
+Each printed slope $L$ still satisfies $Lp>1$ for the corresponding
+rational success bound $p$. Given this probability bound, Lean proves
+$b_s(d)\le\lfloor Ls\rfloor$ for all sufficiently large $s$.
+[The proof](BorsukParity/LargeCovers.lean) uses a fixed finite net and
+[rounds up the masses of membership patterns](BorsukParity/Frequency.lean).
+Its overhead is independent of $s$ and can be very large. The 44
+finite multiple-cover entries still use the Python certificates.
+
+For Theorem 15 the missing step is a uniform lower bound on the
+measure of a single polar. The formal proof allows a subexponential
+loss and proves the partition, multiple-cover and illumination rates
+from that estimate. For the retained pairs, Lean includes the interval
+and cap factors in a total loss of at most $16d^4$. The remaining
+inputs include the sampling laws, moment estimates, the geometric
+bound on the shifted support and the separate small-support case. The finite-set and dimension-specific projection
+classifications also retain written proof steps.
 
 ### Reproducing the checks
 
@@ -109,14 +152,16 @@ remain outside the formalization.
 every declaration in the local Lean modules, including private lemmas.
 It allows only `propext`, `Classical.choice` and `Quot.sound`.
 [The audit script](tools/audit.py) checks the module list against the
-source tree. Its default run also checks the following computations.
+source tree, both for the axiom audit and for kernel replay. Its default
+run also checks the following computations.
 
 - [Spherical counts](tools/counts.py) and [generator products](tools/small/check_cap.py).
 - [Chord certificates](tools/chords/chords.csv) and [exact verifier](tools/chords/certify.py) for 90 bounds, plus the [latitude inequalities](tools/chords/latitude.py).
 - [Nine-point graph enumeration](tools/tetrahedra.py) and [large-radius checks](tools/d4/README.md).
 
 With elan, Git and Python 3.10 or later, run the following from the root.
-The first run downloads the pinned dependencies.
+The first run downloads the pinned dependencies. The audit defaults to
+one Lean worker. Set `LEAN_NUM_THREADS` to override this.
 
 ```sh
 lake exe cache get

@@ -229,7 +229,17 @@ def balanced_success(d, r):
     return down(q * cap_lower(d, sl) / root(sh)[1])
 
 
-def verify(d, kind, radius, A, B, n):
+def trial_row(d, radius, p, C, n, D, bound):
+    """Round the two probability inputs down to the denominators used in Lean."""
+    success_num = floor(10**50 * p)
+    cap = floor(10**960 * C)
+    shift = max(0, len(str(cap)) - 30)
+    # Largest packing budget that the paired estimate can use for this count.
+    packed = 2*(bound-n-1) + 1 - D
+    return d, radius, success_num, cap // 10**shift, shift, n, D, packed, bound
+
+
+def verify(d, kind, radius, A, B, n, *, trial_rows=None, light_rows=None):
     r = F(radius,10**8)
     if d >= 40:
         assert kind == '1' and A == B == 0
@@ -243,7 +253,10 @@ def verify(d, kind, radius, A, B, n):
         assert r > 0 and (1+4*r)**2 < 2 and n > 0
         mass = (1+1/(2*r))**d
         tail = next(probabilities(n, 2*p, 0))
-        return 2*n + floor(mass*tail/SCALE)
+        bound = 2*n + floor(mass*tail/SCALE)
+        if light_rows is not None:
+            light_rows.append((d, radius, floor(2*10**50*p), n, bound))
+        return bound
     s = int(kind)
     assert n >= 2*s-2 and s >= 1
     C = cap_lower(d, r*r)
@@ -255,7 +268,10 @@ def verify(d, kind, radius, A, B, n):
         extra = n*lam-log_upper(lam/(2*C))
         assert extra >= 0
         count = floor(2/(lam*(1+extra)))
-        return n+1+min(count,(count+D)//2)
+        bound = n+1+min(count,(count+D)//2)
+        if trial_rows is not None:
+            trial_rows.append(trial_row(d, radius, p, C, n, D, bound))
+        return bound
     total = mass = F(0)
     for prob, weight in zip(probabilities(n, p, 2*s-2), balanced(s)):
         mass += F(prob,SCALE)*weight
@@ -264,16 +280,37 @@ def verify(d, kind, radius, A, B, n):
     return n+s+floor(total)
 
 
+def check_lean_rows(file, declaration, expected):
+    source = Path(__file__).resolve().parents[2] / 'BorsukParity' / file
+    table = source.read_text().split(declaration, 1)[1].split(']', 1)[0]
+    actual = [tuple(map(int, row.strip().strip('⟨⟩').split(',')))
+              for row in table.strip().split('⟩,')]
+    assert actual == expected, f'{file} inputs differ from the chord certificates'
+    print(f'All {len(expected)} rows in {file} match the exact probability inputs.')
+
+
 def main():
     if not __debug__:
         raise SystemExit('Run without -O to keep all assertions active.')
     results = {}
+    trials = []
+    lights = []
+    limits = []
     with (Path(__file__).with_name('chords.csv')).open() as f:
         for d, kind, radius, A, B, n, bound in list(csv.reader(f))[1:]:
             d = int(d)
             assert (d, kind) not in results
-            assert verify(d, kind, *map(int,(radius,A,B,n))) == int(bound), (d, kind)
+            result = verify(d, kind, *map(int,(radius,A,B,n)),
+                            trial_rows=trials, light_rows=lights)
+            assert result == int(bound), (d, kind)
             results[d,kind] = int(bound)
+            if kind == 'limit':
+                # A fixed positive radius suffices for Lean's rounding proof.
+                p = success(d, F(1, 10**12), True, int(A), int(B))
+                limits.append((d, floor(10**50*p), int(bound)))
+    check_lean_rows('TrialData.lean', 'def rows : List Row := [', trials)
+    check_lean_rows('LightData.lean', 'def lightRows : List LightRow := [', lights)
+    check_lean_rows('Limit.lean', 'def limitRows : List LimitRow := [', limits)
     kinds = ['1','2','3','10','100','light','limit']
     print('d', *kinds)
     dims = [*range(14,32),40,50,62,75,100,200]
