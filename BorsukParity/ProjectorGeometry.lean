@@ -482,6 +482,73 @@ theorem affine_bound (h : ProjectorModel p)
   have hD := Metric.diam_pos hn (hC.image L.continuous_of_finiteDimensional).isBounded
   exact h.affine_partition_dim (T := L) b hD rfl hproj
 
+omit [FiniteDimensional ℝ E] in
+private theorem normalize_triple {z x y : E} {c d e : ℝ}
+    (he : u = c • z + d • x + e • y) (ht : c + d + e = 0)
+    (hc : c ≠ 0) (ha : -d/c ∈ Set.Icc (0:ℝ) 1) :
+    ∃ r a : ℝ, r ≠ 0 ∧ a ∈ Set.Icc (0:ℝ) 1 ∧
+      r • u = z - (a • x + (1-a) • y) := by
+  refine ⟨c⁻¹,-d/c,inv_ne_zero hc,ha,?_⟩
+  have hx : -(-d/c) = c⁻¹ * d := by rw [div_eq_inv_mul]; ring
+  have hy : -(1 - -d/c) = c⁻¹ * e := by
+    rw [show e = -(c+d) by linarith,div_eq_inv_mul,mul_neg,mul_neg,mul_add,inv_mul_cancel₀ hc]
+    ring
+  rw [he,smul_add,smul_add,smul_smul,smul_smul,smul_smul,inv_mul_cancel₀ hc,one_smul,
+    sub_eq_add_neg,neg_add,← neg_smul,← neg_smul,hx,hy,add_assoc]
+
+omit [FiniteDimensional ℝ E] in
+/-- Every nonzero direction points, up to sign and scale, from a convex
+combination of two orthogonal projectors to their common orthogonal line.
+Either sign is possible when the middle eigenvalue is zero. -/
+theorem spectral_triple (h : ProjectorModel p) (hu : u ≠ 0) :
+    ∃ z x y : V, ‖z‖ = 1 ∧ ‖x‖ = 1 ∧ ‖y‖ = 1 ∧
+      ⟪z,x⟫_ℂ = 0 ∧ ⟪z,y⟫_ℂ = 0 ∧ ⟪x,y⟫_ℂ = 0 ∧
+      ∃ r a : ℝ, r ≠ 0 ∧ a ∈ Set.Icc (0:ℝ) 1 ∧
+        r • u = p z - (a • p x + (1-a) • p y) := by
+  obtain ⟨A,hA⟩ := h.exists_rep u
+  let b := hA.symm.eigenvectorBasis h.dim
+  let μ := hA.symm.eigenvalues h.dim
+  have ht : μ 0 + μ 1 + μ 2 = 0 := by
+    rw [← Fin.sum_univ_three, ← hA.symm.re_trace_eq_sum_eigenvalues h.dim, hA.trace, map_zero]
+  have hn (i) : ‖b i‖ = 1 := b.orthonormal.1 i
+  have h01 : ⟪b 0,b 1⟫_ℂ = 0 := b.orthonormal.inner_eq_zero (by decide)
+  have h02 : ⟪b 0,b 2⟫_ℂ = 0 := b.orthonormal.inner_eq_zero (by decide)
+  have h12 : ⟪b 1,b 2⟫_ℂ = 0 := b.orthonormal.inner_eq_zero (by decide)
+  have he : u = μ 0 • p (b 0) + μ 1 • p (b 1) + μ 2 • p (b 2) := by
+    have hi (i : Fin 3) : A (b i) = (μ i : ℂ) • b i := hA.symm.apply_eigenvectorBasis h.dim i
+    have hr (i) := (h.rep_Q (hn i)).smul (μ i)
+    have hs := hA.sub (((hr 0).add (hr 1)).add (hr 2))
+    refine sub_eq_zero.mp (hs.eq_zero h ?_)
+    apply zero_of_vanish h.dim hs.symm hs.trace (hn 0) (hn 1) h01
+    all_goals
+      simp only [LinearMap.sub_apply,LinearMap.smul_apply,LinearMap.add_apply,Q_apply,hi,
+        inner_self_eq_one_of_norm_eq_one (hn _),h01,inner_eq_zero_symm.mp h01,
+        inner_eq_zero_symm.mp h02,inner_eq_zero_symm.mp h12,
+        zero_smul,zero_sub,← neg_smul,← sub_smul,← add_smul,← mul_smul]
+      rw [show μ 2 = -(μ 0 + μ 1) by linarith,Complex.ofReal_neg,Complex.ofReal_add]
+    · convert zero_smul ℂ (b 0) using 2
+      ring
+    · convert zero_smul ℂ (b 1) using 2
+      ring
+  have h10 : μ 1 ≤ μ 0 := hA.symm.eigenvalues_antitone h.dim (by decide)
+  have h21 : μ 2 ≤ μ 1 := hA.symm.eigenvalues_antitone h.dim (by decide)
+  have h20 : μ 2 < μ 0 := by
+    by_contra! hh
+    have h0 : μ 0 = 0 := by linarith
+    have h1 : μ 1 = 0 := by linarith
+    have h2 : μ 2 = 0 := by linarith
+    exact hu (by simpa only [h0,h1,h2,zero_smul,add_zero] using he)
+  have hp : 0 < μ 0 := by linarith
+  have hm : μ 2 < 0 := by linarith
+  rcases le_total (μ 1) 0 with hs | hs
+  · refine ⟨b 0,b 1,b 2,hn 0,hn 1,hn 2,h01,h02,h12,normalize_triple he ht hp.ne' ?_⟩
+    exact ⟨div_nonneg (neg_nonneg.mpr hs) hp.le,(div_le_one hp).mpr (by linarith)⟩
+  · have he' : u = μ 2 • p (b 2) + μ 1 • p (b 1) + μ 0 • p (b 0) := by
+      rw [he,add_comm,add_assoc,add_comm (μ 0 • _)]
+    refine ⟨b 2,b 1,b 0,hn 2,hn 1,hn 0,inner_eq_zero_symm.mp h12,inner_eq_zero_symm.mp h02,
+      inner_eq_zero_symm.mp h01,normalize_triple he' (by linarith) hm.ne ?_⟩
+    exact ⟨div_nonneg_of_nonpos (neg_nonpos.mpr hs) hm.le,(div_le_one_of_neg hm).mpr (by linarith)⟩
+
 /-! ## The coordinate model
 
 The columns are the actual columns of the centered Hermitian projector.

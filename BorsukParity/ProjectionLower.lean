@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- Use the orthonormal coordinates of W to apply Ullrich's proof
 of Borsuk–Ulam on Euclidean space. -/
-private theorem odd_zero [FiniteDimensional ℝ E] (W : Submodule ℝ E) (k : ℕ)
+theorem odd_zero [FiniteDimensional ℝ E] (W : Submodule ℝ E) (k : ℕ)
     (hk : k < Module.finrank ℝ W) (f : Fin k → W → ℝ)
     (cf : ∀ i, Continuous (f i)) (of' : ∀ i u, f i (-u) = -f i u) :
     ∃ u : W, ‖u‖ = 1 ∧ ∀ i, f i u = 0 := by
@@ -64,24 +64,17 @@ private theorem piece_test (hc : IsCompact X) {A : Set E}
   rw [diam_closure,hd] at hle
   exact hD.not_ge hle
 
-/-- If any k odd tests can vanish together on a diameter chord, then the
-first k pieces can be avoided simultaneously at both endpoints. -/
-theorem lower_of_chord_zeros (hc : IsCompact X) (hs : 1 ≤ s)
+omit [InnerProductSpace ℝ E] in
+/-- A diameter pair avoiding the first k labels needs at least 2s
+distinct labels among those that remain. -/
+theorem lower_of_skipped_labels (hc : IsCompact X) (hs : 1 ≤ s)
     (hcov : StrictMultiCover X s n)
-    (hz : ∀ f : Fin k → E → ℝ, (∀ i, Continuous (f i)) →
-      (∀ i u, f i (-u) = -f i u) →
-      ∃ x ∈ X, ∃ y ∈ X, dist x y = diam X ∧ ∀ i, f i (x-y) = 0) :
+    (hskip : ∀ A : Fin n → Set E, (∀ i, A i ⊆ X ∧ diam (A i) < diam X) →
+      ∃ x ∈ X, ∃ y ∈ X, dist x y = diam X ∧
+        ∀ i : Fin n, i.val < k → x ∉ A i ∧ y ∉ A i) :
     2*s+k ≤ n := by
   obtain ⟨A,ha,hh⟩ := hcov
-  choose f cf odd avoid using fun i => piece_test hc (ha i).1 (ha i).2
-  let F (i : Fin k) : E → ℝ := if h : i.val < n then f ⟨i.val,h⟩ else fun _ => 0
-  obtain ⟨x,hx,y,hy,hd,he⟩ := hz F
-    (fun i => by unfold F; split; exact cf _; exact continuous_const)
-    (fun i u => by unfold F; split; exact odd _ _; simp)
-  have skip (i : Fin n) (hi : i.val < k) : x ∉ A i ∧ y ∉ A i := by
-    have h : f i (x-y) = 0 := by simpa [F,i.isLt] using he ⟨i,hi⟩
-    exact ⟨avoid i x hx y hy hd h, avoid i y hy x hx ((dist_comm _ _).trans hd)
-      (by rw [← neg_sub,odd,h,neg_zero])⟩
+  obtain ⟨x,hx,y,hy,hd,skip⟩ := hskip A ha
   obtain ⟨e,he'⟩ := hh x hx
   obtain ⟨g,hg⟩ := hh y hy
   have heq (i j) : e i ≠ g j := by
@@ -108,6 +101,27 @@ theorem lower_of_chord_zeros (hc : IsCompact X) (hs : 1 ≤ s)
   have hle := Fintype.card_le_of_injective b' hi
   simp only [Fintype.card_sum,Fintype.card_fin] at hle
   omega
+
+/-- If any k odd tests can vanish together on a diameter chord, then the
+first k pieces can be avoided simultaneously at both endpoints. -/
+theorem lower_of_chord_zeros (hc : IsCompact X) (hs : 1 ≤ s)
+    (hcov : StrictMultiCover X s n)
+    (hz : ∀ f : Fin k → E → ℝ, (∀ i, Continuous (f i)) →
+      (∀ i u, f i (-u) = -f i u) →
+      ∃ x ∈ X, ∃ y ∈ X, dist x y = diam X ∧ ∀ i, f i (x-y) = 0) :
+    2*s+k ≤ n := by
+  apply lower_of_skipped_labels hc hs hcov
+  intro A ha
+  choose f cf odd avoid using fun i => piece_test hc (ha i).1 (ha i).2
+  let F (i : Fin k) : E → ℝ := if h : i.val < n then f ⟨i.val,h⟩ else fun _ => 0
+  obtain ⟨x,hx,y,hy,hd,he⟩ := hz F
+    (fun i => by unfold F; split; exact cf _; exact continuous_const)
+    (fun i u => by unfold F; split; exact odd _ _; simp)
+  have skip (i : Fin n) (hi : i.val < k) : x ∉ A i ∧ y ∉ A i := by
+    have h : f i (x-y) = 0 := by simpa [F,i.isLt] using he ⟨i,hi⟩
+    exact ⟨avoid i x hx y hy hd h, avoid i y hy x hx ((dist_comm _ _).trans hd)
+      (by rw [← neg_sub,odd,h,neg_zero])⟩
+  exact ⟨x,hx,y,hy,hd,skip⟩
 
 namespace ProjectorModel
 

@@ -73,8 +73,8 @@ through eight.
 
 ### Lean proofs
 
-[Lean 4.35.0](lean-toolchain) verifies **Theorems 1 and 3** in all stated
-dimensions. In [the root module](BorsukParity.lean), `sphere_parity`
+[Lean 4.35.0](lean-toolchain) verifies **Theorems 1, 3 and 15**
+in all stated dimensions. In [the root module](BorsukParity.lean), `sphere_parity`
 gives the closed cover of the unit sphere and `borsuk_bound` gives the
 strict partition with $2^{d-3}+2d-2$ parts for $d\ge9$. The latter uses
 [Chen's pinned reduction](https://github.com/zsc907/Borsuk_research/tree/41e9519e06cdbe77e3640f34a551fdd3a3c13a58).
@@ -98,7 +98,7 @@ scores.
 | §§8–9 | [Independent sampling](BorsukParity/Sampling.lean), [selection](BorsukParity/Selection.lean), [pairing](BorsukParity/Pairing.lean) and the [rank bound](BorsukParity/RankBound.lean) give both the [ordinary](BorsukParity/SampledCover.lean) and [paired](BorsukParity/PairedCover.lean) selection bounds. Lean also checks [endpoint contraction and joint width](BorsukParity/Chords.lean), [the two disjoint polar events](BorsukParity/PatchPolars.lean) and [the contact height estimate](BorsukParity/PatchHeight.lean). |
 | §§10–11 | [Polar estimates](BorsukParity/Polars.lean) include the height-loss infimum, variance deduction and attained triangle minimum. [Spherical disintegration](BorsukParity/SphereLaw.lean) derives the cotangent law in every axis from volume in the unit ball. This gives [polar and cap integrals](BorsukParity/PolarIntegral.lean) and the [passage from finite to compact contacts](BorsukParity/CompactPolar.lean). |
 | §13 | [Independent trials with two possible hit sides](BorsukParity/DoubleTrials.lean) and [simultaneous sampling](BorsukParity/MultiSample.lean) give the [finite multiplicity theorem](BorsukParity/MultiCover.lean). |
-| §14 | [The balanced pole](BorsukParity/Pole.lean), [shifted contact estimates](BorsukParity/LatitudeShift.lean), [the small-support case](BorsukParity/LatitudeMean.lean) and [the retained pairs](BorsukParity/LatitudeSampling.lean) enter the [three exponential bounds](BorsukParity/LatitudeRate.lean). The spectral hypothesis is described below. |
+| §14 | [The balanced pole](BorsukParity/Pole.lean), [shifted contact estimates](BorsukParity/LatitudeShift.lean), [the small-support case](BorsukParity/LatitudeMean.lean) and [the retained pairs](BorsukParity/LatitudeSampling.lean) enter the [three exponential bounds](BorsukParity/LatitudeRate.lean). Lean also proves the [spectral expansion](BorsukParity/SphereExpansion.lean) used in these estimates. |
 | §§17, 26 | [Multiple covers](BorsukParity/Multiplicity.lean) extend from any subset containing all diameter endpoints of a compact set. [Closure and convex hulls](BorsukParity/Hulls.lean) preserve the label counts in the cases stated in the paper. |
 | §21.1 | [The middle chord argument](BorsukParity/Middle.lean) gives the weighted ball and squared distance inequalities and uniqueness of the diameter neighbor in the image. |
 | §§24–26 | [Projector diameters, diameter pairs and unique lifts](BorsukParity/ProjectionDiameter.lean), [the low-rank cases](BorsukParity/ProjectionLowRank.lean), [balanced subspaces](BorsukParity/BalancedRank.lean) and [the reduction to the top singular subspace](BorsukParity/AffineTop.lean). |
@@ -130,21 +130,21 @@ The proof uses a [two-step recurrence](BorsukParity/SphereMoment.lean)
 and [integer bounds on the resulting integrals](BorsukParity/NarrowCap.lean).
 The remaining success estimate depends on the row.
 
-| Rows | What the Lean theorem still assumes |
+| Rows | Status of the success estimate in Lean |
 |---|---|
-| 6 partitions in dimensions 40, 50, 62, 75, 100 and 200 | [`table_partition_large`](BorsukParity/SuccessBounds.lean) assumes the tangent-sphere expansion `HasLatitudeSpectrum` at every axis. Lean checks the [balanced parameters](BorsukParity/SuccessArithmetic.lean) and the success integral. |
+| 6 partitions in dimensions 40, 50, 62, 75, 100 and 200 | **Proved.** [`TrialData.large_partition`](BorsukParity/SphericalBounds.lean) gives the six piece counts for every bounded set of positive diameter. It uses the [balanced parameters](BorsukParity/SuccessArithmetic.lean) and the [success integral](BorsukParity/SuccessBounds.lean). |
 | 18 partitions in dimensions 14–31 and 44 finite multiple covers | [The uniform-sphere theorems](BorsukParity/SphereTrials.lean) assume [`PairedPatchBound`](BorsukParity/PairPolars.lean). For a finite set of diameter one, the two opposite contact polars must have probabilities whose **sum** is at least $P$. Lean proves the passage to compact sets. |
 
 For the second group, [the finite-patch proof](BorsukParity/PatchAveraging.lean)
 constructs both poles and measurable maximizing contacts. It proves
 the [joint mean-width estimate](BorsukParity/JointWidth.lean) and
 [the recurrence for its dimension factor](BorsukParity/WidthAverage.lean).
-It also derives the [contact correlation](BorsukParity/ContactEnergy.lean)
-and support variance from the two inequalities in
-[`HasSupportAveraging`](BorsukParity/SupportAveraging.lean). Those
-inequalities from §10 remain hypotheses. One bounds the mean squared
-displacement of a vector field and the other bounds the correlation
-of two support points under the same sampling law.
+The [contact correlation](BorsukParity/ContactEnergy.lean) and support
+variance use two estimates under the same law on pairs. Lean now
+[proves the displacement estimate](BorsukParity/SupportDisplacement.lean)
+for every measurable field in a ball. For the parameters of §10 the
+remaining analytic input is `SupportCorrelation`, the upper bound for
+the expected inner product of two maximizing support points.
 
 The scalar parameters and grid bounds are separate inputs. Lean checks
 the [triangular minimum scan, interpolation and right tangents](BorsukParity/TriangleMesh.lean).
@@ -169,18 +169,27 @@ Its overhead is independent of $s$ and can be very large.
 
 ### Theorem 15 and the projector classifications
 
-For Theorem 15 the [uniform latitude calculation](BorsukParity/UniformLatitude.lean)
-uses reflections to transport one equator to a random axis. [The sampler](BorsukParity/LatitudeSampler.lean)
-constructs the joint law for the original and shifted directions.
-`theorem15_of_spectrum` proves the rates for partitions, covers of
-subexponential multiplicity and illumination for every base above
-$1.18468$, **assuming**
-[`LatitudeExpansion`](BorsukParity/LatitudeSpectrum.lean) in all
-sufficiently large dimensions. This requires the degree decomposition
-and correlation formula on the tangent sphere, together with a symmetric
-pair distribution having the stated marginal and transverse second-moment
-bound. The higher-degree comparison and the support variance estimate
-$72/(d-1)$ follow in Lean from that input.
+Lean proves **Theorem 15** in both forms. For every $b>1.18468$ and
+every multiplicity sequence with $\log s(d)=o(d)$, the [eventual
+bound](BorsukParity/SphericalBounds.lean) gives at most $b^d$ pieces,
+covering sets or illuminating directions in all sufficiently large
+dimensions. [`theorem15_limsup`](BorsukParity/RateLimsup.lean) gives
+the paper’s two limsup inequalities for the least universal counts.
+Illumination here concerns convex bodies of constant width.
+
+The [pair construction](BorsukParity/SpherePair.lean) gives a uniform
+first direction and a second at a fixed angle. Lean proves symmetry
+under exchange, the conditional moments and the transverse variance
+bound. Averaging a [power of a linear function](BorsukParity/LatitudePolynomial.lean)
+gives a polynomial of the same or lower degree. Its leading coefficient
+determines the action on the [orthogonal degree spaces](BorsukParity/DegreeExpansion.lean).
+[Density](BorsukParity/PowerDensity.lean) extends this calculation to
+[square-integrable vector fields](BorsukParity/VectorSpectrum.lean).
+Identifying the [constant and linear terms](BorsukParity/LowDegrees.lean)
+then proves the [tangent-sphere expansion](BorsukParity/SphereExpansion.lean)
+for every ambient dimension $d\ge14$. This supplies both the six
+finite bounds above and the [latitude sampler](BorsukParity/LatitudeSampler.lean)
+used in the exponential estimate.
 
 For every rank-$d$ orthogonal projection of the complex projective plane
 with $d\ge2$, [the lower bound](BorsukParity/ProjectionLower.lean)
@@ -190,6 +199,20 @@ The proof uses [Mario Ullrich’s formalization of Borsuk–Ulam](https://github
 For [two explicit plane projections](BorsukParity/ProjectionExamples.lean),
 the axial plane requires exactly $2s$ labels and the diagonal plane
 requires exactly $3s$.
+
+For **ranks six through eight**, [the stronger lower bound](BorsukParity/HighProjections.lean)
+for the complex projective plane is $b_s\ge\max\{3s,2s+d-1\}$.
+In particular, a partition requires at least $d+1$ pieces.
+The [eight-dimensional model](BorsukParity/ColumnDimension.lean)
+uses centered Hermitian projectors of order three. An orthogonal triple
+gives the $3s$ term. For the dimension term, a [mixture on a complex
+line](BorsukParity/BlochMixture.lean) supplies a second ray with the
+same omitted coordinates. A [compact relation](BorsukParity/MixtureLabels.lean)
+keeps all possible representatives at a repeated eigenvalue. Opposite
+directions give diameter pairs, so [Borsuk–Ulam](BorsukParity/AntipodalLabels.lean)
+applies without a continuous choice of eigenvectors. The same bound
+holds for a linear contraction that preserves lengths on a subspace
+of dimension $d\ge6$. Its image has diameter $\sqrt{2}$.
 
 For an affine image of positive diameter $D$, [strict diameter loss](BorsukParity/AffineLoss.lean)
 means $D<\sqrt{2}\,\lVert T\rVert$ for the linear part $T$. Write
@@ -205,8 +228,10 @@ and $b_s/s$ tends to two. At equality in the diameter estimate, projection
 onto the top singular subspace preserves the covering counts.
 
 The general projection upper bound [reduces to unbalanced subspaces of rank at least three](BorsukParity/BalancedLower.lean).
-This case, the high-rank equalities, genericity results and the
-general spectral-mixture lower bounds in §26 still rely on the written proofs.
+Proving that $d+1$ pieces suffice in that case, including in ranks
+six through eight, still relies on the written proof.
+The genericity results and the extension of the §26 mixture argument
+to real projectors and other matrix sizes also remain outside Lean.
 
 ### Reproducing the checks
 
