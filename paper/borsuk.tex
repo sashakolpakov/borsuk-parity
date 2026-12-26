@@ -1,0 +1,874 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1in,top=.96in,bottom=.96in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Borsuk partitions from sign parities},pdfauthor={Alexander Kolpakov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\raggedbottom
+\title{\bfseries Borsuk partitions from sign parities}
+\author{Alexander Kolpakov}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.0em}
+\begin{abstract}
+Every bounded set of positive diameter in $\R^9$ can be partitioned into
+at most $80$ sets of strictly smaller diameter. The corresponding bound
+in $\R^{10}$ is $146$. For $n\ge7$ we cover the unit sphere in $\R^n$
+by $2^{n-1}+2n$ closed sets of angular diameter at most $\pi/2$.
+We use circular caps at the coordinate axes and correct the parity of
+the remaining sign patterns at a smallest coordinate. Coupling sign
+parities across coordinate blocks gives further bounds, including
+$1{,}794$ pieces in $\R^{14}$. We include a proof of Chen's reduction
+from Euclidean partitions to spherical covers so that the argument
+applies directly to arbitrary bounded sets.
+\end{abstract}
+
+\section{Results}
+For a bounded set $X\subset\R^d$ its diameter is the supremum of
+$\|x-y\|$ over $x,y\in X$. Write $b(d)$ for the least number of parts
+sufficient for every bounded set of positive diameter in $\R^d$, when
+each part is required to have diameter strictly below $\diam X$.
+A finite cover gives a partition by assigning each point to the first
+set containing it. No regularity is required of the parts.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\ge9$,
+\[
+ b(d)\le 2^{d-3}+2d-2 .
+\]
+In particular $b(9)\le80$, $b(10)\le146$ and $b(11)\le276$.
+\end{theorem}
+
+Let $N_n$ denote the least number of closed sets covering $S^{n-1}$
+such that $x\cdot y\ge0$ for every pair in each set. We shall prove
+Theorem~\ref{thm:main} by combining our spherical construction with
+the following result of Chen \cite[Lemma 3]{Chen}.
+\begin{proposition}[Chen]\label{prop:chen}
+For $d\ge4$,
+\begin{equation}\label{eq:chen}
+ b(d)\le N_{d-2}+2 .
+\end{equation}
+\end{proposition}
+We give a self-contained proof in Section~\ref{sec:reduction}.
+In particular, equality of an inner product to zero on the sphere
+is compatible with a \emph{strict} diameter decrease in Euclidean space.
+
+The counts $N_7\le88$ and $N_8\le156$ of Tolmachev
+\cite[Proposition 6.2]{Tol} give $90$ and $158$ pieces by
+\eqref{eq:chen}. Our bounds use $78$ and $144$ spherical regions,
+respectively. The choice between a signed axis and a parity class
+is related to Tolmachev's half-cube configurations
+\cite[Proposition 5.2]{Tol} and the six-coordinate constructions
+of NerimoZ \cite[Section 5]{Neri} and Chen \cite[Lemma 7]{Chen}.
+A count of 78 regions also occurs in the relaxed angular covering
+in \cite[Section 4]{Tan}. Here every region has nonnegative internal
+products. Section~\ref{sec:table} gives the bounds from the block construction.
+
+\newpage
+\section{Circular caps and a single parity constraint}
+\begin{theorem}\label{thm:axis}
+For every $n\ge7$,
+\[
+ N_n\le 2^{n-1}+2n .
+\]
+\end{theorem}
+\begin{proof}
+Use the $2n$ closed caps of angular radius $\pi/4$ about the signed
+coordinate axes. Within one cap any two directions make an angle at
+most $\pi/2$. For a remaining vector $x$ put $T_x=\sum_j |x_j|$
+and let $m_x=\min_j|x_j|$. We claim that for every coordinate $i$
+and every $0\le m\le m_x$,
+\begin{equation}\label{eq:outside}
+ 2|x_i|\le T_x-\frac n2 m .
+\end{equation}
+In fact, let $R=\sum_{j\ne i}(|x_j|-m)$. Outside the caps,
+\[
+ |x_i|^2\le\sum_{j\ne i}|x_j|^2
+ \le(n-1)m^2+2mR+R^2
+ \le\big((n/2-1)m+R\big)^2.
+\]
+The last step uses $(n/2-1)^2\ge n-1$ and $n/2-1\ge1$,
+which hold from seven coordinates on. The square root gives
+\eqref{eq:outside}.
+
+Read the signs of $x$, assigning either sign to zeros. If their product
+is $-1$, reverse one sign at an index of magnitude $m_x$.
+Use the resulting sign string as the label. There are $2^{n-1}$
+strings of product $+1$, called even strings. A string of product $-1$ is odd.
+
+Suppose $x,y$ have the same label. Write $u_x=m_x$ if a sign was
+reversed and $u_x=0$ otherwise, and similarly for $y$. With
+$L_x=\max_i|x_i|$, multiplying out the nonnegative residuals
+$(|x_i|-u_x)(|y_i|-u_y)$ gives
+\begin{align*}
+ x\cdot y
+ &\ge\sum_i|x_i||y_i|-2u_yL_x-2u_xL_y\\
+ &\ge u_y\big(T_x-2L_x-nu_x/2\big)
+       +u_x\big(T_y-2L_y-nu_y/2\big)\ge0 .
+\end{align*}
+The first inequality subtracts the loss from each reversal.
+Coincident reversals only make this lower bound weaker.
+The last inequality follows from \eqref{eq:outside}. Closing each class
+on the sphere preserves the inner product bound by continuity.
+\end{proof}
+
+Putting $n=d-2$ in Theorem~\ref{thm:axis} and applying
+Proposition~\ref{prop:chen} proves Theorem~\ref{thm:main}.
+In dimension nine the count is $14+64+2=80$.
+\section{Coupling several groups of coordinates}
+A second construction requires equal sign parity in all blocks. Keeping
+the parity choice flexible saves labels when some block has a coordinate
+near zero. The price is an extra family of labels for points where a
+single coordinate dominates two blocks.
+
+\begin{theorem}\label{thm:multi}
+Partition the coordinates into $s\ge3$ blocks of sizes at least four.
+Write $i=|I|$ and $j=|J|$ for the sizes of two distinct blocks. Then
+\begin{equation}\label{eq:many}
+ N_n\le 2^{n-s+1}
+       +\sum_{I\ne J}2i\,\gamma_i N_{n-i-j},
+ \qquad
+ \gamma_i=\begin{cases}2&4\le i\le6,\\1&i\ge7.\end{cases}
+\end{equation}
+The sum uses ordered pairs of blocks. If $s=3$ and $k=n-i-j$, one may
+replace $\gamma_i N_k$ separately in each summand by
+$\min(\gamma_i N_k,2^k)$.
+\end{theorem}
+
+\begin{proof}
+It suffices to label points with no zero coordinates. A finite union
+of closures covering this dense subset covers the sphere.
+In each block $I$ write $m_I,L_I,T_I$ for the minimum, maximum and sum
+of the absolute coordinates. The parity is the product of the original coordinate signs.
+Choose a common parity that minimizes the sum of $m_I$ over blocks
+that must change parity. In each such block flip the sign at one
+minimum coordinate and put $f_I=1$. Else put $f_I=0$.
+
+Pick weights $0\le u_I\le m_I$ satisfying
+\[
+ u_I=m_I\quad(f_I=1),\qquad
+ \sum_{f_I=1}u_I=\sum_{f_I=0}u_I.
+\]
+The minimizing choice ensures sufficient capacity on the right.
+Put $A_I=T_I-iu_I/2$. Give a point its corrected sign string as label
+when
+\begin{equation}\label{eq:test}
+ 2L_I\le A_I+A_J\qquad\text{for every ordered pair } I\ne J.
+\end{equation}
+There are at most $2\prod_I 2^{i-1}=2^{n-s+1}$ such labels.
+
+\paragraph{Corrected signs.}
+Reflect two points $x,y$ of the same label so that their common label
+becomes all positive. In each block,
+\[
+ x_I\cdot y_I\ge
+ u_I^y(A_I^x-2f_I^y L_I^x)+u_I^x(A_I^y-2f_I^x L_I^y).
+\]
+Indeed, multiply the nonnegative residuals $|x_a|-u_I^x$ and
+$|y_a|-u_I^y$ and sum over $a\in I$. The displayed subtractions pay for
+both possible sign changes, since a flipped entry has magnitude $u_I$.
+
+By balance, the first terms can be summed by pairing equal weights from
+flipped blocks $I$ of $y$ and unflipped blocks $J$ of $y$. For common
+total $t>0$ use weights $u_I^yu_J^y/t$. Each pair gives a nonnegative
+contribution by $A_I^x-2L_I^x+A_J^x\ge0$. For $t=0$ the terms vanish.
+Interchanging $x,y$ proves that the total inner product is nonnegative.
+
+\paragraph{Failed tests.}
+Choose an ordered pair $(I,J)$ failing \eqref{eq:test}, and record the
+position $a\in I$ and sign of a coordinate attaining $L_I$. There are
+$2i$ choices. Reflect that coordinate to be positive. Write $e=e_a$,
+$c=i/2-1$, $h=j/2$, and let $v,w$ give the signs on
+$I\setminus\{a\}$ and $J$ respectively, padded with zeros.
+Put
+\[
+ E=\sum_{b\in I\setminus\{a\}}(|x_b|-m_I)
+   +\sum_{b\in J}(|x_b|-m_J).
+\]
+Failure gives
+\begin{equation}\label{eq:fail}
+ L_I>E+(i-1)m_I+jm_J-iu_I/2-ju_J/2
+ \ \ge E+cm_I+hm_J.
+\end{equation}
+Thus on $I\cup J$ the point is a nonnegative combination of
+\[
+ e,\qquad e\pm e_b\ (b\in(I\cup J)\setminus\{a\}),\qquad
+ ce+v,\qquad he+w .
+\]
+Use the excesses in $E$ on the two-coordinate vectors, $m_I,m_J$
+on the last two types and the remaining principal amount on $e$.
+The first two types pair nonnegatively with all types. The last two
+pair with each other with product $ch$, and two of type $he+w$ give
+at least $h^2-j\ge0$. For $i\ge7$ we have $c^2\ge i-1$. For $4\le i\le6$
+record one further sign at a fixed position in $I\setminus\{a\}$, giving
+$c^2+v\cdot v'\ge c^2+3-i\ge0$ for any pair. Label the remaining
+coordinates by an $N_{n-i-j}$ cover after normalizing them. This proves
+\eqref{eq:many}.
+
+\paragraph{Three blocks.}
+Alternatively record just the $2^k$ possible sign strings on the last block
+$K$ in addition to $(I,J)$ and the signed position $a$. Let $z$ give this
+sign string on $K$, zero elsewhere. Set
+\[
+ t=\min(u_I,m_J),\qquad r=u_I-t.
+\]
+Balance gives $u_I\le u_J+u_K$, hence $r\le m_K$. Replace the last two
+terms of the decomposition by
+\begin{align*}
+ &t\big((c+h)e+v+w\big) + (m_I-u_I)\big((i-1)e+v\big)\\
+ &\qquad{}+(m_J-t)(he+w)+r(ce+v+z).
+\end{align*}
+Their principal cost is $(i-1)m_I-iu_I/2+hm_J$, allowed by
+\eqref{eq:fail}. The remaining coordinates on $K$ are nonnegative
+multiples of its signed coordinate vectors. These pair nonnegatively
+with everything above.
+
+For clarity, two generators of the last type give at least
+$c^2-(i-1)+k\ge0$. Its product with the mixed type is at least
+$c(c+h)-(i-1)\ge0$ since $c\ge1$, $h\ge2$ and $i-1=2c+1$.
+Two mixed types give at least $(c+h)^2-(i-1)-j\ge0$. A generator with
+principal coefficient $i-1$ can lose at most $i-1$ off that coordinate.
+The remaining checks follow from $h^2\ge j$ and principal coefficients
+at least one. Taking closures concludes the proof.
+\end{proof}
+
+\section{Fewer labels in the third block}
+The following refinement is useful, for example, with three blocks of
+size six. Retain the notation of the last part of the proof.
+
+\begin{lemma}\label{lem:save}
+For $s=3$, $i\in\{4,6\}$ and $k\ge6$ we may also minimize the
+factor replacing $\gamma_iN_k$ against
+\[
+  2^{k-1}+2k\lambda,\qquad
+  \lambda=\begin{cases}2&(i,k)=(4,6),\\1&\text{otherwise}.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Fix $(I,J)$ and the signed position $a$. Put $\delta=i-1-c^2$, equal to
+$2$ or $1$ as $i=4$ or $6$. Omitting $z$ from the last generator in the
+preceding proof shows
+\[
+ x_{I\cup J}\cdot y_{I\cup J}\ge -\delta r_x r_y .
+\]
+For equal original parities on $K$ this improves to zero. Indeed, when
+$r>0$ the original parities on $I$ and $K$ must differ. Otherwise the
+balance would give $u_I\le u_J\le m_J$. So when $r_x r_y>0$, $v,v'$
+have equal parity on $i-1$ positions, an odd number. Hence
+$v\cdot v'\ge3-i$ and $c^2+3-i\ge0$.
+
+Write $m,L,T$ for the minimum, maximum and sum of magnitudes on $K$.
+Use its corrected even sign pattern as in Theorem~\ref{thm:axis}
+provided
+\[
+ T-2L\ge\begin{cases}\delta r&\text{original parity even},\\
+ km/2&\text{original parity odd}.\end{cases}
+\]
+For two even points the inner product on $K$ is nonnegative. For two
+odd points the block estimate in the corrected-sign argument of
+Theorem~\ref{thm:multi} gives the same with $u=m$ and $f=1$ on $K$.
+For $x$ even and $y$ odd, reflection to their common label gives
+$x_K\cdot y_K\ge m^y(T^x-2L^x)\ge\delta r_xr_y$.
+
+If the test fails, use the signed maximum coordinate on $K$ and, only
+when $\lambda=2$, also record the original parity on $K$. Reflect
+this axis to be positive and denote its unit vector by $f$. Write $w_0$
+for the other $k-1$ signs, extended by zero on the axis. Pay all
+off-axis excesses above $m$ with $f\pm e_b$ as before. The principal
+amount left exceeds $m d_0$ for odd parity and is at least $mD_0$ for
+even parity, where
+\[
+ d_0=k/2-1,\qquad D_0=k-1-\delta .
+\]
+Thus besides $f$ and the two-coordinate vectors the only generators are
+$d_0f+w_0$ or $D_0f+w_0$, with coefficient $m$. For $k\ge7$ both squared
+principal coefficients are at least $k-1$. For $k=6$ the off-axis
+product is at least $-3$ at equal parity, and both coefficients are at
+least two. Opposite parities sharing a label give
+$d_0D_0-(k-1)\ge\delta$, by substitution for $k=6,i=6$ and by
+$(k/2-1)(k-3)-(k-1)\ge4$ for $k\ge7$. Hence the product on $K$ covers
+the possible deficit $\delta r_xr_y$ in every case.
+\end{proof}
+
+
+\section{Explicit counts}\label{sec:table}
+The product of two closed cones with nonnegative internal products
+has the same property in the orthogonal direct sum. Form the cones
+over the covering sets, including zero in each, take their products,
+and intersect with the unit sphere. This proves $N_{a+b}\le N_aN_b$.
+For the counts below the coordinate orthants give $N_5\le32$. We
+include the two other small constructions needed for the table.
+
+\begin{lemma}[NerimoZ and Chen]\label{lem:six}
+$N_6\le44$.
+\end{lemma}
+\begin{proof}
+We give the parity argument from \cite[Section 5]{Neri} and
+\cite[Lemma 7]{Chen}. Use $T,L,m$ for the sum, maximum and minimum
+of the magnitudes of the six coordinates. As in the proof of
+Theorem~\ref{thm:axis}, set $u=0$ for even sign parity, $u=m$
+for odd sign parity. Use the corrected even label if $T-2L\ge3u$.
+The same residual product estimate proves nonnegativity.
+
+Otherwise record the signed maximum coordinate. Reflect it to the
+positive axis $e$. For even parity $L>T-L$, so $e$ and $e\pm e_b$
+for the other coordinate unit vectors $e_b$ generate the point by nonnegative
+combinations. For odd parity subtract $m(2e+v)$ first, with $v$ the
+five off-axis signs, zero on the axis. Indeed,
+$L>2m+\sum_{b\ne a}(|x_b|-m)$ for principal index $a$.
+The other generators pair nonnegatively with $2e+v$. Two odd
+points with the given principal sign have the same parity on five
+positions, so they differ on at most four. Thus
+$(2e+v)\cdot(2e+v')\ge4-3>0$. Taking closures gives $32+12$ regions.
+\end{proof}
+
+\begin{lemma}[Chen]\label{lem:four}
+$N_4\le15$.
+\end{lemma}
+\begin{proof}
+We use the triangle directions of \cite[Lemma 5]{Chen} and give a
+direct verification of coverage. In each of two perpendicular planes
+take three equally spaced positive unit directions and call the three
+opposite directions negative. Adjacent positive and negative
+directions differ by $60^\circ$. In the lists below each cone consists
+of all nonnegative combinations of its generators. We may take the
+closure at the end.
+
+\begin{itemize}
+\item For a positive direction $u$ in the first plane and a positive
+direction $v$ in the second, form $P(u,v)$. Include the pure unit
+directions in either plane within $30^\circ$ of its chosen direction.
+Also include pairs of unit directions whose respective deviations
+from $u,v$ are at most $(30^\circ,60^\circ)$ or $(60^\circ,30^\circ)$.
+\item For a negative direction $E$ of the first plane form $A(E)$.
+Include pure first-plane unit directions $w$ within $30^\circ$ of $E$,
+pairs $(w,D)$ for any negative direction $D$ of the second plane,
+and pairs $(E,z)$ where $z$ is within $30^\circ$ of any such $D$.
+All direction vectors have unit length in their own planes.
+\item Form $B(D)$ by interchanging the planes.
+\end{itemize}
+
+In $P$ two generators supported in both planes have product at least
+$\cos60^\circ+\cos120^\circ=0$ for the same type, and at least
+$2\cos90^\circ=0$ for opposite types. In $A$, two generators
+$(w,D)$ have the first of these bounds and two of type $(E,z)$ have
+product at least $1-1=0$. For a mixed pair the lower bound is
+$\cos30^\circ+\cos150^\circ=0$. Products involving a pure direction
+are nonnegative in each list. Bilinearity proves the assertion
+for each cone.
+
+Given a vector $(x,y)$, bracket the direction of $x$ between adjacent
+$u,E$ and that of $y$ between adjacent $v,D$. Let $M,N$ be the
+corresponding unit angular bisectors. At a zero component choose either
+sector and use coefficients zero. If both components are within $30^\circ$ of their respective
+positive rays, use $P(u,v)$.
+
+Suppose only $x$ is within that angle. Write $x$ as a nonnegative
+combination of the two unit bisectors flanking $u$, with total
+coefficient $a$, and write $y=cN+dD$ for $c,d\ge0$. Such
+decompositions exist because the directions lie in the indicated
+planar sectors. Pair $\min(a,d)$ units of first-plane bisectors with
+the same amount of $D$, splitting coefficients if needed. Each pair
+belongs to both $P(u,v)$ and $B(D)$. For $a\ge d$ all remaining
+pure directions are in $P(u,v)$, and for $a\le d$ they are in $B(D)$.
+The case in which only $y$ is within that angle follows by symmetry.
+
+Finally let $x=aM+bE$, $y=cN+dD$, all coefficients nonnegative.
+Pair $M$ with $D$ and $E$ with $N$ as far as possible. These paired
+directions belong to $P(u,v),A(E),B(D)$. The possible leftovers
+$M,N$ belong to $P$, $M,E$ to $A$, and $D,N$ to $B$.
+If $E,D$ remain, pair them as far as possible, since $(E,D)$ is
+in both $A$ and $B$, and use the cone containing the last pure ray.
+Thus $9+3+3$ cones suffice.
+\end{proof}
+
+Table~\ref{tab:counts} follows by substituting the indicated block
+sizes in Theorems~\ref{thm:axis} and~\ref{thm:multi} and
+Lemma~\ref{lem:save}, then adding two by Proposition~\ref{prop:chen}.
+
+\begin{table}[htbp]
+\caption{Upper bounds for the sphere and for Borsuk partitions. A tuple
+means equal parity across those blocks.}\label{tab:counts}
+\begin{center}
+\small
+\begin{tabular}{rrrl}
+\toprule
+$d$ & $N_{d-2}$ at most & $b(d)$ at most & Construction in dimension $d-2$\\
+\midrule
+9&78&80& One block\\
+10&144&146& One block\\
+11&274&276& One block\\
+12&532&534& One block\\
+13&1,046&1,048& One block\\
+\midrule
+14&1,792&1,794& $4,4,4$\\
+15&3,136&3,138& $4,4,5$\\
+16&5,568&5,570& $4,5,5$\\
+17&10,112&10,114& $5,5,5$\\
+18&18,720&18,722& $4,6,6$\\
+19&35,794&35,796& $4,6,7$\\
+20&68,704&68,706& $6,6,6$\\
+21&135,232&135,234& $6,6,7$\\
+\midrule
+22&244,608&244,610& Product $7+13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+For example, at $d=20$ the count on the sphere is
+\mbox{$2^{16}+6\cdot12(2^5+12)=68{,}704$}.
+The row for $d=22$ uses $N_{20}\le N_7N_{13}\le78\cdot3136$.
+
+
+\section{From directions to smaller diameters}\label{sec:reduction}
+We now prove Proposition~\ref{prop:chen}, following Chen
+\cite[Lemmas 1--3]{Chen}. We include the argument for compact sets
+because a partition of a dense finite sample need not preserve a
+strict diameter bound in the limit.
+
+Take the closure of the given set and rescale to a compact set
+$K\subset\R^d$ of diameter one. We write $p\sim q$ when $p,q\in K$
+and $\|p-q\|=1$. The set of such pairs is nonempty and compact.
+A compact subset of $K$ has diameter less than one precisely when it
+contains no such pair. A compact piece of diameter $a<1$ may be
+enlarged to its closed $\epsilon$-neighborhood in $K$ for
+$0<2\epsilon<1-a$ and still have diameter less than one. The empty
+piece can always be dropped.
+
+\subsection{Choosing the center}
+A vector $v$ is an outward normal at $p\in K$ if
+$v\cdot(X-p)\le0$ for every $X\in C=\conv K$.
+For instance, $p\sim Y$ implies
+\begin{equation}\label{eq:outward}
+ 2(p-Y)\cdot(X-p)\le-\|X-p\|^2\qquad(X\in C)
+\end{equation}
+because the closed unit ball about $Y$ contains $C$.
+
+\begin{lemma}\label{lem:center}
+There is a point $O$ with $\max_{X\in K}\|X-O\|<1/\sqrt2$ having the
+following property. Whenever $p$ has a unit neighbor and
+\begin{equation}\label{eq:balance}
+ \max_{Y\sim p}\|Y-O\|=\|p-O\|,
+\end{equation}
+the vectors $p-Y$ for $Y\sim p$ span a proper subspace of $\R^d$,
+and $p-O$ is not an outward normal at $p$.
+\end{lemma}
+
+\begin{proof}
+First minimize the maximum distance to $K$ over all centers. This
+continuous function tends to infinity at infinity. Let the minimum
+radius be $R$ at center $c$. The convex hull of any compact set in
+$\R^d$ is compact. Indeed, in a convex combination of more than $d+1$
+points with positive weights one can add a multiple of a nonzero
+affine dependence until one weight vanishes and all stay nonnegative.
+The result follows by taking the continuous image of the product of
+$d+1$ copies of the set with the compact simplex of weights.
+
+The center belongs to the convex hull of the points at distance $R$.
+Otherwise the vector $v$ from $c$ to the nearest point of that hull
+satisfies $v\cdot(X-c)\ge\|v\|^2$ at every contact point, by minimizing
+along each segment in the hull. Moving $c$ a small positive distance
+along $v$ strictly decreases the distance on the region where
+$v\cdot(X-c)>\|v\|^2/2$. Its compact complement in $K$ already has a
+uniform margin below $R$. This contradicts minimality. Expressing
+$c=\sum_i\lambda_i p_i$ using contact points gives
+\[
+ R^2=\frac12\sum_{i,j}\lambda_i\lambda_j\|p_i-p_j\|^2
+ \le\frac12\Big(1-\sum_i\lambda_i^2\Big)<\frac12 .
+\]
+The possible centers therefore include a nonempty open set.
+
+For a fixed $p$ with a unit neighbor, write $O=p-ta$ with $\|a\|=1$
+and $t>0$. The case $O=p$ cannot satisfy \eqref{eq:balance}.
+Squaring shows that \eqref{eq:balance} is equivalent to
+\begin{equation}\label{eq:radial}
+ 2t \min_{Y\sim p} a\cdot(p-Y)=1.
+\end{equation}
+Thus at most one value of $t$ is excluded for each $a$. In the
+admissible ball range we have $t<1$.
+
+Here are elementary details of the null-set argument we will use.
+The graph of a Borel function into $[0,1]$ on a Borel subset of a
+bounded $(d-1)$-dimensional box has $d$-dimensional volume zero.
+Split the range into $M$ disjoint intervals of length $1/M$ and take
+each inverse image times its interval. The volumes sum to at most
+the volume of the box divided by $M$. A Lipschitz map into $\R^d$
+takes null subsets of $\R^d$ to null sets, by covering the original
+set with cubes of arbitrarily small total volume and enclosing their
+images in cubes with side lengths increased by a fixed factor.
+The unit sphere has finitely many Lipschitz parametrizations on
+bounded boxes, obtained by normalizing the faces of a centered cube.
+
+At a point where the neighbor vectors span $\R^d$, strictly positive
+linear combinations of $d$ independent ones fill an open cone. It
+contains a rational vector. By \eqref{eq:outward} this vector exposes
+$p$ uniquely on $C$, so there are only countably many such points.
+For each one, the minimum in \eqref{eq:radial} is continuous in $a$.
+The exceptional centers lie in the Lipschitz image, under
+$(a,t)\mapsto p-ta$, of the graph given by \eqref{eq:radial} in the
+sphere charts. Hence their union is null.
+
+It remains to vary $p$ with $a$ a unit outward normal.
+Let $P(s)$ denote the nearest point to $s$ in $C$. Existence follows
+by compactness and uniqueness by strict convexity of squared distance.
+Minimizing on segments gives $(s-P(s))\cdot(X-P(s))\le0$ for $X\in C$.
+Applying this twice to two projections and adding shows that
+$\|P(s)-P(s')\|\le\|s-s'\|$. If $a$ is a unit outward normal at $p$,
+then $s=p+a$ has $P(s)=p$ and lies on the boundary of the convex body
+$C+\overline B(0,1)$, since the points $p+(1+\epsilon)a$ lie outside.
+
+This boundary also has finitely many Lipschitz parametrizations.
+Translate an interior point to zero and denote the translated body by
+$L$. If $\overline B(0,\rho)\subset L\subset\overline B(0,R_0)$, its
+gauge $g(x)=\inf\{t>0:x\in tL\}$ is subadditive by convexity, so
+$|g(x)-g(y)|\le\|x-y\|/\rho$. On the unit sphere $g\ge1/R_0$ and
+$u\mapsto u/g(u)$ parametrizes the boundary by a Lipschitz map.
+
+In these charts the centers in question are images under the Lipschitz
+map $(s,t)\mapsto P(s)-t(s-P(s))$. Restrict $s$ to those with
+$p=P(s)\in K$ having a unit neighbor. This is a compact condition by
+projection of a compact relation. With $a=s-p$ the minimum $M(s)$
+in \eqref{eq:radial} is lower semicontinuous on this domain. Indeed,
+from a converging sequence one may pass to a subsequence of minimizing
+neighbors converging to a neighbor at the limit. The exceptional
+parameters lie on the Borel graph $t=1/\max(1,2M(s))$. They therefore
+give another null set. A nonempty open set cannot be covered by these
+two null sets.
+\end{proof}
+
+\subsection{Avoiding orthogonal pairs}
+
+\begin{lemma}\label{lem:rotate}
+Let $k\ge2$ and let $U,V\subset S^{k-1}$ satisfy $u\cdot v\ge0$
+for all $u\in U$, $v\in V$. Given finitely many closed subsets of
+the sphere with nonnegative inner products within each set, one can
+apply a common orthogonal transformation so that no transformed set
+contains both members of an orthogonal pair in $U\times V$.
+The transformation can be chosen in any prescribed nonempty open
+part of the orthogonal group, simultaneously for finitely many
+such pairs of families.
+\end{lemma}
+\begin{proof}
+Take closures of $U,V$. Write $W=\{(u,v)\in U\times V:u\cdot v=0\}$,
+using the maximum of the two Euclidean distances as its metric.
+An $\epsilon$-net is a set whose closed $\epsilon$-balls cover the
+space. We first show that $W$ has an $\epsilon$-net of size
+$O(\epsilon^{-(k-2)})$ as $\epsilon\downarrow0$.
+
+For $(u,v)\in W$ and $\pi/6\le\theta\le\pi/3$ the vector
+$\cos\theta\,u-\sin\theta\,v$ has norm one. The squared distance
+between two such vectors is at least
+\[
+ \|\cos\theta\,u-\cos\theta'\,u'\|^2+
+ \|\sin\theta\,v-\sin\theta'\,v'\|^2 ,
+\]
+by the two mixed sign inequalities. Since
+$\|au-bu'\|^2=(a-b)^2+ab\|u-u'\|^2$ and both coefficients here
+are at least $1/2$, the displayed sum bounds a positive constant
+times $\|u-u'\|^2+\|v-v'\|^2+|\theta-\theta'|^2$.
+Take a maximal $\epsilon$-separated subset of $W$ and a grid with
+spacing $\epsilon$ in the angle interval. The grid multiplies the
+number of vectors by order $1/\epsilon$. Their separation is at
+least a constant times $\epsilon$. Disjoint balls of comparable
+radius around them lie in a shell of volume $O(\epsilon)$, so their
+total number is $O(\epsilon^{1-k})$. This gives the claimed net.
+It also applies to orthogonal pairs in any one covering set by taking
+that set for both $U$ and $V$.
+
+For completeness we count transformations by nets as well.
+Use operator norm on $O(k)$. Its covering number at radius $\epsilon$
+is $O(\epsilon^{-k(k-1)/2})$. To see this, approximate the first column
+by a sphere net of size $O(\epsilon^{1-k})$ as above. A rotation in
+the plane of two nearby unit vectors takes one to the other with
+operator distance from the identity equal to their distance.
+After correcting the first column, the choices for the rest form
+a copy of $O(k-1)$. Induction, starting at the two points of $O(1)$
+and using half the allowed error at each step, proves the bound.
+Conversely, a nonempty open subset requires at least a constant
+times $\epsilon^{-k(k-1)/2}$ balls. After translation it contains
+a neighborhood of the identity. The map $A\mapsto(I-A)(I+A)^{-1}$
+on a small cube in the $k(k-1)/2$ independent entries of skew-symmetric
+matrices takes values in that neighborhood. Direct multiplication
+shows orthogonality and the inverse has the same formula. Both maps
+are Lipschitz there by bounded derivatives. The lower bound now
+follows from ordinary volume in the cube.
+
+For each net pair in a covering set and each net pair in $W$, the
+transformations matching the two ordered pairs exactly form a copy
+of $O(k-2)$, with $O(0)$ a singleton. A transformation witnessing
+a forbidden coincidence is within $O(\epsilon)$ of one of these
+copies. Correct the first vector by a small rotation and then the
+second in its perpendicular space. Hence the excluded transformations
+can be covered by
+\[
+ O\big(\epsilon^{-2(k-2)-(k-2)(k-3)/2}\big)
+ =O\big(\epsilon^{1-k(k-1)/2}\big)
+\]
+balls of radius $O(\epsilon)$. The same estimate holds for a finite
+union. This cannot exhaust an open subset.
+\end{proof}
+
+\subsection{A chord and two coordinates}
+Translate the center from Lemma~\ref{lem:center} to zero and set
+\[
+ r=\max_{p\sim q}\min\{\|p\|^2,\|q\|^2\},\qquad
+ A=\{X\in K:\|X\|^2\le r\}.
+\]
+Every unit chord meets $A$. It suffices to cover $A$ by $N_{d-2}+1$
+compact pieces of diameter less than one. Enlarge these slightly in
+$K$ as described above and take the complement of the union of their
+relative interiors. That complement is compact, misses $A$, and so
+can be the one remaining piece.
+
+Choose a maximizing chord $p\sim q$, with
+$\|p\|^2=r\le\|q\|^2$, preferring unequal norms whenever possible.
+Write
+\[
+ n=q-p,\qquad m=(p+q)/2=\beta e+h n,\qquad
+ e\perp n,\quad \|e\|=1,\quad h,\beta\ge0 .
+\]
+Here $n$ is a unit vector. The component of $m$ perpendicular to $n$
+determines $e$ unless it vanishes, when any choice will do. Averaging
+the squared norms shows that $\beta^2+h^2+1/4<1/2$, so $2\beta<1$.
+Identify $W=\{n,e\}^{\perp}$ isometrically with $\R^{d-2}$.
+Use the cones $D_1,\ldots,D_N$ over the members of a closed spherical
+cover for $N=N_{d-2}$, adjoining zero to each cone. These cones are
+closed, cover $W$ and have nonnegative internal products. We are free
+to rotate them all together.
+
+For $X\in A$ use coordinates
+\[
+ X=m-\xi e+zn+w,\qquad w\in W,\qquad u=\tfrac12-|z|.
+\]
+Expanding the distances to $p,q$ gives
+$\|X-m\|^2\le3/4-|z|$. In particular $0\le u\le1/2$ and $u=0$
+occurs only at $p,q$. Expanding $\|X\|^2\le\|p\|^2$ gives a second
+bound, so
+\begin{equation}\label{eq:radii}
+ \|X-m\|^2\le\tfrac14+\min\{u,\,2\beta\xi-2h(z+1/2)\}.
+\end{equation}
+For $Y\in A$ use $\eta,z',w',v$ in place of $\xi,z,w,u$.
+Put $a=\min(u,2\beta\xi)$ and $b=\min(v,2\beta\eta)$.
+Since $zz'\ge-|z||z'|$, expansion yields
+\begin{equation}\label{eq:master}
+ 1-\|X-Y\|^2\ge u+v-2uv-a-b+2\xi\eta+2w\cdot w' .
+\end{equation}
+If $\xi,\eta\ge0$, the function $u+v-2uv$ is nondecreasing in
+each variable on $[0,1/2]^2$, so it is at least $a+b-2ab$. Thus
+\begin{equation}\label{eq:gap}
+ 1-\|X-Y\|^2\ge 2(1-4\beta^2)\xi\eta+2w\cdot w' .
+\end{equation}
+
+When $h>0$, the part of $A$ with $\xi\le0$ lies in the closed
+ball of radius $1/2$ about $m$, by \eqref{eq:radii}. Equality in
+the radius requires $z=-1/2$, hence $X=p$. This piece contains no
+unit chord. By compactness the same holds with $\xi\le\epsilon$ for
+some $\epsilon>0$, since otherwise a sequence of unit chords would
+converge along a subsequence to one in $\xi\le0$. On $\xi\ge\epsilon$
+use the $N$ closed pieces $w\in D_i$. Equation~\eqref{eq:gap} makes
+each diameter strictly below one. This settles the unequal case.
+
+\subsection{Equal endpoint norms}
+Now $h=0$ and every maximizing chord has equal endpoint norms.
+Every unit neighbor of $p$ is in $A$, since a larger norm would
+give an unequal maximizing chord. In particular \eqref{eq:balance}
+holds, with $q$ realizing the maximum. Lemma~\ref{lem:center} implies
+$\beta>0$, since otherwise $p=(p-q)/2$ would be an outward normal.
+Put
+\[
+ F=\{X\in A:\xi\le0\},\qquad H=\{X\in A:\xi\ge0\},\qquad
+ T=\{Y\in A:Y\sim p,\ w'=0\}.
+\]
+The set $T$ is compact and contains $q$. For any $Y\sim p$ write
+$Y-p=\alpha n-\eta e+w'$ with $\alpha=z'+1/2$.
+The inequalities $\|Y-q\|^2\le1$ and $\|Y\|^2\le r$ say
+$\alpha\ge1/2$ and $2\beta\eta\ge1-\alpha$. Since $\alpha\le1$,
+we have $\eta\ge0$. On $T$ we have, more precisely,
+\begin{equation}\label{eq:arc}
+ \alpha^2+\eta^2=1,\qquad \eta<2\beta\alpha .
+\end{equation}
+Otherwise $\eta>0$ and
+$p=(\beta/\eta)(p-Y)+(1/2-\beta\alpha/\eta)(p-q)$
+would be an outward normal. Thus $\alpha>1/\sqrt2$ on $T$ and $T$
+lies on a unit circular arc of angle at most $\pi/4$. In particular
+$\diam T<1$.
+
+For $X\in F$ let $s=-\xi$ and $\ell=z+1/2$, so
+$X-p=se+\ell n+w$. From \eqref{eq:radii},
+$\|X-p\|^2\le\ell-2\beta s$. For any $Y\in A$, again writing
+$\alpha=z'+1/2$, we have $\|Y-p\|\le1$. Hence for $w\cdot w'\ge0$,
+\begin{equation}\label{eq:near}
+ 1-\|X-Y\|^2\ge(2\alpha-1)\ell+2(\beta-\eta)s .
+\end{equation}
+For $X\ne p$ we have $\ell>0$ and $0\le2\beta s/\ell\le1$.
+Dividing the right side by $\ell$ gives a weighted average of
+$2\alpha-1$ and $2\alpha-\eta/\beta$ with weight $2\beta s/\ell$
+on the latter. By \eqref{eq:arc} both quantities are positive on
+a neighborhood of $T$ in $A$. Consequently a point in $F$ at unit
+distance from some member of $T$ must be $p$.
+
+\paragraph{Choice of orientation.}
+Reserve one cone, say $D_1$, for $p$. We first arrange that it
+contains no nonzero transverse component of a unit neighbor of $p$.
+Indeed, by Lemma~\ref{lem:center} some nonzero $a_e e+a_W$
+is perpendicular to every $Y-p$ for $Y\sim p$. Its component along
+$n$ vanishes since $p\sim q$. Thus $a_W\cdot w'=a_e\eta$.
+If $a_W=0$ then $\eta=0$ and $Y=q$. Otherwise the nonzero transverse
+neighbor directions lie in a closed hemisphere. Every nonempty closed
+direction set in our cover lies in some open hemisphere. To see this,
+sum a basis of its span selected from the set. Every member has
+positive product with the sum, since it cannot be perpendicular
+to the entire span. Compactness gives a positive margin. Rotating
+$D_1$ into the opposite open hemisphere works, and all orientations
+in a nonempty open neighborhood still work.
+
+Within this neighborhood apply Lemma~\ref{lem:rotate} to two families.
+In each application a direction of a nonzero vector means the vector
+divided by its norm.
+
+\begin{enumerate}
+\item Consider a unit chord of $H$ disjoint from $\{p,q\}$ with both
+transverse vectors in one cone. By \eqref{eq:gap} one of $\xi,\eta$
+vanishes, say $\xi=0$, and $w\cdot w'=0$. The right side of
+\eqref{eq:master} is now $u(1-2v)+(v-b)$. Since $u>0$, equality
+forces $v=1/2$ and $b=v$. Both radius estimates used in
+\eqref{eq:master} must be tight. Thus $X,Y$ lie respectively in
+\[
+ P_1=\{X\in H\setminus\{p,q\}:\xi=0,\ \|X-m\|^2=1/4\},
+ \qquad
+ P_2=\{Y\in H:z'=0,\ \|Y-m\|^2=3/4\}.
+\]
+On $P_1$ the transverse vector is nonzero since $|z|<1/2$.
+Every point in $P_2$ is a unit neighbor of both $p$ and $q$.
+A zero transverse vector there would contradict \eqref{eq:arc}
+at $\alpha=1/2$. For \emph{all} cross-pairs between $P_1$ and $P_2$,
+$\|X-Y\|^2=1-2w\cdot w'\le1$. The two families of transverse
+directions therefore satisfy Lemma~\ref{lem:rotate}. We exclude any
+orthogonal cross-pair in a common cone.
+
+\item Take all limits in $W$ of unit directions of $X_j-p$, where
+$p\ne X_j\in A$ and $X_j\to p$. Pair them with all directions of
+nonzero transverse components of unit neighbors $Y$ of $p$.
+The bound $\|X_j-Y\|\le1$ gives
+$(X_j-p)\cdot(Y-p)\ge\|X_j-p\|^2/2$. Divide by $\|X_j-p\|$ and
+pass to the limit to get nonnegative cross-products. Again exclude
+orthogonal pairs in a common cone.
+\end{enumerate}
+Fix this orientation. Say two points share a cone if their transverse
+components belong to a common $D_i$.
+
+\paragraph{Separating the last piece.}
+We claim that some closed relative neighborhood $Q$ of $T$ in $A$
+has diameter less than one, omits $p$, and satisfies the following
+condition. If $X\in F\setminus\{p\}$ has a unit neighbor in $Q$, it
+has no unit neighbor in $A$ sharing a cone with it.
+
+To prove the claim, take the neighborhoods of radius $1/j$ about $T$.
+The first two requirements hold eventually. If the last fails for
+arbitrarily large $j$, take $X_j\in F\setminus\{p\}$ with unit
+neighbors $Y_j,Z_j\in A$, where $\dist(Y_j,T)\to0$ and $X_j,Z_j$
+share a cone. Pass to convergent subsequences with that cone fixed.
+Write $Y_j\to Y\in T$ and $Z_j\to Z$. By \eqref{eq:near} the limit
+of $X_j$ is $p$. Put $\Delta_j=X_j-p$ and pass to another subsequence
+with $\Delta_j/\|\Delta_j\|\to v_0$.
+
+For $W_j=Y_j$ or $Z_j$, put $W_*=\lim W_j$. The unit distances
+$\|X_j-W_j\|=\|p-W_*\|=1$ and the two other distances at most one
+give
+\[
+ 2\Delta_j\cdot(W_j-p)\le\|\Delta_j\|^2
+ \le 2\Delta_j\cdot(W_*-p).
+\]
+Hence $v_0$ is perpendicular to both $Y-p$ and $Z-p$. Let $L,S$
+be its components along $n,e$ respectively. The inequality for
+$\|X_j-p\|^2$ preceding \eqref{eq:near} gives $L\ge2\beta S\ge0$,
+and $Y\in T$ gives $\alpha L=\eta S$. By \eqref{eq:arc} we have
+$S=L=0$. Thus $v_0\in W$. If $Z\in T$, then eventually
+\eqref{eq:near} rules out the chord $X_j\sim Z_j$ in a common cone.
+Otherwise $Z\sim p$ has nonzero transverse component perpendicular
+to $v_0$. Both vectors are in the same closed cone by passage to
+the limit, contradicting the second orientation condition. The claim
+follows.
+
+Now put
+\[
+ B=\{X\in F:\text{some }Y\in Q\text{ satisfies }X\sim Y\},\qquad
+ M=(H\setminus\operatorname{int}_A Q)\cup B .
+\]
+These sets are compact, by compactness of the neighbor relation.
+We have $p\in B$ since $q\in Q$, and $M$ misses $T$ since $\diam Q<1$.
+In particular $q\notin M$. The claim and the first orientation condition
+exclude unit chords of $M$ sharing a cone unless one endpoint is $p$.
+Write $M_i=\{X\in M:w\in D_i\}$. The reserved $M_1$ contains $p$ and
+none of its unit neighbors, so $\diam M_1<1$. Choose $\epsilon>0$
+with $\diam M_1+2\epsilon<1$. Add $M\cap\overline B(p,\epsilon)$ to
+$M_1$ and remove the open ball $B(p,\epsilon)$ from the other $M_i$.
+These $N$ compact sets cover $M$, each with diameter below one.
+
+Thicken them slightly in $A$ and denote the union of the relative
+interiors by $U$. We have $M\subset U$. The last compact piece is
+$Q\cup(F\setminus U)$. It covers $A\setminus U$ since
+$H\setminus U\subset Q$. A unit chord crossing from $Q$ to
+$F\setminus U$ would meet $B\subset U$ at its latter endpoint.
+A unit chord within $F\setminus U$ would have both endpoints on the
+boundary of the ball of radius $1/2$ about $m$, by \eqref{eq:radii}.
+As $\beta>0$ this forces $\xi=0$ at both, so both lie in
+$H\setminus U\subset Q$, again impossible. Thus the last piece also
+has diameter below one. Adding the compact remainder in $K$ and
+restricting to the original set proves Proposition~\ref{prop:chen}.
+\hfill$\square$
+\section*{Verification and provenance}
+The Lean development accompanying this article proves
+Theorem~\ref{thm:axis} and Theorem~\ref{thm:main} for all the stated
+dimensions. It imports Chen's formal proof of
+Proposition~\ref{prop:chen} \cite{ChenLean}. The main declaration
+\code{BorsukParity.borsuk_parity} uses $k=d-3$. For any bounded set of
+positive diameter in Euclidean space of dimension $k+3$, with $k\ge6$,
+it gives pairwise disjoint sets with the required union and strict
+diameter bounds. Empty parts are allowed. The axiom check reports only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The refinements by coupling several blocks are proved on paper.
+A separate integer calculation reproduces the table. The files and
+instructions are at
+\url{https://github.com/sashakolpakov/borsuk-parity}.
+
+OpenAI Codex was used for finding the constructions, developing and
+checking proofs, preparing the Lean code and writing the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Chen} Chen Zhisui.
+\href{https://hexagonmath.org/abs/2612.05638v1}{Upper Bounds for the
+Borsuk Numbers in Dimensions Four through Eight}.
+Hexagon 2612.05638v1 (2026). \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The proof of
+Proposition~\ref{prop:chen} and the small covers are adapted here
+with changes to the arguments and exposition.
+\bibitem{ChenLean} Chen Zhisui.
+\href{https://github.com/zsc907/Borsuk_research/tree/41e9519e06cdbe77e3640f34a551fdd3a3c13a58}{Lean formalization of Upper Bounds for the Borsuk Numbers in Dimensions Four through Eight}.
+Repository \code{zsc907/Borsuk_research}, revision \code{41e9519e06cd} (2026).
+\bibitem{Neri} NerimoZ.
+\href{https://github.com/NerimoZ/borsuk-two-contacts}{Two contacts and Borsuk upper bounds in dimensions five through eight}.
+Online manuscript (2026).
+\bibitem{Tan} T. Tanaka.
+\href{https://hexagonmath.org/abs/2612.00805v1}{An 86-Part Borsuk Cover in Eight Dimensions}.
+Hexagon 2612.00805v1 (2026).
+\bibitem{Tol} A. Tolmachev.
+\href{https://arxiv.org/abs/2611.16775}{Novel upper bounds for Borsuk
+numbers from contact points and spherical partitions}.
+arXiv:2611.16775 (2026).
+\end{thebibliography}
+\end{document}

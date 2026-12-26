@@ -1,0 +1,34 @@
+"""Build the main Lean library, check its axiom report and reproduce Table 1."""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+theorems = {"cover_parity", "borsuk_parity", "borsuk_nine", "borsuk_ten", "borsuk_eleven"}
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def run(*args, capture=False):
+    return subprocess.run(
+        args, cwd=root, check=True, text=True, stdout=subprocess.PIPE if capture else None
+    ).stdout
+
+
+def main():
+    run("lake", "build", "BorsukParity")
+    report = run("lake", "env", "lean", "AxiomAudit.lean", capture=True)
+    print(report, end="")
+    matches = re.findall(
+        r"'BorsukParity\.([A-Za-z_]+)' depends on axioms:\s*\[([^\]]*)\]", report
+    )
+    if set(name for name, _ in matches) != theorems or len(matches) != len(theorems):
+        raise SystemExit("Could not identify all five axiom reports.")
+    for name, deps in matches:
+        if not {d.strip() for d in deps.split(",")} <= allowed:
+            raise SystemExit(f"Unexpected axiom in {name}")
+    run(sys.executable, "tools/counts.py")
+
+
+if __name__ == "__main__":
+    main()
