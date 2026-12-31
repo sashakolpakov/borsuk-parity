@@ -1,5 +1,7 @@
 # Borsuk partitions, diameter chords and images of projective spaces
 
+[![Paperlane Lean: builds](https://pragyaangaur.dev/paperlane/lean/sashakolpakov/borsuk-parity.svg)](https://pragyaangaur.dev/paperlane/lean/sashakolpakov/borsuk-parity.html)
+
 **Alexander Kolpakov** · [Read the paper](paper/borsuk.pdf) · [LaTeX source](paper/borsuk.tex) · [Hexagon 2612.08201](https://hexagonmath.org/abs/2612.08201)
 
 How many pieces does it take to partition a bounded set so that every
